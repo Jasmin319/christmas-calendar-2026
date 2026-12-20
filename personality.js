@@ -308,8 +308,9 @@
       '<article class="np-action-card"><div class="np-kicker">Complementary teammate</div><h2>' + escapeHtml(primary.complementary) + '</h2><p>' + escapeHtml(getComplementaryExplanation(primary)) + '</p></article>' +
       '</div>' +
       '<div class="np-action-card" style="margin-top:12px"><div class="np-kicker">Your personal learning path</div><h2>Continue the North Pole journey</h2><div class="np-link-list">' + learningLinks + '</div></div>' +
-      '<div class="np-action-grid"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card, copy your personalized post and share your result on LinkedIn.</p><div class="np-card-preview"><img id="personality-card-preview" alt="Preview of your downloadable North Pole personality card"></div><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button><button class="np-button" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button><button class="np-button" id="quiz-again" type="button">Take the quiz again</button></div><p class="np-share-status" id="share-status" aria-live="polite"></p><label class="np-post-label" for="linkedin-post-preview">Your LinkedIn post</label><textarea class="np-post-preview" id="linkedin-post-preview" readonly></textarea></article>' +
-      '<article class="np-action-card"><div class="np-kicker">Your mix</div><h2>Three strongest matches</h2><p>' + escapeHtml(cardText) + '</p><p><a href="personality.html">Explore the quiz again →</a></p></article></div>' +
+      '<div class="np-action-grid np-share-layout"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card, copy your personalized post and share your result on LinkedIn.</p><div class="np-card-preview"><img id="personality-card-preview" alt="Preview of your downloadable North Pole personality card"></div><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button><button class="np-button" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button><button class="np-button" id="quiz-again" type="button">Take the quiz again</button></div><p class="np-share-status" id="share-status" aria-live="polite"></p></article>' +
+      '<article class="np-action-card np-post-card"><div class="np-kicker">LinkedIn post</div><h2>Your personalized post</h2><label class="np-post-label" for="linkedin-post-preview">Ready to copy</label><textarea class="np-post-preview" id="linkedin-post-preview" readonly></textarea></article></div>' +
+      '<div class="np-action-card np-mix-summary"><div class="np-kicker">Your mix</div><h2>Three strongest matches</h2><p>' + escapeHtml(cardText) + '</p><p><a href="personality.html">Explore the quiz again →</a></p></div>' +
       '<div class="np-closing"><p>Every character brings something different to the North Pole. The magic happens when these perspectives work together.</p><p class="np-disclaimer">This personality experience is designed for entertainment and self-reflection. It is not a scientifically validated personality assessment. Your results reflect your selected answers, not a definitive classification of who you are.</p></div>' +
       '</div>';
 
@@ -352,18 +353,15 @@
 
   function buildLinkedInPost(result) {
     const primary = result.primary;
-    const title = result.personalityTitle || primary.archetype;
-    const matches = result.ranked.filter(function (character) { return result.scores[character.id] > 0; }).slice(0,3);
-    const mix = matches.map(function (character) { return character.name + ": " + result.percentages[character.id] + "%"; }).join("\n");
-    return "Apparently, I'm the North Pole's " + primary.jobTitle + "!\n\n" +
-      "My North Pole personality:\n" + title + "\n\n" +
-      "My character mix:\n" + mix + "\n\n" +
-      "My superpower: " + primary.superpower + "\n\n" +
-      "My known side effect: " + primary.sideEffect + "\n\n" +
-      "I discovered my North Pole alter ego in The North Pole Data Crisis, an interactive learning experience by Data Therapy about data, AI and human decision-making.\n\n" +
-      "Every team needs different perspectives.\n\nWhich North Pole character are you?\n\n" +
-      "https://jasmin319.github.io/christmas-calendar-2026/personality.html\n\n" +
-      "#DataTherapy #NorthPoleDataCrisis #BusinessIntelligence #DataCulture #DataPersonality";
+    const jobTitle = getCardJobTitle(result);
+    return "Apparently, I'm the " + jobTitle + " of the North Pole.\n\n" +
+      "My superpower? " + primary.superpower + "\n\n" +
+      "My known side effect? " + primary.sideEffect + "\n\n" +
+      "Sounds suspiciously accurate.\n\n" +
+      "I discovered my North Pole alter ego in the Data Therapy Christmas personality quiz.\n\n" +
+      "Which character are you?\n\n" +
+      "https://jasmin319.github.io/christmas-calendar-2026/\n\n" +
+      "#DataTherapy #DataAnalytics #Christmas";
   }
 
   async function copyPost(text) {
@@ -416,81 +414,116 @@
     canvas.width = 1080;
     canvas.height = 1350;
     const context = canvas.getContext("2d");
-    context.fillStyle = "#fffdf9";
-    context.fillRect(0,0,1080,1350);
+
     context.fillStyle = "#290e30";
-    context.fillRect(0,0,1080,210);
+    context.fillRect(0,0,1080,1350);
 
-    context.fillStyle = "#fecd6c";
-    context.font = "800 32px Segoe UI";
-    context.fillText("DATA THERAPY",70,78);
-    context.fillStyle = "#ffffff";
-    context.font = "800 38px Segoe UI";
-    context.fillText("THE NORTH POLE DATA CRISIS",70,130);
-    context.fillStyle = "#b5137e";
-    context.font = "900 24px Segoe UI";
-    context.fillText("WHICH NORTH POLE CHARACTER ARE YOU?",70,175);
-
-    const primary = result.primary;
-    const image = await loadImage(primary.image);
-    const imageX = 70, imageY = 260, imageW = 350, imageH = 520;
-    roundedRect(context,imageX,imageY,imageW,imageH,18);
-    context.save();
-    context.clip();
-    drawCoverImage(context,image,imageX,imageY,imageW,imageH);
-    context.restore();
+    context.fillStyle = "#fffdf9";
+    roundedRect(context,24,24,1032,1302,18);
+    context.fill();
     context.strokeStyle = "#290e30";
-    context.lineWidth = 4;
-    roundedRect(context,imageX,imageY,imageW,imageH,18);
+    context.lineWidth = 10;
+    roundedRect(context,24,24,1032,1302,18);
     context.stroke();
 
-    context.fillStyle = "#290e30";
-    context.font = "800 34px Georgia";
-    context.fillText(result.personalityTitle || primary.archetype,470,300);
-    context.font = "900 58px Georgia";
-    drawWrappedText(context,result.title || "You're " + primary.name + "!",470,380,520,62,3);
+    const primary = result.primary;
+    const identity = getCardIdentity(result);
+    const illustrationSrc = getCardIllustration(primary);
+    const image = await loadImage(illustrationSrc);
+
     context.fillStyle = "#b5137e";
-    context.font = "800 30px Georgia";
-    drawWrappedText(context,result.headline || "",470,520,520,42,3);
-    context.fillStyle = "#756c7a";
-    context.font = "800 28px Segoe UI";
-    drawWrappedText(context,primary.jobTitle,470,650,520,38,3);
+    context.font = "900 24px Segoe UI";
+    context.textAlign = "left";
+    context.fillText("DATA THERAPY",70,82);
+    context.fillStyle = "#290e30";
+    context.font = "900 24px Segoe UI";
+    context.textAlign = "right";
+    context.fillText("THE NORTH POLE DATA CRISIS",1010,82);
+    context.strokeStyle = "#b5137e";
+    context.lineWidth = 7;
+    context.beginPath();
+    context.moveTo(70,102);
+    context.lineTo(330,102);
+    context.stroke();
+
+    context.textAlign = "left";
+    context.fillStyle = "#fecd6c";
+    context.font = "italic 900 74px Georgia";
+    context.fillText("I'm",70,248);
+    context.fillStyle = "#290e30";
+    const nameSize = identity.length > 24 ? 78 : 100;
+    context.font = "900 " + nameSize + "px Georgia";
+    drawWrappedText(context,identity.replace(/^I'm\s*/i,"").replace(/!$/,""),220,248,760,nameSize+10,2);
+
+    const jobTitle = getCardJobTitle(result);
+    context.save();
+    context.translate(610,348);
+    context.rotate(-0.035);
+    context.fillStyle = "#fecd6c";
+    roundedRect(context,-18,-48,410,96,42);
+    context.fill();
+    context.fillStyle = "#290e30";
+    context.textAlign = "center";
+    context.font = "italic 900 34px Georgia";
+    drawWrappedText(context,jobTitle,187,2,380,38,2);
+    context.restore();
+
+    const imageX = 66, imageY = 340, imageW = 510, imageH = 635;
+    context.save();
+    context.translate(imageX + imageW / 2,imageY + imageH / 2);
+    context.rotate(-0.018);
+    context.translate(-(imageX + imageW / 2),-(imageY + imageH / 2));
+    context.fillStyle = "#d7cfe2";
+    roundedRect(context,imageX+16,imageY+16,imageW,imageH,12);
+    context.fill();
+    context.fillStyle = "#fffdf9";
+    roundedRect(context,imageX-8,imageY-8,imageW,imageH,12);
+    context.fill();
+    context.save();
+    roundedRect(context,imageX,imageY,imageW,imageH,18);
+    context.clip();
+    drawContainImage(context,image,imageX,imageY,imageW,imageH);
+    context.restore();
+    context.strokeStyle = "#290e30";
+    context.lineWidth = 12;
+    roundedRect(context,imageX,imageY,imageW,imageH,12);
+    context.stroke();
+    context.restore();
+
+    context.textAlign = "left";
+    context.fillStyle = "#290e30";
+    context.font = "900 32px Segoe UI";
+    context.fillText("SUPERPOWER",610,620);
+    context.fillStyle = "#290e30";
+    context.font = "900 34px Georgia";
+    drawWrappedText(context,primary.superpower,610,674,370,42,5);
+
+    context.fillStyle = "#b5137e";
+    context.font = "900 32px Segoe UI";
+    context.fillText("KNOWN SIDE EFFECT",610,826);
+    context.fillStyle = "#290e30";
+    context.font = "900 34px Georgia";
+    drawWrappedText(context,primary.sideEffect,610,880,370,42,5);
 
     context.fillStyle = "#290e30";
-    context.font = "900 26px Segoe UI";
-    context.fillText("THREE STRONGEST MATCHES",70,850);
-    const positives = result.ranked.filter(function (character) { return result.scores[character.id] > 0; }).slice(0,3);
-    positives.forEach(function (character, index) {
-      const y = 910 + index * 70;
-      context.fillStyle = "#290e30";
-      context.font = "900 28px Segoe UI";
-      context.fillText(character.name,70,y);
-      context.fillStyle = "#e8e0eb";
-      roundedRect(context,270,y-26,520,22,11);
-      context.fill();
-      context.fillStyle = "#b5137e";
-      roundedRect(context,270,y-26,520 * result.percentages[character.id] / 100,22,11);
-      context.fill();
-      context.fillStyle = "#290e30";
-      context.textAlign = "right";
-      context.fillText(result.percentages[character.id] + "%",840,y);
-      context.textAlign = "left";
-    });
+    context.beginPath();
+    context.moveTo(58,1088);
+    context.lineTo(1022,1088);
+    context.lineTo(1010,1260);
+    context.lineTo(70,1260);
+    context.closePath();
+    context.fill();
+    context.textAlign = "center";
+    context.fillStyle = "#fffdf9";
+    context.font = "900 50px Georgia";
+    context.fillText("Which North Pole character are you?",540,1152);
 
+    context.fillStyle = "#fecd6c";
+    roundedRect(context,310,1182,460,104,52);
+    context.fill();
     context.fillStyle = "#290e30";
-    context.font = "900 26px Segoe UI";
-    context.fillText("SUPERPOWER",70,1120);
-    context.font = "700 25px Segoe UI";
-    drawWrappedText(context,primary.superpower,70,1160,940,34,2);
-    context.fillStyle = "#b5137e";
-    context.font = "900 26px Segoe UI";
-    context.fillText("KNOWN SIDE EFFECT",70,1240);
-    context.fillStyle = "#290e30";
-    context.font = "700 25px Segoe UI";
-    drawWrappedText(context,primary.sideEffect,70,1280,940,34,2);
-    context.fillStyle = "#756c7a";
-    context.font = "800 20px Segoe UI";
-    context.fillText("jasmin319.github.io/christmas-calendar-2026",70,1325);
+    context.font = "900 34px Segoe UI";
+    context.fillText("TAKE THE QUIZ & FIND OUT!",540,1248);
 
     canvas.toBlob(function (blob) {
       if (!blob) {
@@ -530,6 +563,54 @@
     const drawWidth = image.width * scale;
     const drawHeight = image.height * scale;
     context.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
+  }
+
+  function drawContainImage(context, image, x, y, width, height) {
+    const sourceHeight = Math.floor(image.height * 0.68);
+    const scale = Math.min(width / image.width, height / sourceHeight);
+    const drawWidth = image.width * scale;
+    const drawHeight = sourceHeight * scale;
+    context.drawImage(
+      image,
+      0,
+      0,
+      image.width,
+      sourceHeight,
+      x + (width - drawWidth) / 2,
+      y + (height - drawHeight) / 2,
+      drawWidth,
+      drawHeight
+    );
+  }
+
+  function getCardIllustration(character) {
+    const illustrations = {
+      clara:"Characters/Clara.png",
+      pixel:"Characters/Pixel.png",
+      "elf-gpt":"Characters/ELF-GPT.png",
+      santa:"Characters/Santa.png",
+      holly:"Characters/Holly.png",
+      rudolph:"Characters/Rudoloh.png"
+    };
+    return illustrations[character.id];
+  }
+
+  function getCardIdentity(result) {
+    if (result.multitalent) return "I'm a North Pole Multitalent!";
+    if (result.hybrid) {
+      const secondary = result.secondary[0] || result.ranked[1];
+      return "I'm " + result.primary.fullName + " and " + secondary.fullName + "!";
+    }
+    return "I'm " + result.primary.fullName + "!";
+  }
+
+  function getCardJobTitle(result) {
+    if (result.multitalent) return "Chief Adaptability Officer";
+    if (result.hybrid) {
+      const secondary = result.secondary[0] || result.ranked[1];
+      return result.primary.jobTitle + " · " + secondary.jobTitle;
+    }
+    return result.primary.jobTitle;
   }
 
   document.getElementById("start-personality").addEventListener("click", startQuiz);
