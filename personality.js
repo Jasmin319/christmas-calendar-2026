@@ -439,7 +439,7 @@
 
     const link = document.createElement("a");
     link.href = card;
-    link.download = card.split("/").pop();
+    link.download = "My North Pole Personality.png";
     link.target = "_blank";
     document.body.appendChild(link);
     link.click();
