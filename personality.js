@@ -5,7 +5,6 @@
   const storageKey = "northPolePersonalityQuiz";
   const intro = document.getElementById("personality-intro");
   const quiz = document.getElementById("personality-quiz");
-  const transition = document.getElementById("chapter-transition");
   const loading = document.getElementById("personality-loading");
   const resultSection = document.getElementById("personality-result");
   const answerGrid = document.getElementById("answer-grid");
@@ -71,7 +70,6 @@
   function startQuiz() {
     intro.style.display = "none";
     quiz.classList.add("active");
-    transition.classList.remove("active");
     loading.classList.remove("active");
     resultSection.classList.remove("active");
     renderQuestion();
@@ -83,7 +81,6 @@
     resultSection.classList.remove("active");
     resultSection.innerHTML = "";
     loading.classList.remove("active");
-    transition.classList.remove("active");
     startQuiz();
   }
 
@@ -123,10 +120,7 @@
     saveState();
 
     window.setTimeout(function () {
-      const chapterBreak = [2,5,8].indexOf(state.current);
-      if (chapterBreak >= 0) {
-        showTransition(state.current);
-      } else if (state.current < data.questions.length - 1) {
+      if (state.current < data.questions.length - 1) {
         state.current += 1;
         renderQuestion();
       } else {
@@ -135,25 +129,6 @@
         showLoading();
       }
     }, 180);
-  }
-
-  function showTransition(index) {
-    const question = data.questions[index];
-    const chapter = getChapter(question.chapter);
-    quiz.classList.remove("active");
-    transition.classList.add("active");
-    const lines = document.getElementById("transition-lines");
-    lines.innerHTML = chapter.transition.map(function (line, lineIndex) {
-      return '<p class="np-transition-line"><strong>' + escapeHtml(chapter.speaker[lineIndex]) + ':</strong> ' + escapeHtml(line) + '</p>';
-    }).join("");
-    document.getElementById("continue-transition").onclick = function () {
-      transition.classList.remove("active");
-      if (state.current < data.questions.length - 1) {
-        state.current += 1;
-        quiz.classList.add("active");
-        renderQuestion();
-      }
-    };
   }
 
   function escapeHtml(value) {
@@ -249,7 +224,6 @@
 
   function showLoading() {
     quiz.classList.remove("active");
-    transition.classList.remove("active");
     loading.classList.add("active");
     const messages = [
       "Analyzing your North Pole personality...",
@@ -334,12 +308,14 @@
       '<article class="np-action-card"><div class="np-kicker">Complementary teammate</div><h2>' + escapeHtml(primary.complementary) + '</h2><p>' + escapeHtml(getComplementaryExplanation(primary)) + '</p></article>' +
       '</div>' +
       '<div class="np-action-card" style="margin-top:12px"><div class="np-kicker">Your personal learning path</div><h2>Continue the North Pole journey</h2><div class="np-link-list">' + learningLinks + '</div></div>' +
-      '<div class="np-action-grid"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card, copy your personalized post and share your result on LinkedIn.</p><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button><button class="np-button" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button><button class="np-button" id="quiz-again" type="button">Take the quiz again</button></div><p class="np-share-status" id="share-status" aria-live="polite"></p></article>' +
+      '<div class="np-action-grid"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card, copy your personalized post and share your result on LinkedIn.</p><div class="np-card-preview"><img id="personality-card-preview" alt="Preview of your downloadable North Pole personality card"></div><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button><button class="np-button" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button><button class="np-button" id="quiz-again" type="button">Take the quiz again</button></div><p class="np-share-status" id="share-status" aria-live="polite"></p><label class="np-post-label" for="linkedin-post-preview">Your LinkedIn post</label><textarea class="np-post-preview" id="linkedin-post-preview" readonly></textarea></article>' +
       '<article class="np-action-card"><div class="np-kicker">Your mix</div><h2>Three strongest matches</h2><p>' + escapeHtml(cardText) + '</p><p><a href="personality.html">Explore the quiz again →</a></p></article></div>' +
       '<div class="np-closing"><p>Every character brings something different to the North Pole. The magic happens when these perspectives work together.</p><p class="np-disclaimer">This personality experience is designed for entertainment and self-reflection. It is not a scientifically validated personality assessment. Your results reflect your selected answers, not a definitive classification of who you are.</p></div>' +
       '</div>';
 
     const sharePost = buildLinkedInPost(result);
+    document.getElementById("linkedin-post-preview").value = sharePost;
+    downloadCard(result, true);
     document.getElementById("download-card").addEventListener("click", function () { downloadCard(result); });
     document.getElementById("copy-post").addEventListener("click", function () { copyPost(sharePost); });
     document.getElementById("share-linkedin").addEventListener("click", function () {
@@ -433,9 +409,9 @@
     if (line && count < maxLines) context.fillText(line, x, y);
   }
 
-  async function downloadCard(result) {
+  async function downloadCard(result, previewOnly) {
     const status = document.getElementById("share-status");
-    status.textContent = "Preparing your personality card...";
+    if (!previewOnly) status.textContent = "Preparing your personality card...";
     const canvas = document.createElement("canvas");
     canvas.width = 1080;
     canvas.height = 1350;
@@ -518,7 +494,13 @@
 
     canvas.toBlob(function (blob) {
       if (!blob) {
-        status.textContent = "Your browser could not create the card.";
+        if (!previewOnly) status.textContent = "Your browser could not create the card.";
+        return;
+      }
+      if (previewOnly) {
+        const preview = document.getElementById("personality-card-preview");
+        const previewUrl = URL.createObjectURL(blob);
+        preview.src = previewUrl;
         return;
       }
       const url = URL.createObjectURL(blob);
