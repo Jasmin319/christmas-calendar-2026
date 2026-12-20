@@ -352,15 +352,15 @@
 
   function buildLinkedInPost(result) {
     const primary = result.primary;
-    const jobTitle = getCardJobTitle(result);
-    return "Apparently, I'm the " + jobTitle + " of the North Pole.\n\n" +
-      "My superpower? " + primary.superpower + "\n\n" +
-      "My known side effect? " + primary.sideEffect + "\n\n" +
-      "Sounds suspiciously accurate.\n\n" +
-      "I discovered my North Pole alter ego in the Data Therapy Christmas personality quiz.\n\n" +
-      "Which character are you?\n\n" +
-      "https://jasmin319.github.io/christmas-calendar-2026/\n\n" +
-      "#DataTherapy #DataAnalytics #Christmas";
+    const posts = {
+      clara:"Apparently, I'm the Chief Why Officer of the North Pole.\n\nI connect data, people and decisions, ask uncomfortable questions and firmly believe that every dashboard should start with a \"why\".\n\nMy gingerbread consumption increases exponentially with the number of ad hoc requests.\n\nFinally, a KPI I don't want to optimize.\n\nWhat's your North Pole alter ego?\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
+      santa:"The results are in. I'm Santa Claus.\n\nI believe every deadline is achievable, every dashboard needs a little more Christmas spirit, and every red KPI could benefit from a more festive shade of green.\n\nMy team calls it scope creep.\nI call it Christmas magic.\n\nWhich North Pole character are you?\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
+      pixel:"Apparently, I'm Pixel, the North Pole's data analyst.\n\nI fix broken measures, investigate mysterious numbers and somehow become responsible for every spreadsheet containing more than three columns.\n\nThis Christmas, I'm finally taking a holiday.\n\nMy first since 2019.\n\nUnless someone finds another data discrepancy.\n\nFind your North Pole alter ego:\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
+      holly:"I'm Holly, the reason Christmas operations are still running.\n\nI believe in teamwork, practical solutions and our official single source of truth.\n\nI also have a secret folder of Excel exports for when that single source of truth stops telling the truth.\n\nIt's not shadow IT. It's Christmas insurance.\n\nWhich North Pole character are you?\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
+      rudolph:"Apparently, I'm Rudolph, Chief Reality Check Officer.\n\nMy superpower is spotting nonsense KPIs.\n\nMy coping mechanism is muttering into my scarf during management meetings.\n\nMy Christmas wish? A metric that actually measures what its name suggests.\n\nI'm not grumpy. I'm data-driven.\n\nDiscover your North Pole alter ego:\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
+      "elf-gpt":"I'm ELF-GPT, Chief Possibility Officer.\n\nI can analyze, automate, summarize, forecast, visualize and explain almost anything.\n\nDo I always know which of these skills to use?\n\nAbsolutely.\n\nConfidence: 100%.\nAccuracy: currently being investigated.\n\nWhich North Pole character are you?\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics"
+    };
+    return posts[primary.id] || posts.clara;
   }
 
   async function copyPost(text) {
@@ -380,11 +380,6 @@
       textarea.remove();
       status.textContent = copied ? "LinkedIn post copied." : "Copy was blocked. Please select and copy the text below:\\n\\n" + text;
     }
-  }
-
-  function roundedRect(context, x, y, width, height, radius) {
-    context.beginPath();
-    context.roundRect(x,y,width,height,radius);
   }
 
   function drawWrappedText(context, text, x, y, maxWidth, lineHeight, maxLines) {
@@ -409,154 +404,23 @@
   async function downloadCard(result, previewOnly) {
     const status = document.getElementById("share-status");
     if (!previewOnly) status.textContent = "Preparing your personality card...";
-    const canvas = document.createElement("canvas");
-    canvas.width = 1080;
-    canvas.height = 1350;
-    const context = canvas.getContext("2d");
     const primary = result.primary;
-    const identity = getCardIdentity(result);
-    const illustrationSrc = getCardIllustration(primary);
-    const image = await loadImage(illustrationSrc);
+    const card = getShareableCard(primary);
 
-    context.fillStyle = "#290e30";
-    context.fillRect(0, 0, 1080, 1350);
-    context.fillStyle = "#fffdf9";
-    roundedRect(context, 30, 30, 1020, 1290, 18);
-    context.fill();
+    if (previewOnly) {
+      const preview = document.getElementById("personality-card-preview");
+      preview.src = card;
+      return;
+    }
 
-    context.textAlign = "left";
-    context.fillStyle = "#290e30";
-    context.font = "900 22px Segoe UI";
-    context.fillText("DATA THERAPY",70,92);
-    context.fillStyle = "#b5137e";
-    context.fillRect(70,108,210,8);
-    context.textAlign = "right";
-    context.fillStyle = "#290e30";
-    context.font = "900 22px Segoe UI";
-    context.fillText("THE NORTH POLE DATA CRISIS",1010,92);
-
-    context.textAlign = "left";
-    context.fillStyle = "#fecd6c";
-    context.font = "italic 900 58px Georgia";
-    context.fillText("I'm",70,214);
-    context.fillStyle = "#290e30";
-    context.font = identity.length > 28 ? "900 74px Georgia" : "900 92px Georgia";
-    drawWrappedText(context, identity.replace(/^I'm\s*/i, "").replace(/!$/, ""), 210, 214, 760, 94, 2);
-
-    context.save();
-    context.translate(760,342);
-    context.rotate(-0.012);
-    context.fillStyle = "#fecd6c";
-    roundedRect(context,-145,-48,340,96,48);
-    context.fill();
-    context.fillStyle = "#290e30";
-    context.textAlign = "center";
-    context.font = "italic 900 30px Georgia";
-    drawWrappedText(context,getCardJobTitle(result),25,-8,310,34,2);
-    context.restore();
-
-    context.save();
-    context.translate(92,330);
-    context.rotate(-0.018);
-    context.fillStyle = "#fffdf9";
-    roundedRect(context,0,0,520,610,18);
-    context.fill();
-    context.save();
-    roundedRect(context,18,18,484,574,18);
-    context.clip();
-    drawContainImage(context,image,18,18,484,574);
-    context.restore();
-    context.restore();
-
-    context.fillStyle = "#b5137e";
-    context.font = "900 24px Segoe UI";
-    context.fillText("SUPERPOWER",650,470);
-    context.fillStyle = "#290e30";
-    context.font = "900 34px Georgia";
-    drawWrappedText(context,primary.superpower,650,526,310,42,5);
-
-    context.fillStyle = "#b5137e";
-    context.font = "900 24px Segoe UI";
-    context.fillText("KNOWN SIDE EFFECT",650,694);
-    context.fillStyle = "#290e30";
-    context.font = "900 34px Georgia";
-    drawWrappedText(context,primary.sideEffect,650,750,310,42,5);
-
-    context.fillStyle = "#290e30";
-    context.beginPath();
-    context.moveTo(30,1040);
-    context.lineTo(1050,1040);
-    context.quadraticCurveTo(1050,1100,1050,1320);
-    context.lineTo(30,1320);
-    context.closePath();
-    context.fill();
-    context.textAlign = "center";
-    context.fillStyle = "#fffdf9";
-    context.font = "900 42px Georgia";
-    context.fillText("Which North Pole character are you?",540,1120);
-    context.fillStyle = "#fecd6c";
-    roundedRect(context,310,1160,460,92,46);
-    context.fill();
-    context.fillStyle = "#290e30";
-    context.font = "900 30px Segoe UI";
-    context.fillText("TAKE THE QUIZ & FIND OUT!",540,1218);
-
-    canvas.toBlob(function (blob) {
-      if (!blob) {
-        if (!previewOnly) status.textContent = "Your browser could not create the card.";
-        return;
-      }
-      if (previewOnly) {
-        const preview = document.getElementById("personality-card-preview");
-        const previewUrl = URL.createObjectURL(blob);
-        preview.src = previewUrl;
-        return;
-      }
-      const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-      const name = (result.hybrid ? "hybrid" : primary.id).replace(/[^a-z0-9-]/gi,"-");
-      link.href = url;
-      link.download = "north-pole-personality-" + name + ".png";
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-      status.textContent = "Your personality card is ready.";
-    }, "image/png");
-  }
-
-  function loadImage(src) {
-    return new Promise(function (resolve, reject) {
-      const image = new Image();
-      image.onload = function () { resolve(image); };
-      image.onerror = reject;
-      image.src = src;
-    });
-  }
-
-  function drawCoverImage(context, image, x, y, width, height) {
-    const scale = Math.max(width / image.width, height / image.height);
-    const drawWidth = image.width * scale;
-    const drawHeight = image.height * scale;
-    context.drawImage(image, x + (width - drawWidth) / 2, y + (height - drawHeight) / 2, drawWidth, drawHeight);
-  }
-
-  function drawContainImage(context, image, x, y, width, height) {
-    const sourceHeight = Math.floor(image.height * 0.68);
-    const scale = Math.min(width / image.width, height / sourceHeight);
-    const drawWidth = image.width * scale;
-    const drawHeight = sourceHeight * scale;
-    context.drawImage(
-      image,
-      0,
-      0,
-      image.width,
-      sourceHeight,
-      x + (width - drawWidth) / 2,
-      y + (height - drawHeight) / 2,
-      drawWidth,
-      drawHeight
-    );
+    const link = document.createElement("a");
+    link.href = card;
+    link.download = card.split("/").pop();
+    link.target = "_blank";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    status.textContent = "Your personality card is ready.";
   }
 
   function getCardIllustration(character) {
@@ -569,6 +433,18 @@
       rudolph:"Characters/Rudoloh.png"
     };
     return illustrations[character.id];
+  }
+
+  function getShareableCard(primary) {
+    const cards = {
+      clara:"personality/shareable-cards/Clara Claus.png",
+      pixel:"personality/shareable-cards/Pixel.png",
+      "elf-gpt":"personality/shareable-cards/ELF-GPT.png",
+      santa:"personality/shareable-cards/Santa Claus.png",
+      holly:"personality/shareable-cards/Holly.png",
+      rudolph:"personality/shareable-cards/Rudolph.png"
+    };
+    return cards[primary.id] || cards.clara;
   }
 
   function getCardIdentity(result) {
