@@ -54,5 +54,11 @@ When working on this North Pole Data Crisis app:
 - Put the Fieldbook before Wrapped in the homepage. Wrapped cards remain “Coming soon” until publication is explicitly requested.
 - Use the preferred 4000 × 6000 `Jasmin Simader portrait.jpg` for author content. Do not replace it with the low-resolution article portrait.
 - Write the author name as `DI Jasmin Simader, MBA`; do not repeat DI/MBA in the role line.
+- The author area provides Email, Data Therapy, LinkedIn and YouTube; do not add a scheduling button unless explicitly requested.
+- The chapter filters are All, Data Platform & AI, Decision Making, Semantic Modeling and Change & Culture.
+- Character cards use 4+3 at desktop, 2 columns at tablet/mobile widths, and 1 card per row at 480 px or below.
+- Keep Deep Plum `#290E30` throughout the lesson overview, category panels, dark cards and primary buttons.
+- The footer includes the 2026 copyright line and a link to `impressum.html`.
+- The English imprint must preserve the supplied exact Austrian content and address.
 - Add Auri `auri-logo.png` as favicon, canonical metadata, Open Graph metadata, structured data, `robots.txt` and `sitemap.xml`.
 - After edits, validate homepage and lesson/chapter pages at 1440 px and 390 px, confirm no horizontal overflow, no broken image or link, and verify GitHub Pages HTTP 200.
