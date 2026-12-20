@@ -552,6 +552,14 @@
       font-size:1.14rem;
       line-height:1.16;
     }
+    .np-lesson-card-question {
+      margin:0 0 10px;
+      color:var(--white);
+      font-family:"Segoe UI",Aptos,Arial,sans-serif;
+      font-size:.92rem;
+      line-height:1.35;
+    }
+    .np-lesson-card:hover .np-lesson-card-question { color:var(--muted); }
     .np-lesson-card span:last-child { margin-top:auto; color:var(--soft-gold); font-size:.76rem; font-weight:900; }
     .np-lesson-card:hover span:last-child { color:var(--pink); }
 
@@ -1061,6 +1069,32 @@
       change:{title:"Change & Communication",description:"Adoption, psychology, trust, accessibility and knowledge management."},
       platform:{title:"Microsoft Data Platform & AI",description:"Power BI, DAX Query View, AI verification, governance and business context."}
     };
+    const centralQuestions={
+      1:"What if your dashboard is green, but your business is failing?",
+      2:"How many dashboards does an organization really need?",
+      3:"What happens when everyone measures the same thing differently?",
+      4:"What happens when critical business knowledge lives in one person's head?",
+      5:"How do you find data you don't know is missing?",
+      6:"Can a KPI punish people for doing a good job?",
+      7:"When is it time to let a dashboard go?",
+      8:"How quickly can your users find what really matters?",
+      9:"Can a single filter change the meaning of your numbers?",
+      10:"Are your KPIs rewarding the wrong behavior?",
+      11:"Does a red KPI always mean something is wrong?",
+      12:"What happens when your data speaks a different regional language?",
+      13:"Is your semantic model reflecting the business or its historical chaos?",
+      14:"Can you trust a measure that nobody can explain?",
+      15:"What happens when AI sounds more confident than the evidence allows?",
+      16:"Can one department's success become another department's problem?",
+      17:"Whose knowledge are we losing through inaccessible reporting?",
+      18:"How much technical debt is hiding in your semantic model?",
+      19:"Are your KPIs working towards the same goal?",
+      20:"What if bad news is actually the best news?",
+      21:"What makes a dashboard genuinely useful?",
+      22:"Why do people trust their spreadsheets more than your BI solution?",
+      23:"Have you tested what happens when reality doesn't follow the plan?",
+      24:"What does success look like when your team no longer needs you?"
+    };
     const lessonGrid=document.getElementById("lesson-card-grid");
     const lessonCategoryTitle=document.getElementById("lesson-category-title");
     const lessonCategoryCount=document.getElementById("lesson-category-count");
@@ -1073,6 +1107,7 @@
         <a class="np-lesson-card" href="lessons/lesson-${String(item[0]).padStart(2,"0")}.html">
           <span class="np-lesson-card-number">Lesson ${String(item[0]).padStart(2,"0")}</span>
           <strong>${item[2]}</strong>
+          <p class="np-lesson-card-question">${centralQuestions[item[0]]}</p>
           <span>Explore this lesson →</span>
         </a>
       `).join("");
