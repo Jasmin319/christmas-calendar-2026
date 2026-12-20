@@ -739,7 +739,7 @@
       const article=document.createElement("article");
       article.className="np-chapter";
       article.dataset.category=chapter[2];
-      article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}" loading="lazy"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
+      article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
       grid.appendChild(article);
     });
     document.querySelectorAll(".np-filter").forEach(button=>{
