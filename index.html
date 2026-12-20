@@ -729,6 +729,33 @@
       .np-author { grid-template-columns:1fr; gap:24px; padding:24px 18px; }
       .np-author-image { height:300px; }
     }
+    @media (max-width:480px) {
+      .np-team {
+        grid-template-columns:minmax(0,1fr);
+        max-width:300px;
+        justify-items:stretch;
+      }
+      .np-person:nth-child(n) {
+        grid-column:auto;
+        width:100%;
+      }
+      .np-person-image {
+        height:220px;
+      }
+      .np-person-image img {
+        height:220px;
+      }
+      .np-person-copy {
+        padding:18px 16px 20px;
+      }
+      .np-person-copy strong {
+        font-size:1.28rem;
+      }
+      .np-person-copy span {
+        min-height:0;
+        font-size:.92rem;
+      }
+    }
   </style>
 </head>
 <body>
