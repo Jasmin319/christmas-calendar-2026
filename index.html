@@ -629,16 +629,14 @@
     .np-personality-feature .np-fieldbook-art {
       margin:18px;
       border-radius:12px;
-      background:linear-gradient(135deg,#351140,#290e30);
+      background:radial-gradient(circle at 50% 20%,rgba(255,255,255,.95) 0 2px,transparent 3px),linear-gradient(180deg,#eef3ff 0%,#dce6f7 74%,#f8fbff 100%);
+      background-size:22px 22px,100% 100%;
       padding:18px;
     }
-    .np-personality-feature .np-fieldbook-art img {
-      min-height:0;
-      height:150px;
-      object-fit:cover;
-      object-position:top;
-      border-radius:8px;
-    }
+    .np-personality-feature .np-character-card-grid { width:100%; max-width:320px; margin:auto }
+    .np-personality-feature .np-character-card { width:145px; height:124px }
+    .np-personality-feature .np-character-card img { width:100%; min-height:0; height:94px; object-fit:cover; object-position:top; border-radius:0 }
+    .np-personality-feature .np-character-card strong { height:30px; display:flex; align-items:center; justify-content:center; font-family:Georgia,"Times New Roman",serif; font-size:.92rem }
     .np-personality-feature .np-fieldbook-copy p {
       max-width:620px;
       font-size:1.075rem;
@@ -883,7 +881,15 @@
             <p style="margin:12px 0 0;color:var(--muted);font-size:.88rem">Warning: Your colleagues might recognize you.</p>
           </div>
           <div class="np-fieldbook-art" aria-label="North Pole character portraits">
-            <img class="np-personality-gallery" src="personality/gallery/A Magical Christmas Character Gallery.png" alt="A magical gallery of the North Pole characters">
+            <div class="np-character-card-grid">
+              <article class="np-character-card np-character-card-featured"><img src="personality/character-cards/Clara Claus.png" alt="Clara Claus character card"><strong>Clara Claus</strong></article>
+              <article class="np-character-card"><img src="personality/character-cards/Santa Claus.png" alt="Santa Claus character card"><strong>Santa Claus</strong></article>
+              <article class="np-character-card"><img src="personality/character-cards/Holly.png" alt="Holly character card"><strong>Holly</strong></article>
+              <article class="np-character-card"><img src="personality/character-cards/Pixel.png" alt="Pixel character card"><strong>Pixel</strong></article>
+              <article class="np-character-card"><img src="personality/character-cards/Noel.png" alt="Noel character card"><strong>Noel</strong></article>
+              <article class="np-character-card"><img src="personality/character-cards/ELF-GPT.png" alt="ELF-GPT character card"><strong>ELF-GPT</strong></article>
+              <article class="np-character-card"><img src="personality/character-cards/Rudolph.png" alt="Rudolph character card"><strong>Rudolph</strong></article>
+            </div>
           </div>
         </div>
       </div>
