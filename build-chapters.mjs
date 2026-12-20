@@ -67,7 +67,8 @@ for (let day = 1; day <= 24; day += 1) {
     <nav class="chapter-navigation" aria-label="Chapter navigation">
       ${previousDay ? `<a class="chapter-navigation-link" href="Day_${String(previousDay).padStart(2, "0")}.html"><span>Previous chapter</span><strong>Day ${String(previousDay).padStart(2, "0")}</strong></a>` : `<a class="chapter-navigation-link" href="../index.html#chapters"><span>Start the journey</span><strong>All chapters</strong></a>`}
       ${nextDay ? `<a class="chapter-navigation-link chapter-navigation-next" href="Day_${String(nextDay).padStart(2, "0")}.html"><span>Next chapter</span><strong>Day ${String(nextDay).padStart(2, "0")} →</strong></a>` : `<a class="chapter-navigation-link chapter-navigation-next" href="../index.html#chapters"><span>Journey complete</span><strong>Back to all chapters →</strong></a>`}
-    </nav>`;
+    </nav>
+    <a class="lesson-link" href="../lessons/lesson-${number}.html">Explore this chapter's business lesson →</a>`;
 
   const html = `<!doctype html>
 <html lang="en">
@@ -91,6 +92,7 @@ for (let day = 1; day <= 24; day += 1) {
     .chapter-navigation-link span{color:#756c7a;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
     .chapter-navigation-link strong{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem}
     .chapter-navigation-next{text-align:right}
+    .lesson-link{display:block;margin-top:14px;font-size:.9rem;font-weight:900;text-decoration:none;text-align:right}
     @media(max-width:760px){.chapter{width:min(100% - 28px,1120px);padding-top:24px}.layout{grid-template-columns:1fr;gap:24px}.visual{position:static;width:min(280px,85%);margin:0 auto 18px}.top{align-items:flex-start}.top span{max-width:200px;text-align:right}}
   </style>
 </head>

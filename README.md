@@ -8,6 +8,8 @@ Static website for the permanent North Pole Data Crisis learning experience.
 - `Characters/` - clickable character portraits and profile gallery
 - `Day_01.png` through `Day_24.png` - chapter and mission images
 - `chapters/Day_01.html` through `chapters/Day_24.html` - static chapter pages
+- `lessons/lesson-01.html` through `lessons/lesson-24.html` - business lesson and take-away pages
+- `lessons/sources/` - copied Substack drafts for the available episodes
 - `Clara-Claus-Fieldbook.pdf` - downloadable Fieldbook
 - `Clara-Claus-Fieldbook.docx` - editable Fieldbook draft
 - `ELF-GPT_Wrapped_2026.md` - ELF-GPT Wrapped article

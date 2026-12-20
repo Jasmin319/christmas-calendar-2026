@@ -408,6 +408,9 @@
     .np-pillar p { margin:0; color:#dcd4df; }
     .np-pillar ul { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 0; padding:0; list-style:none; }
     .np-pillar li { border:1px solid rgba(254,205,108,.24); border-radius:999px; padding:4px 8px; color:var(--soft-gold); font-size:.75rem; }
+    .np-pillar li a { display:block; max-width:210px; color:var(--soft-gold); font-size:.78rem; line-height:1.25; text-decoration:none; }
+    .np-pillar li a span { display:block; color:var(--white); font-size:.68rem; letter-spacing:.04em; }
+    .np-pillar li:has(a) { max-width:none; border-radius:8px; padding:7px 9px; }
 
     .np-wrapped-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
     .np-wrapped {
@@ -692,13 +695,19 @@
         characterDialog.removeAttribute("open");
       }
     };
-    characterDialog.querySelector(".np-character-close").addEventListener("click",closeCharacter);
+    characterDialog.querySelector(".np-character-close").onclick=closeCharacter;
     characterDialog.addEventListener("click",(event)=>{
       if(event.target===characterDialog) closeCharacter();
     });
     characterDialog.addEventListener("cancel",(event)=>{
       event.preventDefault();
       closeCharacter();
+    });
+    characterDialog.addEventListener("keydown",(event)=>{
+      if(event.key==="Escape"){
+        event.preventDefault();
+        closeCharacter();
+      }
     });
 
     characters.forEach((character)=>{
@@ -728,6 +737,43 @@
         characterDialog.showModal();
       });
       characterGrid.appendChild(card);
+    });
+
+    const businessLessons=[
+      [1,"decision","Your Dashboard Is Green. But Is Your Business Really Doing Well?"],
+      [2,"decision","Why More Dashboards Don't Lead to Better Decisions"],
+      [3,"decision","Same KPI, Different Numbers: Why Your Business Needs Shared Definitions"],
+      [4,"change","What Happens When the Only Person Who Understands Your Data Leaves?"],
+      [5,"semantic","Why Your Data Quality KPIs Should Lead to Action, Not Just Alerts"],
+      [6,"decision","Are You Measuring Your Employees Against KPIs They Cannot Influence?"],
+      [7,"change","Why Nobody Uses Your Power BI Reports"],
+      [8,"decision","You Have Three Seconds to Make Your Dashboard Matter"],
+      [9,"platform","When Power BI Slicers Create More Confusion Than Clarity"],
+      [10,"change","How Poorly Designed KPIs Reward the Wrong Behavior"],
+      [11,"change","Why Red KPIs Aren't Always Bad News"],
+      [12,"semantic","How Regional Date Formats Can Silently Corrupt Your Data"],
+      [13,"semantic","Why Your Power BI Semantic Model Keeps Returning the Wrong Numbers"],
+      [14,"semantic","Can You Still Explain Your Own DAX Measures?"],
+      [15,"platform","Why AI Needs Business Context, Not Just Data"],
+      [16,"decision","When Better KPIs Lead to Worse Business Results"],
+      [17,"change","Who Are You Excluding With Your Power BI Reports?"],
+      [18,"semantic","The Hidden Cost of Unused DAX Measures"],
+      [19,"decision","How Do Your KPIs Support the Decisions That Matter?"],
+      [20,"decision","What Changed Behind the Red KPI?"],
+      [21,"decision","All I Want Is One Good Dashboard — What Should It Do?"],
+      [22,"change","Why Do People Resist Trusted Data?"],
+      [23,"platform","How Do You Test a Report Before Something Goes Wrong?"],
+      [24,"decision","What Is the Real Purpose of Data?"]
+    ];
+    const pillarElements=document.querySelectorAll(".np-pillar");
+    const categoryKeys=["decision","semantic","change","platform"];
+    pillarElements.forEach((pillar,index)=>{
+      const list=pillar.querySelector("ul");
+      if(!list) return;
+      list.innerHTML=businessLessons
+        .filter(item=>item[1]===categoryKeys[index])
+        .map(item=>`<li><a href="lessons/lesson-${String(item[0]).padStart(2,"0")}.html"><span>Lesson ${String(item[0]).padStart(2,"0")}</span>${item[2]}</a></li>`)
+        .join("");
     });
 
     const chapters = [
