@@ -318,6 +318,7 @@
       position:absolute;
       right:14px;
       top:14px;
+      z-index:10;
       width:40px;
       height:40px;
       border:1px solid var(--line);
@@ -684,11 +685,20 @@
     document.body.appendChild(characterDialog);
 
     const closeCharacter=()=>{
-      if(characterDialog.open) characterDialog.close();
+      if(!characterDialog.open) return;
+      if(typeof characterDialog.close==="function"){
+        characterDialog.close("close");
+      }else{
+        characterDialog.removeAttribute("open");
+      }
     };
     characterDialog.querySelector(".np-character-close").addEventListener("click",closeCharacter);
     characterDialog.addEventListener("click",(event)=>{
       if(event.target===characterDialog) closeCharacter();
+    });
+    characterDialog.addEventListener("cancel",(event)=>{
+      event.preventDefault();
+      closeCharacter();
     });
 
     characters.forEach((character)=>{
