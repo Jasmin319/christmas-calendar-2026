@@ -1,0 +1,96 @@
+import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const repo = path.dirname(fileURLToPath(import.meta.url));
+const source = "C:\\Users\\JasminSimader\\Documents\\Data Therapy Brain\\Knowledge\\Christmas 2026";
+const outDir = path.join(repo, "chapters");
+mkdirSync(outDir, { recursive: true });
+
+function escapeHtml(value) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function inlineHtml(value) {
+  return escapeHtml(value)
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/\*([^*]+)\*/g, "<em>$1</em>");
+}
+
+for (let day = 1; day <= 24; day += 1) {
+  const number = String(day).padStart(2, "0");
+  const file = path.join(source, `Day_${number}.md`);
+  let markdown = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
+  markdown = markdown.replace(/^---\n[\s\S]*?\n---\n/, "");
+
+  let title = `Day ${day}`;
+  const paragraphs = [];
+  let buffer = [];
+  const flush = () => {
+    if (buffer.length) {
+      paragraphs.push(buffer.join(" ").trim());
+      buffer = [];
+    }
+  };
+
+  for (const raw of markdown.split("\n")) {
+    const line = raw.trim();
+    if (!line) {
+      flush();
+      continue;
+    }
+    if (/^# /.test(line) || /^\*December /.test(line)) continue;
+    const heading = line.match(/^##\s*\*{0,2}(Day\s*\d+\s*\|\s*.+?)\*{0,2}$/);
+    if (heading) {
+      title = heading[1];
+      continue;
+    }
+    buffer.push(line);
+  }
+  flush();
+
+  const body = paragraphs
+    .filter((paragraph) => !/^Today's learning:/i.test(paragraph))
+    .filter((paragraph) => !/^(?:\*\*)?(?:Try this:|Your turn:|Your Christmas gift:)/i.test(paragraph))
+    .map((paragraph) => `<p>${inlineHtml(paragraph)}</p>`)
+    .join("\n");
+
+  const html = `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(title)} | The North Pole Data Crisis</title>
+  <meta name="description" content="${escapeHtml(title)} - a chapter from The North Pole Data Crisis.">
+  <style>
+    :root{--plum:#290e30;--paper:#f7f4ef;--pink:#b5137e;--gold:#fcab0e;--soft:#fecd6c;--muted:#756c7a}
+    *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--plum);font-family:"Segoe UI",Aptos,Arial,sans-serif;line-height:1.65}
+    a{color:var(--pink)} .chapter{width:min(1120px,calc(100% - 40px));margin:auto;padding:44px 0 80px}
+    .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+    .top a{font-weight:800;text-decoration:none}.kicker{color:var(--pink);text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:900}
+    .layout{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
+    .visual{position:sticky;top:24px;border-radius:6px 6px 60px 6px;overflow:hidden;box-shadow:14px 14px 0 var(--soft);background:var(--plum)}
+    .visual img{width:100%;display:block} article{min-width:0} h1{margin:.35rem 0 26px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,6vw,5rem);line-height:.98;letter-spacing:-.04em}
+    article p{font-size:1.08rem;margin:0 0 1.15em} strong{color:var(--pink)} code{font-family:Consolas,monospace;background:#fff;border-radius:4px;padding:2px 5px}
+    @media(max-width:760px){.chapter{width:min(100% - 28px,1120px);padding-top:24px}.layout{grid-template-columns:1fr;gap:24px}.visual{position:static;width:min(280px,85%);margin:0 auto 18px}.top{align-items:flex-start}.top span{max-width:200px;text-align:right}}
+  </style>
+</head>
+<body>
+  <main class="chapter">
+    <nav class="top"><a href="../index.html">← Back to the North Pole</a><span class="kicker">Chapter ${number} / 24</span></nav>
+    <div class="layout">
+      <aside class="visual"><img src="../Day_${number}.png" alt="Mission image for ${escapeHtml(title)}"></aside>
+      <article><div class="kicker">The North Pole Data Crisis</div><h1>${escapeHtml(title)}</h1>${body}</article>
+    </div>
+  </main>
+</body>
+</html>`;
+
+  writeFileSync(path.join(outDir, `Day_${number}.html`), html);
+}
+
+console.log("Generated 24 chapter pages.");

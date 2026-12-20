@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The North Pole Data Crisis - 24 Lessons in Power BI &amp; AI</title>
+  <meta name="description" content="Explore 24 stories and practical lessons on Power BI, AI, KPIs and data adoption. Includes a free workbook for better BI and decision-making.">
+  <style>
+    :root {
+      --ink:#24152d;
+      --plum:#290e30;
+      --violet:#281c46;
+      --paper:#f7f4ef;
+      --white:#fffdf9;
+      --gold:#fcab0e;
+      --soft-gold:#fecd6c;
+      --pink:#b5137e;
+      --cyan:#00c4cc;
+      --muted:#756c7a;
+      --line:#ddd4df;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body {
+      margin:0;
+      background:var(--paper);
+      color:var(--ink);
+      font-family:"Segoe UI",Aptos,Arial,sans-serif;
+      font-size:16px;
+      line-height:1.55;
+    }
+    a { color:inherit; }
+    .np-shell { overflow:hidden; }
+    .np-container { width:min(1180px,calc(100% - 40px)); margin:auto; }
+    .np-kicker {
+      color:var(--pink);
+      font-size:.72rem;
+      line-height:1.2;
+      font-weight:900;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+    }
+
+    .np-hero {
+      min-height:660px;
+      background:var(--white);
+      border-bottom:1px solid var(--line);
+    }
+    .np-hero-grid {
+      min-height:660px;
+      display:grid;
+      grid-template-columns:minmax(0,1.08fr) minmax(380px,.92fr);
+      align-items:center;
+      gap:34px;
+    }
+    .np-hero-copy { padding:64px 0; }
+    .np-hero h1 {
+      max-width:760px;
+      margin:.45rem 0 1.2rem;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(4rem,7.8vw,7.2rem);
+      line-height:.82;
+      letter-spacing:-.075em;
+      color:var(--plum);
+    }
+    .np-hero h1 em { display:block; color:var(--pink); font-weight:400; }
+    .np-lead {
+      max-width:590px;
+      margin:0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(1.25rem,2vw,1.65rem);
+      line-height:1.32;
+      color:var(--ink);
+    }
+    .np-proof {
+      max-width:580px;
+      margin:18px 0 0;
+      color:var(--muted);
+      font-size:.98rem;
+    }
+    .np-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .np-button {
+      min-height:50px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:.72rem 1.15rem;
+      border:1px solid var(--plum);
+      border-radius:8px;
+      background:transparent;
+      color:var(--plum);
+      font-weight:850;
+      text-decoration:none;
+      transition:.18s ease;
+    }
+    .np-button:hover { transform:translateY(-2px); box-shadow:0 8px 20px rgba(41,14,48,.12); }
+    .np-button-primary { background:var(--plum); color:white; }
+    .np-hero-visual {
+      position:relative;
+      height:548px;
+      border-radius:6px 6px 80px 6px;
+      overflow:hidden;
+      background:var(--plum);
+      box-shadow:18px 18px 0 var(--soft-gold);
+    }
+    .np-hero-visual img { width:100%; height:100%; object-fit:cover; display:block; }
+    .np-hero-visual::after {
+      content:"24 CHAPTERS";
+      position:absolute;
+      left:18px;
+      bottom:18px;
+      padding:8px 11px;
+      border-radius:4px;
+      background:var(--plum);
+      color:white;
+      font-size:.72rem;
+      font-weight:900;
+      letter-spacing:.12em;
+    }
+
+    .np-intro { padding:42px 0; background:var(--white); border-bottom:1px solid var(--line); }
+    .np-intro-grid {
+      display:grid;
+      grid-template-columns:1.2fr repeat(3,.8fr);
+      align-items:center;
+    }
+    .np-intro-copy { padding-right:32px; }
+    .np-intro-copy h2 {
+      margin:.25rem 0 0;
+      max-width:520px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2rem,4vw,3.15rem);
+      line-height:1.02;
+      letter-spacing:-.035em;
+    }
+    .np-metric {
+      min-height:118px;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:10px 22px;
+      border-left:1px solid var(--line);
+    }
+    .np-metric strong {
+      color:var(--pink);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:3.25rem;
+      line-height:1;
+    }
+    .np-metric span { margin-top:7px; color:var(--muted); font-weight:800; }
+
+    .np-section { padding:82px 0; }
+    .np-section-dark { background:var(--plum); color:white; }
+    .np-section-violet { background:var(--violet); color:white; }
+    .np-section-heading {
+      display:grid;
+      grid-template-columns:220px 1fr;
+      gap:28px;
+      align-items:start;
+      margin-bottom:34px;
+    }
+    .np-section-heading h2 {
+      max-width:760px;
+      margin:0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2.4rem,5vw,4.6rem);
+      line-height:.98;
+      letter-spacing:-.045em;
+    }
+    .np-section-heading .np-kicker { margin-top:10px; }
+    .np-section-dark .np-kicker,
+    .np-section-violet .np-kicker { color:var(--soft-gold); }
+
+    .np-journeys { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .np-journey {
+      min-height:260px;
+      display:flex;
+      flex-direction:column;
+      padding:26px;
+      border-right:1px solid var(--line);
+      text-decoration:none;
+      transition:.18s ease;
+    }
+    .np-journey:last-child { border-right:0; }
+    .np-journey:hover { background:var(--white); box-shadow:0 16px 40px rgba(41,14,48,.08); }
+    .np-journey-index {
+      display:block;
+      color:var(--pink);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:2.2rem;
+      line-height:1;
+    }
+    .np-journey h3 { margin:40px 0 8px; font-size:1.35rem; }
+    .np-journey p { max-width:300px; margin:0; color:var(--muted); }
+    .np-journey span:last-child { margin-top:auto; color:var(--pink); font-weight:900; }
+
+    .np-team {
+      display:grid;
+      grid-template-columns:repeat(7,1fr);
+      gap:10px;
+    }
+    .np-person {
+      min-height:220px;
+      padding:16px 12px;
+      border:1px solid rgba(254,205,108,.22);
+      border-radius:6px;
+      background:rgba(255,255,255,.035);
+      text-align:center;
+    }
+    .np-avatar {
+      width:78px;
+      height:78px;
+      display:grid;
+      place-items:center;
+      margin:4px auto 16px;
+      border-radius:50%;
+      border:1px solid var(--soft-gold);
+      color:var(--soft-gold);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:2.2rem;
+    }
+    .np-person strong { display:block; }
+    .np-person span { display:block; margin-top:7px; color:#dcd4df; font-size:.78rem; line-height:1.35; }
+
+    .np-chapter-bar {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      margin-bottom:24px;
+    }
+    .np-filters { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
+    .np-filter {
+      min-height:38px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:white;
+      color:var(--ink);
+      padding:7px 11px;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .np-filter.active { background:var(--plum); color:white; border-color:var(--plum); }
+    .np-chapters { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .np-chapter {
+      min-width:0;
+      overflow:hidden;
+      border:1px solid var(--line);
+      border-radius:6px;
+      background:white;
+      transition:.18s ease;
+    }
+    .np-chapter:hover { transform:translateY(-4px); box-shadow:0 16px 36px rgba(41,14,48,.10); }
+    .np-chapter.hidden { display:none; }
+    .np-chapter-media { position:relative; aspect-ratio:4/5; overflow:hidden; background:var(--plum); }
+    .np-chapter-media img { width:100%; height:100%; display:block; object-fit:cover; transition:.25s ease; }
+    .np-chapter:hover img { transform:scale(1.025); }
+    .np-chapter-number {
+      position:absolute;
+      left:10px;
+      top:10px;
+      min-width:42px;
+      height:42px;
+      display:grid;
+      place-items:center;
+      border-radius:50%;
+      background:var(--white);
+      color:var(--plum);
+      font-family:Georgia,"Times New Roman",serif;
+      font-weight:900;
+    }
+    .np-chapter-body { min-height:190px; display:flex; flex-direction:column; padding:16px; }
+    .np-chapter-body h3 { margin:0 0 7px; font-family:Georgia,"Times New Roman",serif; font-size:1.18rem; line-height:1.12; }
+    .np-chapter-body p { margin:0 0 12px; color:var(--muted); font-size:.86rem; }
+    .np-chapter-body a { margin-top:auto; color:var(--pink); font-size:.84rem; font-weight:900; text-decoration:none; }
+
+    .np-pillars { display:grid; grid-template-columns:1fr 1fr; border:1px solid rgba(254,205,108,.18); }
+    .np-pillar {
+      min-height:260px;
+      display:grid;
+      grid-template-columns:94px 1fr;
+      gap:20px;
+      padding:28px;
+      border-right:1px solid rgba(254,205,108,.18);
+      border-bottom:1px solid rgba(254,205,108,.18);
+    }
+    .np-pillar:nth-child(2n) { border-right:0; }
+    .np-pillar:nth-child(n+3) { border-bottom:0; }
+    .np-pillar-number {
+      width:72px;
+      height:72px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--soft-gold);
+      border-radius:50%;
+      color:var(--soft-gold);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:1.7rem;
+    }
+    .np-pillar h3 { margin:.15rem 0 .55rem; font-family:Georgia,"Times New Roman",serif; font-size:1.55rem; line-height:1.08; }
+    .np-pillar p { margin:0; color:#dcd4df; }
+    .np-pillar ul { display:flex; flex-wrap:wrap; gap:6px; margin:16px 0 0; padding:0; list-style:none; }
+    .np-pillar li { border:1px solid rgba(254,205,108,.24); border-radius:999px; padding:4px 8px; color:var(--soft-gold); font-size:.75rem; }
+
+    .np-wrapped-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .np-wrapped {
+      min-height:430px;
+      position:relative;
+      overflow:hidden;
+      border-radius:6px;
+      background:var(--plum);
+    }
+    .np-wrapped img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.70; }
+    .np-wrapped::after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(180deg,transparent 25%,rgba(41,14,48,.98) 94%);
+    }
+    .np-wrapped-copy { position:absolute; z-index:2; left:0; right:0; bottom:0; padding:28px; color:white; }
+    .np-wrapped-copy .np-kicker { color:var(--soft-gold); }
+    .np-wrapped-copy h3 { max-width:520px; margin:.45rem 0 .55rem; font-family:Georgia,"Times New Roman",serif; font-size:2rem; line-height:1.05; }
+    .np-wrapped-copy p { max-width:530px; color:#e2dde6; }
+    .np-wrapped-copy a { color:var(--soft-gold); font-weight:900; text-decoration:none; }
+
+    .np-fieldbook {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 390px;
+      min-height:470px;
+      border:1px solid var(--line);
+      background:white;
+    }
+    .np-fieldbook-copy { display:flex; flex-direction:column; justify-content:center; padding:46px; }
+    .np-fieldbook-copy h2 { max-width:650px; margin:.35rem 0 .8rem; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.8rem,5vw,4.8rem); line-height:.95; letter-spacing:-.045em; }
+    .np-fieldbook-copy ul { columns:2; column-gap:28px; margin:18px 0 0; padding-left:1.1rem; color:var(--muted); }
+    .np-fieldbook-art {
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 50% 20%,rgba(254,205,108,.24),transparent 24%),
+        var(--plum);
+      color:white;
+    }
+    .np-book {
+      width:220px;
+      height:300px;
+      display:grid;
+      place-items:center;
+      border:1px solid var(--soft-gold);
+      border-radius:5px 14px 14px 5px;
+      background:#352840;
+      box-shadow:18px 18px 0 rgba(252,171,14,.12);
+      text-align:center;
+    }
+    .np-book strong { display:block; color:var(--soft-gold); font-family:Georgia,"Times New Roman",serif; font-size:5.5rem; line-height:.8; }
+    .np-book span { display:block; margin-top:12px; letter-spacing:.12em; font-weight:900; }
+
+    .np-footer {
+      padding:56px 0;
+      background:var(--white);
+      border-top:1px solid var(--line);
+      text-align:center;
+    }
+    .np-footer h2 { max-width:820px; margin:.5rem auto .75rem; font-family:Georgia,"Times New Roman",serif; font-size:clamp(2.5rem,5vw,4.6rem); line-height:.98; letter-spacing:-.045em; }
+    .np-footer p { color:var(--muted); }
+
+    @media (max-width:980px) {
+      .np-hero-grid { grid-template-columns:1fr 340px; }
+      .np-hero-visual { height:500px; }
+      .np-team { grid-template-columns:repeat(4,1fr); }
+      .np-chapters { grid-template-columns:repeat(3,1fr); }
+      .np-fieldbook { grid-template-columns:minmax(0,1fr) 320px; }
+    }
+    @media (max-width:680px) {
+      .np-container { width:min(100% - 28px,1180px); }
+      .np-hero-grid { min-height:auto; grid-template-columns:1fr; }
+      .np-hero-copy { padding:52px 0 34px; }
+      .np-hero h1 { font-size:clamp(3.7rem,18vw,5.4rem); }
+      .np-hero-visual { height:380px; margin-bottom:40px; box-shadow:10px 10px 0 var(--soft-gold); }
+      .np-intro-grid { grid-template-columns:1fr 1fr; }
+      .np-intro-copy { grid-column:1/-1; padding:0 0 22px; }
+      .np-metric { border-top:1px solid var(--line); border-left:0; padding:18px 10px 18px 0; }
+      .np-metric:last-child { border-left:1px solid var(--line); padding-left:14px; }
+      .np-section { padding:58px 0; }
+      .np-section-heading { grid-template-columns:1fr; gap:8px; }
+      .np-journeys { grid-template-columns:1fr; }
+      .np-journey { border-right:0; border-bottom:1px solid var(--line); }
+      .np-journey:last-child { border-bottom:0; }
+      .np-team { grid-template-columns:repeat(2,1fr); }
+      .np-chapter-bar { align-items:flex-start; flex-direction:column; }
+      .np-filters { justify-content:flex-start; }
+      .np-chapters { grid-template-columns:repeat(2,1fr); }
+      .np-chapter-body { min-height:180px; }
+      .np-pillars { grid-template-columns:1fr; }
+      .np-pillar { grid-template-columns:74px 1fr; border-right:0; border-bottom:1px solid rgba(254,205,108,.18); }
+      .np-pillar:nth-child(n+3) { border-bottom:1px solid rgba(254,205,108,.18); }
+      .np-pillar:last-child { border-bottom:0; }
+      .np-wrapped-grid { grid-template-columns:1fr; }
+      .np-wrapped { min-height:380px; }
+      .np-fieldbook { grid-template-columns:1fr; }
+      .np-fieldbook-copy { padding:32px 22px; }
+      .np-fieldbook-copy ul { columns:1; }
+      .np-fieldbook-art { min-height:350px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="np-shell">
+    <header class="np-hero">
+      <div class="np-container np-hero-grid">
+        <div class="np-hero-copy">
+          <div class="np-kicker">DATA THERAPY · LEARNING THROUGH STORIES</div>
+          <h1>The North Pole <em>Data Crisis</em></h1>
+          <p class="np-lead">A Christmas story about data, decisions and the wonderfully complicated humans behind them.</p>
+          <p class="np-proof">47 dashboards. Conflicting KPIs. Historically grown semantic models. An overly enthusiastic AI assistant.</p>
+          <div class="np-actions">
+            <a class="np-button np-button-primary" href="#chapters">Read the story ↓</a>
+            <a class="np-button" href="#lessons">Explore the lessons</a>
+          </div>
+        </div>
+        <div class="np-hero-visual">
+          <img src="Cozy%20North%20Pole%20Office%20Scene.png" alt="A cozy North Pole office at the heart of the data crisis">
+        </div>
+      </div>
+    </header>
+
+    <section class="np-intro" aria-label="North Pole learning package">
+      <div class="np-container np-intro-grid">
+        <div class="np-intro-copy"><div class="np-kicker">Choose your journey</div><h2>Stories for curiosity. Lessons for practice.</h2></div>
+        <div class="np-metric"><strong>24</strong><span>Chapters</span></div>
+        <div class="np-metric"><strong>24</strong><span>Practical missions</span></div>
+        <div class="np-metric"><strong>40</strong><span>Fieldbook pages</span></div>
+      </div>
+    </section>
+
+    <section class="np-section">
+      <div class="np-container">
+        <div class="np-journeys">
+          <a class="np-journey" href="#chapters"><span class="np-journey-index">01</span><h3>The complete story</h3><p>Follow Clara and the North Pole team from Day 1 to Day 24.</p><span>Explore all chapters →</span></a>
+          <a class="np-journey" href="#lessons"><span class="np-journey-index">02</span><h3>The lessons</h3><p>Explore decisions, semantic models, change and Microsoft technology.</p><span>Explore by topic →</span></a>
+          <a class="np-journey" href="#fieldbook"><span class="np-journey-index">03</span><h3>Clara's Fieldbook</h3><p>Turn 24 practical notes into exercises for your own team.</p><span>View the workbook →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-section np-section-dark">
+      <div class="np-container">
+        <div class="np-section-heading"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
+        <div class="np-team">
+          <article class="np-person"><div class="np-avatar">C</div><strong>Clara</strong><span>The curious problem-solver</span></article>
+          <article class="np-person"><div class="np-avatar">S</div><strong>Santa</strong><span>The optimistic decision-maker</span></article>
+          <article class="np-person"><div class="np-avatar">P</div><strong>Pixel</strong><span>The overwhelmed expert</span></article>
+          <article class="np-person"><div class="np-avatar">H</div><strong>Holly</strong><span>The pragmatic domain expert</span></article>
+          <article class="np-person"><div class="np-avatar">R</div><strong>Rudolph</strong><span>The frustrated realist</span></article>
+          <article class="np-person"><div class="np-avatar">N</div><strong>Noel</strong><span>The overlooked knowledge holder</span></article>
+          <article class="np-person"><div class="np-avatar">E</div><strong>ELF-GPT</strong><span>The enthusiastic AI assistant</span></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-section" id="chapters">
+      <div class="np-container">
+        <div class="np-chapter-bar">
+          <div><div class="np-kicker">The complete story</div><h2 style="margin:.3rem 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.5rem,5vw,4.4rem);line-height:1">All 24 chapters</h2></div>
+          <div class="np-filters" aria-label="Filter chapters">
+            <button class="np-filter active" type="button" data-filter="all">All</button>
+            <button class="np-filter" type="button" data-filter="decision">Decision</button>
+            <button class="np-filter" type="button" data-filter="semantic">Semantic</button>
+            <button class="np-filter" type="button" data-filter="change">Change</button>
+            <button class="np-filter" type="button" data-filter="platform">Platform &amp; AI</button>
+          </div>
+        </div>
+        <div class="np-chapters" id="chapter-grid"></div>
+      </div>
+    </section>
+
+    <section class="np-section np-section-violet" id="lessons">
+      <div class="np-container">
+        <div class="np-section-heading"><div class="np-kicker">Explore the lessons</div><h2>Four pillars for better decisions.</h2></div>
+        <div class="np-pillars">
+          <article class="np-pillar"><div class="np-pillar-number">01</div><div><h3>Decision Architecture</h3><p>Requirements, KPIs, KPI trees, dashboard design and decision-making.</p><ul><li>01</li><li>03</li><li>06</li><li>19</li><li>20</li><li>21</li></ul></div></article>
+          <article class="np-pillar"><div class="np-pillar-number">02</div><div><h3>Semantic Architecture</h3><p>Data quality, Power Query, semantic models, DAX, metadata and technical debt.</p><ul><li>05</li><li>12</li><li>13</li><li>14</li><li>18</li></ul></div></article>
+          <article class="np-pillar"><div class="np-pillar-number">03</div><div><h3>Change &amp; Communication</h3><p>Adoption, psychology, trust, accessibility and knowledge management.</p><ul><li>04</li><li>07</li><li>10</li><li>17</li><li>22</li></ul></div></article>
+          <article class="np-pillar"><div class="np-pillar-number">04</div><div><h3>Microsoft Data Platform &amp; AI</h3><p>Power BI, DAX Query View, AI verification, governance and business context.</p><ul><li>09</li><li>14</li><li>15</li><li>18</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-section" id="wrapped">
+      <div class="np-container">
+        <div class="np-section-heading"><div class="np-kicker">North Pole Wrapped</div><h2>Two perspectives on the same crisis.</h2></div>
+        <div class="np-wrapped-grid">
+          <article class="np-wrapped"><img src="ELF-GPT%20Wrapped%20am%20Nordpol.png" alt="ELF-GPT Wrapped 2026 illustration"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><a href="ELF-GPT_Wrapped_2026.md">Read the article →</a></div></article>
+          <article class="np-wrapped"><img src="Day_24.png" alt="Pixel's Wrapped themed mission image"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><a href="Pixel_Wrapped_2026_Substack.docx">Open the draft →</a></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-section">
+      <div class="np-container" id="fieldbook">
+        <div class="np-fieldbook">
+          <div class="np-fieldbook-copy">
+            <div class="np-kicker">Clara Claus's Fieldbook</div>
+            <h2>Take the lessons into your own organization.</h2>
+            <p>Christmas is saved, but your next data challenge is probably just around the corner.</p>
+            <ul><li>24 practical field notes and missions</li><li>Character and relationship observations</li><li>Technical and organizational exercises</li><li>Reflection questions for your team</li><li>Practical BI frameworks</li></ul>
+            <div class="np-actions"><a class="np-button np-button-primary" href="Clara-Claus-Fieldbook.pdf">Download the Fieldbook</a><a class="np-button" href="Clara-Claus-Fieldbook.docx">Download the editable draft</a></div>
+          </div>
+          <div class="np-fieldbook-art"><div class="np-book"><div><strong>C</strong><span>FIELD<br>BOOK</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="np-footer">
+      <div class="np-container"><div class="np-kicker">From the North Pole to your organization</div><h2>Better data. Better understanding. Better decisions.</h2><p>Explore Data Therapy · Subscribe · Get in touch</p></div>
+    </footer>
+  </main>
+
+  <script>
+    const chapters = [
+      ["Santa, We Have a Problem","Start with the business problem","decision"],
+      ["The Attack of the 47 Dashboards","Reduce reporting complexity","decision"],
+      ["The Great KPI Identity Crisis","Define meaningful KPIs","decision"],
+      ["The Elf Who Knew Too Much","Make business knowledge accessible","change"],
+      ["The Case of the Vanishing Wish Lists","Investigate data quality","semantic"],
+      ["Rudolph and the Terrible, Horrible KPI","Design fair performance measures","decision"],
+      ["The Ghost of Dashboards Unused","Understand user adoption","change"],
+      ["Gone in Three Seconds","Make insights visible quickly","decision"],
+      ["The Slicer That Stole Christmas","Design meaningful filters","platform"],
+      ["The Elf of the Month Scandal","Measure fairly across differences","change"],
+      ["Fifty Shades of Christmas Red","Use color with purpose","change"],
+      ["The Nightmare Before January","Check source formats and validity","semantic"],
+      ["The Christmas Spaghetti Model","Understand model grain","semantic"],
+      ["The Curse of Final_Total_v7","Investigate and document measures","semantic"],
+      ["ELF-GPT and the 112% Christmas Miracle","Verify AI confidence with evidence","platform"],
+      ["The Great Gift Traffic Jam","Fix bottlenecks, not symptoms","decision"],
+      ["No Elf Left Behind","Make reporting accessible","change"],
+      ["The Ghosts of Measures Past","Manage technical debt","semantic"],
+      ["O KPI Tree, O KPI Tree","Connect KPIs to strategic goals","decision"],
+      ["The Red KPI That Saved Christmas","Interpret change before judging it","decision"],
+      ["All I Want for Christmas Is One Good Dashboard","Start with audience and decisions","decision"],
+      ["The Elves Who Didn't Believe in Data","Build trust and adoption","change"],
+      ["Mission: Impossibly Close to Christmas","Test for failure scenarios","platform"],
+      ["It's a Wonderful Data Life","Make data meaningful","decision"]
+    ];
+    const grid=document.getElementById("chapter-grid");
+    chapters.forEach((chapter,index)=>{
+      const n=String(index+1).padStart(2,"0");
+      const article=document.createElement("article");
+      article.className="np-chapter";
+      article.dataset.category=chapter[2];
+      article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}" loading="lazy"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
+      grid.appendChild(article);
+    });
+    document.querySelectorAll(".np-filter").forEach(button=>{
+      button.addEventListener("click",()=>{
+        document.querySelectorAll(".np-filter").forEach(item=>item.classList.remove("active"));
+        button.classList.add("active");
+        const filter=button.dataset.filter;
+        document.querySelectorAll(".np-chapter").forEach(card=>{
+          card.classList.toggle("hidden",filter!== "all" && card.dataset.category!==filter);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
