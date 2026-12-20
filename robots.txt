@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jasmin319.github.io/christmas-calendar-2026/sitemap.xml

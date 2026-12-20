@@ -65,6 +65,12 @@ for(const lesson of lessons){
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(lesson.question)} | The North Pole Data Crisis</title>
   <meta name="description" content="${escapeHtml(lesson.subtitle)}">
+  <link rel="canonical" href="https://jasmin319.github.io/christmas-calendar-2026/lessons/${slug(lesson.day)}.html">
+  <link rel="icon" type="image/png" sizes="150x150" href="../auri-logo.png">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="${escapeHtml(lesson.question)}">
+  <meta property="og:description" content="${escapeHtml(lesson.subtitle)}">
+  <meta property="og:url" content="https://jasmin319.github.io/christmas-calendar-2026/lessons/${slug(lesson.day)}.html">
   <style>
     :root{--ink:#290e30;--plum:#290e30;--violet:#290e30;--paper:#f7f4ef;--white:#fffdf9;--pink:#b5137e;--gold:#fcab0e;--soft:#fecd6c;--muted:#756c7a;--line:#ddd4df}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Aptos,Arial,sans-serif;line-height:1.6}a{color:inherit}
