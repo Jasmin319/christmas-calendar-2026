@@ -289,6 +289,15 @@
 
     const positiveForCard = result.ranked.filter(function (character) { return result.scores[character.id] > 0; }).slice(0,3);
     const cardText = positiveForCard.map(function (character) { return character.name + ": " + result.percentages[character.id] + "%"; }).join(" · ");
+    let hybridChoice = "";
+    if (result.hybrid) {
+      const second = result.secondary[0] || result.ranked[1];
+      hybridChoice =
+        '<div class="np-hybrid-choice"><div class="np-kicker">Choose your card</div><p>Both characters tied. Which one feels more like you?</p><div class="np-hybrid-options">' +
+        '<button class="np-hybrid-option selected" type="button" data-character-id="' + escapeHtml(primary.id) + '">' + escapeHtml(primary.name) + '</button>' +
+        '<button class="np-hybrid-option" type="button" data-character-id="' + escapeHtml(second.id) + '">' + escapeHtml(second.name) + '</button>' +
+        '</div></div>';
+    }
 
     resultSection.innerHTML =
       '<div class="np-container">' +
@@ -306,15 +315,35 @@
       '<article class="np-action-card"><div class="np-kicker">Known side effect</div><h2>A familiar North Pole habit</h2><p>' + escapeHtml(sideEffect) + '</p></article>' +
       '<article class="np-action-card"><div class="np-kicker">Complementary teammate</div><h2>' + escapeHtml(primary.complementary) + '</h2><p>' + escapeHtml(getComplementaryExplanation(primary)) + '</p></article>' +
       '</div>' +
-      '<div class="np-action-grid np-share-layout"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card and share your result on LinkedIn.</p><div class="np-card-preview"><img id="personality-card-preview" alt="Preview of your downloadable North Pole personality card"></div><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button></div></article>' +
+      '<div class="np-action-grid np-share-layout"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card and share your result on LinkedIn.</p>' + hybridChoice + '<div class="np-card-preview"><img id="personality-card-preview" alt="Preview of your downloadable North Pole personality card"></div><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button></div></article>' +
       '<article class="np-action-card np-post-card"><div class="np-kicker">LinkedIn post</div><h2>Your personalized post</h2><label class="np-post-label" for="linkedin-post-preview">Ready to copy</label><textarea class="np-post-preview" id="linkedin-post-preview" readonly></textarea><div class="np-share-row np-post-share-row"><button class="np-button np-button-primary" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button></div><p class="np-share-status" id="share-status" aria-live="polite"></p></article></div>' +
       '<div class="np-action-card np-mix-summary"><div class="np-kicker">Your mix</div><h2>Three strongest matches</h2><p>' + escapeHtml(cardText) + '</p><p><a href="personality.html">Explore the quiz again →</a></p></div>' +
       '<div class="np-closing"><p>Every character brings something different to the North Pole. The magic happens when these perspectives work together.</p><p class="np-disclaimer">This personality experience is designed for entertainment and self-reflection. It is not a scientifically validated personality assessment. Your results reflect your selected answers, not a definitive classification of who you are.</p></div>' +
       '</div>';
 
-    const sharePost = buildLinkedInPost(result);
+    let sharePost = buildLinkedInPost(result);
     document.getElementById("linkedin-post-preview").value = sharePost;
     downloadCard(result, true);
+    if (result.hybrid) {
+      document.querySelectorAll(".np-hybrid-option").forEach(function (button) {
+        button.addEventListener("click", function () {
+          const selectedId = button.getAttribute("data-character-id");
+          const selected = getCharacter(selectedId);
+          const hybridCharacters = [primary, result.secondary[0] || result.ranked[1]];
+          const other = hybridCharacters.find(function (character) { return character.id !== selectedId; });
+          if (!selected || !other) return;
+          result.primary = selected;
+          result.secondary = [other];
+          document.querySelectorAll(".np-hybrid-option").forEach(function (option) {
+            option.classList.toggle("selected", option === button);
+          });
+          sharePost = buildLinkedInPost(result);
+          document.getElementById("linkedin-post-preview").value = sharePost;
+          downloadCard(result, true);
+          document.getElementById("share-status").textContent = selected.name + " selected for your card and post.";
+        });
+      });
+    }
     document.getElementById("download-card").addEventListener("click", function () { downloadCard(result); });
     document.getElementById("copy-post").addEventListener("click", function () { copyPost(sharePost); });
     document.getElementById("share-linkedin").addEventListener("click", function () {
@@ -340,6 +369,12 @@
     const primary = result.primary;
     if (result.multitalent) {
       return "Apparently, I'm a North Pole Multitalent.\n\nSeveral perspectives tied for the highest score, so " + primary.fullName + " was selected as my primary match and for the downloadable card.\n\nWhy choose just one North Pole personality when one situation might need a complete cast?\n\nDiscover your North Pole alter ego:\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics";
+    }
+    if (result.hybrid) {
+      const secondary = result.secondary[0];
+      if (secondary) {
+        return "Apparently, I'm a North Pole hybrid: " + primary.name + " and " + secondary.name + ".\n\nBoth perspectives tied for the highest score, so I chose " + primary.fullName + " as my primary match and for the downloadable card.\n\nWhy choose just one North Pole personality when one situation might need a complete cast?\n\nDiscover your North Pole alter ego:\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics";
+      }
     }
     const posts = {
       clara:"Apparently, I'm the Chief Why Officer of the North Pole.\n\nI connect data, people and decisions, ask uncomfortable questions and firmly believe that every dashboard should start with a \"why\".\n\nMy gingerbread consumption increases exponentially with the number of ad hoc requests.\n\nFinally, a KPI I don't want to optimize.\n\nWhat's your North Pole alter ego?\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
