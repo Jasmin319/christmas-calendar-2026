@@ -15,7 +15,7 @@
       sideEffect:"Turning a quick question into a three-hour reflection.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture",
-      image:"Characters/Clara.png",
+      image:"personality/character-cards/Clara Claus.png",
       description:"You see beyond dashboards, technologies and quick answers. You naturally question assumptions, connect different perspectives and search for the underlying purpose. You believe that better decisions begin with better questions.",
       challenge:"Your challenge is recognizing when you have enough information to move forward."
     },
@@ -32,7 +32,7 @@
       sideEffect:"Refactoring things that already work.",
       complementary:"Clara",
       learningFocus:"Semantic Architecture and Microsoft Data Platform",
-      image:"Characters/Pixel.png",
+      image:"personality/character-cards/Pixel.png",
       description:"You enjoy understanding how things work and making them work better. Complexity does not intimidate you. It gives you something interesting to solve. You appreciate reliable systems, clear definitions and elegant technical solutions.",
       challenge:"Your challenge is remembering that the technically perfect solution is not always the solution people actually need."
     },
@@ -49,7 +49,7 @@
       sideEffect:"Getting excited about the next shiny thing.",
       complementary:"Clara",
       learningFocus:"Microsoft Data Platform & AI, AI governance and critical thinking",
-      image:"Characters/ELF-GPT.png",
+      image:"personality/character-cards/ELF-GPT.png",
       description:"You see possibilities everywhere. New technologies, unconventional approaches and unexpected ideas give you energy. You are often the first person to ask what else might be possible.",
       challenge:"Your challenge is balancing enthusiasm with verification and turning promising experiments into sustainable solutions."
     },
@@ -66,7 +66,7 @@
       sideEffect:"Asking for a simple dashboard that requires six months of work.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture and Change & Communication",
-      image:"Characters/Santa.png",
+      image:"personality/character-cards/Santa Claus.png",
       description:"You naturally focus on the bigger picture. You want to know where the team is going, what matters most and whether everyone is moving in the right direction. You bring purpose, energy and direction to complex situations.",
       challenge:"Your challenge is appreciating the work, uncertainty and complexity behind the results you expect."
     },
@@ -83,7 +83,7 @@
       sideEffect:"Saying yes when you should probably say no.",
       complementary:"Santa",
       learningFocus:"Change & Communication",
-      image:"Characters/Holly.png",
+      image:"personality/character-cards/Holly.png",
       description:"You understand that successful transformation is about more than technology. It is about people, trust and shared understanding. You notice when someone is struggling, when communication breaks down and when a technically excellent solution fails to meet human needs.",
       challenge:"Your challenge is protecting your own energy while supporting everyone else."
     },
@@ -100,7 +100,7 @@
       sideEffect:"Your side quests have side quests.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture and creative problem-solving",
-      image:"Characters/Rudoloh.png",
+      image:"personality/character-cards/Rudolph.png",
       description:"You notice things others miss. You question established approaches, explore unexpected alternatives and are not afraid to take a different path. Your greatest contribution often comes from seeing a familiar situation from an unfamiliar perspective.",
       challenge:"Your challenge is trusting your own ideas enough to share them and knowing which unexpected paths are worth pursuing."
     }

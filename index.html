@@ -622,6 +622,28 @@
       object-fit:cover;
       object-position:center;
     }
+    .np-personality-feature {
+      grid-template-columns:minmax(0,1fr) 430px;
+      overflow:hidden;
+    }
+    .np-personality-feature .np-fieldbook-art {
+      margin:18px;
+      border-radius:12px;
+      background:linear-gradient(135deg,#351140,#290e30);
+      padding:18px;
+    }
+    .np-personality-feature .np-fieldbook-art img {
+      min-height:0;
+      height:150px;
+      object-fit:cover;
+      object-position:top;
+      border-radius:8px;
+    }
+    .np-personality-feature .np-fieldbook-copy p {
+      max-width:620px;
+      font-size:1.075rem;
+      line-height:1.65;
+    }
 
     .np-footer {
       padding:56px 0;
@@ -719,6 +741,7 @@
       .np-team { grid-template-columns:repeat(8,minmax(0,1fr)); max-width:780px; column-gap:10px; }
       .np-chapters { grid-template-columns:repeat(3,1fr); }
       .np-fieldbook { grid-template-columns:minmax(0,1fr) 320px; }
+      .np-personality-feature { grid-template-columns:minmax(0,1fr) 340px; }
     }
     @media (max-width:680px) {
       .np-container { width:min(100% - 28px,1180px); }
@@ -755,9 +778,11 @@
       .np-wrapped-grid { grid-template-columns:1fr; }
       .np-wrapped { min-height:380px; }
       .np-fieldbook { grid-template-columns:1fr; }
+      .np-personality-feature { grid-template-columns:1fr; }
       .np-fieldbook-copy { padding:32px 22px; }
       .np-fieldbook-copy ul { columns:1; }
       .np-fieldbook-art { min-height:350px; }
+      .np-personality-feature .np-personality-cards img { height:180px; }
       .np-author { grid-template-columns:1fr; gap:24px; padding:24px 18px; }
       .np-author-image { height:300px; }
     }
@@ -847,7 +872,7 @@
 
     <section class="np-section" id="personality">
       <div class="np-container">
-        <div class="np-fieldbook">
+        <div class="np-fieldbook np-personality-feature">
           <div class="np-fieldbook-copy">
             <div class="np-kicker">Meet your alter ego</div>
             <h2>Every team has a Clara. And probably an ELF-GPT.</h2>
@@ -858,7 +883,14 @@
             <p style="margin:12px 0 0;color:var(--muted);font-size:.88rem">Warning: Your colleagues might recognize you.</p>
           </div>
           <div class="np-fieldbook-art" aria-label="North Pole character portraits">
-            <img src="personality-character-cards.png" alt="A collection of North Pole character cards" style="width:100%;height:auto;display:block;border-radius:12px">
+            <div class="np-personality-cards">
+              <img src="personality/character-cards/Clara Claus.png" alt="Clara Claus character card">
+              <img src="personality/character-cards/Santa Claus.png" alt="Santa Claus character card">
+              <img src="personality/character-cards/Pixel.png" alt="Pixel character card">
+              <img src="personality/character-cards/Holly.png" alt="Holly character card">
+              <img src="personality/character-cards/Rudolph.png" alt="Rudolph character card">
+              <img src="personality/character-cards/ELF-GPT.png" alt="ELF-GPT character card">
+            </div>
           </div>
         </div>
       </div>
