@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy &amp; Analytics | The North Pole Data Crisis</title>
+  <meta name="description" content="Privacy notice and analytics consent information for The North Pole Data Crisis.">
+  <link rel="canonical" href="https://jasmin319.github.io/christmas-calendar-2026/privacy.html">
+  <link rel="icon" type="image/png" sizes="150x150" href="auri-logo.png">
+  <style>
+    :root{--ink:#290e30;--plum:#290e30;--pink:#b5137e;--paper:#f7f4ef;--white:#fffdf9;--muted:#756c7a;--line:#ddd4df}
+    *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI",Aptos,Arial,sans-serif;line-height:1.65}
+    a{color:var(--pink)}.page{width:min(860px,calc(100% - 40px));margin:auto;padding:70px 0}.back{display:inline-flex;margin-bottom:28px;font-weight:800;text-decoration:none}.kicker{color:var(--pink);font-size:.72rem;font-weight:900;text-transform:uppercase;letter-spacing:.16em}
+    h1{margin:.35rem 0 28px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.8rem,7vw,5.4rem);line-height:.95}.card{padding:34px;border:1px solid var(--line);border-radius:10px;background:var(--white)}
+    h2{margin:28px 0 8px;font-family:Georgia,"Times New Roman",serif;font-size:1.5rem}.card p:first-child{margin-top:0}.card p{margin:0 0 12px}.settings-button{min-height:44px;border:1px solid var(--plum);border-radius:8px;background:var(--plum);color:white;padding:10px 14px;font-weight:800;cursor:pointer}
+    @media(max-width:680px){.page{width:min(100% - 28px,860px);padding:44px 0}.card{padding:24px 18px}}
+  </style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="index.html">← Back to the North Pole homepage</a>
+    <div class="kicker">Privacy notice</div>
+    <h1>Privacy &amp; Analytics</h1>
+    <article class="card">
+      <p>This website is operated by Data Therapy by DI Jasmin Simader, MBA, Dornlandweg 11, 4040 Linz, Austria.</p>
+
+      <h2>Google Analytics 4</h2>
+      <p>With your consent, Google Analytics 4 (measurement ID G-GKC6BMHDGZ) helps measure website visits, page views, engagement time and general usage of the homepage, chapters and lessons.</p>
+      <p>The analytics script is not loaded until you select <strong>Accept Analytics</strong>. If you select <strong>Reject Analytics</strong>, no Google Analytics script is loaded and no analytics data is sent.</p>
+
+      <h2>Consent and withdrawal</h2>
+      <p>Your consent decision is stored in your browser and applies across the homepage, chapters and lessons. You can change or withdraw it at any time using the “Privacy &amp; analytics” button.</p>
+      <button class="settings-button" type="button" id="open-consent-settings">Change analytics consent</button>
+
+      <h2>Advertising and personalization</h2>
+      <p>Advertising storage, advertising user data and advertising personalization are disabled. Google Signals and ad personalization are not enabled.</p>
+
+      <h2>Provider</h2>
+      <p>Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may process usage data in the United States and other countries. Google's privacy information is available at <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+
+      <h2>Contact</h2>
+      <p>Contact: <a href="mailto:jasmin@jasminsimader.com">jasmin@jasminsimader.com</a>.</p>
+    </article>
+  </main>
+  <script src="analytics.js"></script>
+  <script>
+    document.getElementById("open-consent-settings").addEventListener("click", function(){
+      if(window.NorthPoleAnalytics&&typeof window.NorthPoleAnalytics.openConsent==="function"){
+        window.NorthPoleAnalytics.openConsent();
+      }
+    });
+  </script>
+</body>
+</html>

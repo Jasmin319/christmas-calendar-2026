@@ -68,7 +68,8 @@ for (let day = 1; day <= 24; day += 1) {
       ${previousDay ? `<a class="chapter-navigation-link" href="Day_${String(previousDay).padStart(2, "0")}.html"><span>Previous chapter</span><strong>Day ${String(previousDay).padStart(2, "0")}</strong></a>` : `<a class="chapter-navigation-link" href="../index.html#chapters"><span>Start the journey</span><strong>All chapters</strong></a>`}
       ${nextDay ? `<a class="chapter-navigation-link chapter-navigation-next" href="Day_${String(nextDay).padStart(2, "0")}.html"><span>Next chapter</span><strong>Day ${String(nextDay).padStart(2, "0")} →</strong></a>` : `<a class="chapter-navigation-link chapter-navigation-next" href="../index.html#chapters"><span>Journey complete</span><strong>Back to all chapters →</strong></a>`}
     </nav>
-    <a class="lesson-link" href="../lessons/lesson-${number}.html">Explore this chapter's business lesson →</a>`;
+    <a class="lesson-link" href="../lessons/lesson-${number}.html">Explore this chapter's business lesson →</a>
+    <p style="text-align:right;margin:18px 0 0"><a href="../privacy.html" style="font-size:.78rem;font-weight:800;text-decoration:none">Privacy &amp; analytics</a></p>`;
 
   const html = `<!doctype html>
 <html lang="en">
@@ -109,7 +110,7 @@ for (let day = 1; day <= 24; day += 1) {
       <article><div class="kicker">The North Pole Data Crisis</div><h1>${escapeHtml(title)}</h1>${body}${navigation}</article>
     </div>
   </main>
-</body>
+  <script src="../analytics.js"></script>
 </html>`;
 
   writeFileSync(path.join(outDir, `Day_${number}.html`), html);

@@ -112,8 +112,10 @@ for(const lesson of lessons){
       <div class="journey-grid" style="margin-top:28px"><a class="journey-card" href="../chapters/Day_${String(lesson.day).padStart(2,"0")}.html"><span>Chapter ${String(lesson.day).padStart(2,"0")}</span><strong>Read the North Pole story</strong><p>See how this lesson appears in a real organizational scenario.</p><b>Read chapter →</b></a><a class="journey-card" href="../index.html#lessons"><span>${escapeHtml(categoryNames[lesson.category])}</span><strong>Explore related lessons</strong><p>Compare this challenge with similar business and technical problems.</p><b>View category →</b></a><a class="journey-card" href="../Clara-Claus-Fieldbook.pdf"><span>Clara's Fieldbook</span><strong>Work through the exercise</strong><p>Use the PDF to turn the lesson into a team reflection.</p><b>Open the Fieldbook →</b></a></div>
     </div></section>
     <nav class="lesson-bottom-navigation" aria-label="Return to the lessons"><a href="../index.html#lessons">← Back to all lessons</a></nav>
+    <div class="container" style="text-align:right;padding:0 0 28px"><a href="../privacy.html" style="font-size:.78rem;font-weight:800;text-decoration:none">Privacy &amp; analytics</a></div>
     <section class="section section-dark"><div class="container"><div class="takeaway" style="border:0"><div><div class="kicker" style="color:var(--soft)">Related lessons</div><h2>Continue learning</h2></div><div class="related-grid">${relatedHtml}</div></div></div></section>
   </main>
+  <script src="../analytics.js"></script>
 </body>
 </html>`;
 
