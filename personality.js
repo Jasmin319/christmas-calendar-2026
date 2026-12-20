@@ -283,7 +283,6 @@
       characterReveal = "I'm " + primary.fullName + "!";
     }
 
-    const learningLinks = getLearningLinks(primary);
     const mixRows = result.ranked.map(function (character) {
       return '<div class="np-mix-row"><div class="np-mix-name">' + escapeHtml(character.name) + '</div><div class="np-mix-track"><div class="np-mix-fill" style="width:' + result.percentages[character.id] + '%"></div></div><div class="np-mix-percent">' + result.percentages[character.id] + '%</div></div>';
     }).join("");
@@ -307,7 +306,6 @@
       '<article class="np-action-card"><div class="np-kicker">Known side effect</div><h2>A familiar North Pole habit</h2><p>' + escapeHtml(sideEffect) + '</p></article>' +
       '<article class="np-action-card"><div class="np-kicker">Complementary teammate</div><h2>' + escapeHtml(primary.complementary) + '</h2><p>' + escapeHtml(getComplementaryExplanation(primary)) + '</p></article>' +
       '</div>' +
-      '<div class="np-action-card" style="margin-top:12px"><div class="np-kicker">Your personal learning path</div><h2>Continue the North Pole journey</h2><div class="np-link-list">' + learningLinks + '</div></div>' +
       '<div class="np-action-grid np-share-layout"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card and share your result on LinkedIn.</p><div class="np-card-preview"><img id="personality-card-preview" alt="Preview of your downloadable North Pole personality card"></div><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button></div></article>' +
       '<article class="np-action-card np-post-card"><div class="np-kicker">LinkedIn post</div><h2>Your personalized post</h2><label class="np-post-label" for="linkedin-post-preview">Ready to copy</label><textarea class="np-post-preview" id="linkedin-post-preview" readonly></textarea><div class="np-share-row np-post-share-row"><button class="np-button np-button-primary" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button></div><p class="np-share-status" id="share-status" aria-live="polite"></p></article></div>' +
       '<div class="np-action-card np-mix-summary"><div class="np-kicker">Your mix</div><h2>Three strongest matches</h2><p>' + escapeHtml(cardText) + '</p><p><a href="personality.html">Explore the quiz again →</a></p></div>' +
@@ -336,18 +334,6 @@
       rudolph:"Pixel gives Rudolph's unconventional ideas a practical and reliable path to implementation."
     };
     return map[primary.id];
-  }
-
-  function getLearningLinks(primary) {
-    const links = {
-      clara:'<a href="index.html#lessons">Decision Architecture</a><a href="lessons/lesson-01.html">Start with the Decision</a><a href="chapters/Day_01.html">Read Day 01</a>',
-      pixel:'<a href="lessons/lesson-13.html">Semantic Model Grain</a><a href="lessons/lesson-14.html">Explainable DAX</a><a href="index.html#lessons">Semantic Architecture</a>',
-      "elf-gpt":'<a href="lessons/lesson-15.html">AI and Business Context</a><a href="chapters/Day_15.html">Read Day 15</a><a href="index.html#lessons">Microsoft Data Platform &amp; AI</a>',
-      santa:'<a href="lessons/lesson-19.html">KPI Alignment</a><a href="lessons/lesson-21.html">Useful Dashboards</a><a href="index.html#lessons">Decision Architecture</a>',
-      holly:'<a href="lessons/lesson-17.html">Accessible Reporting</a><a href="lessons/lesson-22.html">Building Trust</a><a href="index.html#lessons">Change &amp; Communication</a>',
-      rudolph:'<a href="lessons/lesson-20.html">Interpret the Red KPI</a><a href="lessons/lesson-23.html">Test Failure Scenarios</a><a href="index.html#lessons">Decision Architecture</a>'
-    };
-    return links[primary.id];
   }
 
   function buildLinkedInPost(result) {
