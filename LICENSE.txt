@@ -1,0 +1,11 @@
+Copyright (c) 2026 Jasmin Simader
+
+All rights reserved.
+
+The North Pole Data Crisis is an original interactive learning experience
+created by Jasmin Simader and first published in December 2026.
+
+Original stories, character portrayals, learning materials and application
+content may not be reproduced, adapted or redistributed without prior
+written permission, except as permitted by applicable law or third-party
+licences.

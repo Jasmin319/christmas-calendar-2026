@@ -38,6 +38,13 @@ Then open `http://localhost:8000/`.
 5. Choose **main** and **/(root)**.
 6. Save and wait for GitHub Pages to publish the site.
 
+## Copyright and reuse
+
+This repository and its original application content are protected by the
+All Rights Reserved terms in `LICENSE.txt`. No reuse, adaptation or
+redistribution is granted unless Jasmin Simader provides prior written
+permission or applicable law or a separate third-party licence permits it.
+
 ## Future app maintenance instructions
 
 When working on this North Pole Data Crisis app:
