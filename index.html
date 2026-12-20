@@ -206,6 +206,15 @@
     .np-section-heading .np-kicker { margin-top:10px; }
     .np-section-dark .np-kicker,
     .np-section-violet .np-kicker { color:var(--soft-gold); }
+    .np-team-section .np-section-heading {
+      grid-template-columns:180px minmax(0,1fr);
+      gap:24px;
+    }
+    .np-team-section .np-section-heading h2 {
+      max-width:850px;
+      font-size:clamp(2.6rem,4.2vw,4.2rem);
+      line-height:.98;
+    }
     .np-section-heading.np-heading-stacked {
       display:block;
     }
@@ -242,13 +251,17 @@
     .np-journey span:last-child { margin-top:auto; color:var(--pink); font-weight:900; }
 
     .np-team {
-      display:flex;
-      justify-content:space-between;
+      display:grid;
+      grid-template-columns:repeat(8,minmax(0,1fr));
+      justify-items:stretch;
       align-items:stretch;
-      gap:8px;
+      row-gap:18px;
+      column-gap:14px;
+      max-width:980px;
+      margin:auto;
     }
     .np-person {
-      flex:0 0 auto;
+      width:100%;
       min-width:0;
       padding:0;
       overflow:hidden;
@@ -260,6 +273,10 @@
       cursor:pointer;
       transition:.18s ease;
     }
+    .np-person:nth-child(-n+4) { grid-column:span 2; }
+    .np-person:nth-child(5) { grid-column:2/span 2; }
+    .np-person:nth-child(6) { grid-column:4/span 2; }
+    .np-person:nth-child(7) { grid-column:6/span 2; }
     .np-person:hover,
     .np-person:focus-visible {
       transform:translateY(-5px);
@@ -268,13 +285,13 @@
       box-shadow:0 14px 34px rgba(0,0,0,.18);
     }
     .np-person-image {
-      height:110px;
+      height:180px;
       overflow:hidden;
       background:var(--plum);
     }
     .np-person-image img {
       width:auto;
-      height:110px;
+      height:180px;
       max-width:none;
       max-height:none;
       display:block;
@@ -289,14 +306,14 @@
     .np-person-copy strong {
       display:block;
       font-family:Georgia,"Times New Roman",serif;
-      font-size:1.08rem;
+      font-size:1.22rem;
     }
     .np-person-copy span {
       display:block;
       min-height:48px;
       margin-top:5px;
       color:#dcd4df;
-      font-size:.76rem;
+      font-size:.86rem;
       line-height:1.35;
     }
     .np-person-copy b {
@@ -667,7 +684,7 @@
     @media (max-width:980px) {
       .np-hero-grid { grid-template-columns:1fr 340px; }
       .np-hero-visual { height:500px; }
-      .np-team { flex-wrap:wrap; justify-content:flex-start; }
+      .np-team { grid-template-columns:repeat(8,minmax(0,1fr)); max-width:780px; column-gap:10px; }
       .np-chapters { grid-template-columns:repeat(3,1fr); }
       .np-fieldbook { grid-template-columns:minmax(0,1fr) 320px; }
     }
@@ -686,7 +703,9 @@
       .np-journeys { grid-template-columns:1fr; }
       .np-journey { border-right:0; border-bottom:1px solid var(--line); }
       .np-journey:last-child { border-bottom:0; }
-      .np-team { grid-template-columns:repeat(2,1fr); }
+      .np-team { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .np-person:nth-child(n) { grid-column:auto; width:100%; }
+      .np-team-section .np-section-heading { grid-template-columns:1fr; gap:8px; }
       .np-character-dialog-grid { grid-template-columns:1fr; }
       .np-character-dialog-image { min-height:260px; height:260px; }
       .np-character-dialog-copy { padding:28px 22px 24px; }
@@ -751,7 +770,7 @@
       </div>
     </section>
 
-    <section class="np-section np-section-dark">
+    <section class="np-section np-section-dark np-team-section">
       <div class="np-container">
         <div class="np-section-heading"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
         <div class="np-team" id="character-grid" aria-label="Meet the North Pole characters"></div>
@@ -764,10 +783,10 @@
           <div><div class="np-kicker">The complete story</div><h2 style="margin:.3rem 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.5rem,5vw,4.4rem);line-height:1">All 24 chapters</h2></div>
           <div class="np-filters" aria-label="Filter chapters">
             <button class="np-filter active" type="button" data-filter="all">All</button>
-            <button class="np-filter" type="button" data-filter="decision">Decision</button>
-            <button class="np-filter" type="button" data-filter="semantic">Semantic</button>
-            <button class="np-filter" type="button" data-filter="change">Change</button>
-            <button class="np-filter" type="button" data-filter="platform">Platform &amp; AI</button>
+            <button class="np-filter" type="button" data-filter="platform">Data Platform &amp; AI</button>
+            <button class="np-filter" type="button" data-filter="decision">Decision Making</button>
+            <button class="np-filter" type="button" data-filter="semantic">Semantic Modeling</button>
+            <button class="np-filter" type="button" data-filter="change">Change &amp; Culture</button>
           </div>
         </div>
         <div class="np-chapters" id="chapter-grid"></div>
@@ -941,9 +960,8 @@
       const cardImageElement=card.querySelector("img");
       const fitCharacterImage=()=>{
         if(!cardImageElement.naturalWidth) return;
-        const displayWidth=Math.round(110*(cardImageElement.naturalWidth/cardImageElement.naturalHeight));
+        const displayWidth=Math.round(180*(cardImageElement.naturalWidth/cardImageElement.naturalHeight));
         cardImage.style.width=displayWidth+"px";
-        card.style.width=displayWidth+"px";
       };
       if(cardImageElement.complete) fitCharacterImage();
       cardImageElement.addEventListener("load",fitCharacterImage);
