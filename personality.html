@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Which North Pole Character Are You? | Data Therapy</title>
+  <meta name="description" content="Discover your North Pole alter ego in 12 entertaining questions. Are you Clara, Pixel, ELF-GPT, Santa, Holly or Rudolph? Explore your unique personality mix.">
+  <link rel="canonical" href="https://jasmin319.github.io/christmas-calendar-2026/personality.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Which North Pole Character Are You?">
+  <meta property="og:description" content="Six characters. Twelve situations. Discover your North Pole personality and share your result.">
+  <meta property="og:url" content="https://jasmin319.github.io/christmas-calendar-2026/personality.html">
+  <meta property="og:image" content="https://jasmin319.github.io/christmas-calendar-2026/Cozy%20North%20Pole%20Office%20Scene.png">
+  <link rel="icon" type="image/png" sizes="150x150" href="auri-logo.png">
+  <link rel="stylesheet" href="personality.css">
+</head>
+<body>
+  <main class="np-personality-shell">
+    <header class="np-topbar">
+      <div class="np-container np-topbar-inner">
+        <a class="np-brand" href="index.html">The North Pole <span style="color:#b5137e">Data Crisis</span></a>
+        <a class="np-back" href="index.html">← Back to the North Pole</a>
+      </div>
+    </header>
+
+    <section class="np-intro" id="personality-intro">
+      <div class="np-container np-intro-grid">
+        <div class="np-intro-copy">
+          <div class="np-kicker">Meet your alter ego</div>
+          <h1>Who are you in the North Pole <em>Data Crisis?</em></h1>
+          <p class="np-lead">Six characters. Twelve situations. One wonderfully unique personality.</p>
+          <p>Christmas is approaching. The dashboards disagree. The elves are confused. ELF-GPT has another brilliant idea. Navigate twelve wonderfully familiar situations and discover your unique North Pole personality mix.</p>
+          <div class="np-details" aria-label="Quiz details">
+            <span class="np-detail">12 questions</span><span class="np-detail">6 characters</span><span class="np-detail">Approximately 3 minutes</span><span class="np-detail">0 wrong answers</span>
+          </div>
+          <button class="np-button np-button-primary" id="start-personality" type="button">Discover my North Pole alter ego</button>
+          <p class="np-warning">Warning: Your colleagues might recognize you.</p>
+          <p class="np-disclaimer">This personality experience is designed for entertainment and self-reflection. It is not a scientifically validated personality assessment. Your results reflect your selected answers, not a definitive classification of who you are.</p>
+        </div>
+        <div class="np-character-stack" aria-label="North Pole character portraits">
+          <img src="Characters/Clara.png" alt="Clara Claus">
+          <img src="Characters/Pixel.png" alt="Pixel">
+          <img src="Characters/ELF-GPT.png" alt="ELF-GPT">
+          <img src="Characters/Rudoloh.png" alt="Rudolph">
+        </div>
+      </div>
+    </section>
+
+    <section class="np-quiz" id="personality-quiz" aria-live="polite">
+      <div class="np-quiz-layout">
+        <div class="np-progress-head">
+          <div class="np-progress-count" id="progress-count">Question 1 of 12</div>
+          <button class="np-progress-button" id="restart-top" type="button">Restart</button>
+        </div>
+        <div class="np-progress-bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="12" aria-valuenow="1"><span id="progress-fill"></span></div>
+        <div class="np-kicker np-chapter-kicker" id="chapter-title"></div>
+        <h1 class="np-question" id="question-text" tabindex="-1"></h1>
+        <div class="np-answer-grid" id="answer-grid"></div>
+        <div class="np-quiz-actions">
+          <button class="np-progress-button" id="previous-question" type="button" disabled>← Previous</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-transition" id="chapter-transition" aria-live="polite">
+      <div class="np-transition-box">
+        <div class="np-kicker">Chapter update</div>
+        <div id="transition-lines"></div>
+        <button class="np-button np-button-primary" id="continue-transition" type="button">Continue</button>
+      </div>
+    </section>
+
+    <section class="np-loading" id="personality-loading" aria-live="polite">
+      <div class="np-loading-inner">
+        <div class="np-kicker">Calculating personality mix</div>
+        <h2 id="loading-message">Analyzing your North Pole personality...</h2>
+        <div class="np-loading-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section class="np-result" id="personality-result" aria-live="polite"></section>
+
+    <footer class="np-footer-mini">
+      <a href="privacy.html">Privacy &amp; analytics</a> · <a href="impressum.html">Imprint</a>
+    </footer>
+  </main>
+
+  <script src="personality-data.js"></script>
+  <script src="analytics.js"></script>
+  <script src="personality.js"></script>
+</body>
+</html>

@@ -249,6 +249,7 @@
     .np-journey h3 { margin:40px 0 8px; font-size:1.35rem; }
     .np-journey p { max-width:300px; margin:0; color:var(--muted); }
     .np-journey span:last-child { margin-top:auto; color:var(--pink); font-weight:900; }
+    .np-detail { padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:.78rem;font-weight:800 }
 
     .np-team {
       display:grid;
@@ -809,6 +810,7 @@
           <div class="np-actions">
             <a class="np-button np-button-primary" href="#chapters">Read the story ↓</a>
             <a class="np-button" href="#lessons">Explore the lessons</a>
+            <a class="np-button" href="personality.html">Discover your North Pole character</a>
           </div>
         </div>
         <div class="np-hero-visual">
@@ -840,6 +842,32 @@
       <div class="np-container">
         <div class="np-section-heading"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
         <div class="np-team" id="character-grid" aria-label="Meet the North Pole characters"></div>
+      </div>
+    </section>
+
+    <section class="np-section" id="personality">
+      <div class="np-container">
+        <div class="np-fieldbook">
+          <div class="np-fieldbook-copy">
+            <div class="np-kicker">Meet your alter ego</div>
+            <h2>Every team has a Clara. And probably an ELF-GPT.</h2>
+            <p>But what about you? Are you secretly a Pixel? Do you have Santa's leadership instincts, Holly's empathy or Rudolph's unconventional curiosity?</p>
+            <p>Join the North Pole team, navigate twelve wonderfully familiar situations and discover your unique character mix.</p>
+            <div class="np-details" style="display:flex;flex-wrap:wrap;gap:8px;margin:18px 0"><span class="np-detail">12 questions</span><span class="np-detail">6 characters</span><span class="np-detail">3 minutes</span><span class="np-detail">0 wrong answers</span></div>
+            <div class="np-actions"><a class="np-button np-button-primary" href="personality.html">Discover my North Pole alter ego</a></div>
+            <p style="margin:12px 0 0;color:var(--muted);font-size:.88rem">Warning: Your colleagues might recognize you.</p>
+          </div>
+          <div class="np-fieldbook-art" aria-label="North Pole character portraits">
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;background:var(--white);border:1px solid var(--line);border-radius:10px">
+              <img src="Characters/Clara.png" alt="Clara Claus" style="width:100%;height:180px;object-fit:cover;object-position:top">
+              <img src="Characters/Santa.png" alt="Santa Claus" style="width:100%;height:180px;object-fit:cover;object-position:top">
+              <img src="Characters/Pixel.png" alt="Pixel" style="width:100%;height:180px;object-fit:cover;object-position:top">
+              <img src="Characters/Holly.png" alt="Holly" style="width:100%;height:180px;object-fit:cover;object-position:top">
+              <img src="Characters/Rudoloh.png" alt="Rudolph" style="width:100%;height:180px;object-fit:cover;object-position:top">
+              <img src="Characters/ELF-GPT.png" alt="ELF-GPT" style="width:100%;height:180px;object-fit:cover;object-position:top">
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
