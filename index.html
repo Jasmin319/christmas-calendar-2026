@@ -171,6 +171,17 @@
     .np-section-heading .np-kicker { margin-top:10px; }
     .np-section-dark .np-kicker,
     .np-section-violet .np-kicker { color:var(--soft-gold); }
+    .np-section-heading.np-heading-stacked {
+      display:block;
+    }
+    .np-section-heading.np-heading-stacked .np-kicker {
+      margin:0 0 10px;
+      color:var(--pink);
+    }
+    .np-section-heading.np-heading-stacked h2 {
+      margin:0;
+      text-align:left;
+    }
 
     .np-journeys { display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
     .np-journey {
@@ -208,7 +219,7 @@
       overflow:hidden;
       border:1px solid rgba(254,205,108,.22);
       border-radius:6px;
-      background:rgba(255,255,255,.035);
+      background:var(--plum);
       text-align:left;
       color:white;
       cursor:pointer;
@@ -224,7 +235,7 @@
     .np-person-image {
       height:110px;
       overflow:hidden;
-      background:#171021;
+      background:var(--plum);
     }
     .np-person-image img {
       width:auto;
@@ -236,7 +247,10 @@
       transition:.25s ease;
     }
     .np-person:hover .np-person-image img { transform:scale(1.035); }
-    .np-person-copy { padding:14px 12px 16px; }
+    .np-person-copy {
+      padding:14px 12px 16px;
+      background:var(--plum);
+    }
     .np-person-copy strong {
       display:block;
       font-family:Georgia,"Times New Roman",serif;
@@ -760,7 +774,7 @@
 
     <section class="np-section" id="wrapped">
       <div class="np-container">
-        <div class="np-section-heading"><div class="np-kicker">North Pole Wrapped</div><h2>Two perspectives on the same crisis.</h2></div>
+        <div class="np-section-heading np-heading-stacked"><div class="np-kicker">North Pole Wrapped</div><h2>Two perspectives on the same crisis.</h2></div>
         <div class="np-wrapped-grid">
           <article class="np-wrapped"><img src="ELF-GPT%20Wrapped%20am%20Nordpol.png" alt="ELF-GPT Wrapped 2026 illustration"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><strong>Coming soon</strong></div></article>
           <article class="np-wrapped"><img src="Day_24.png" alt="Pixel's Wrapped themed mission image"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><strong>Coming soon</strong></div></article>
