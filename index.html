@@ -752,7 +752,7 @@
     @media (max-width:480px) {
       .np-team {
         grid-template-columns:minmax(0,1fr);
-        max-width:300px;
+        max-width:330px;
         justify-items:stretch;
       }
       .np-person:nth-child(n) {
@@ -760,20 +760,28 @@
         width:100%;
       }
       .np-person-image {
-        height:220px;
+        height:240px;
       }
       .np-person-image img {
-        height:220px;
+        width:100%;
+        height:240px;
+        object-fit:contain;
+        object-position:center;
       }
       .np-person-copy {
         padding:18px 16px 20px;
       }
       .np-person-copy strong {
-        font-size:1.28rem;
+        font-size:1.42rem;
       }
       .np-person-copy span {
         min-height:0;
-        font-size:.92rem;
+        font-size:1rem;
+      }
+      .np-team-section .np-section-heading h2 {
+        max-width:330px;
+        font-size:clamp(2.45rem,13vw,3.15rem);
+        line-height:.98;
       }
     }
   </style>
