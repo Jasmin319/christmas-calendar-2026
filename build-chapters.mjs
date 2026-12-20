@@ -56,8 +56,18 @@ for (let day = 1; day <= 24; day += 1) {
   const body = paragraphs
     .filter((paragraph) => !/^Today's learning:/i.test(paragraph))
     .filter((paragraph) => !/^(?:\*\*)?(?:Try this:|Your turn:|Your Christmas gift:)/i.test(paragraph))
+    .filter((paragraph) => !/^## Calendar Hub$/i.test(paragraph))
+    .filter((paragraph) => !/^-\s*\[The North Pole Data Crisis calendar\]\(index\.md\)$/i.test(paragraph))
     .map((paragraph) => `<p>${inlineHtml(paragraph)}</p>`)
     .join("\n");
+
+  const previousDay = day > 1 ? day - 1 : null;
+  const nextDay = day < 24 ? day + 1 : null;
+  const navigation = `
+    <nav class="chapter-navigation" aria-label="Chapter navigation">
+      ${previousDay ? `<a class="chapter-navigation-link" href="Day_${String(previousDay).padStart(2, "0")}.html"><span>Previous chapter</span><strong>Day ${String(previousDay).padStart(2, "0")}</strong></a>` : `<a class="chapter-navigation-link" href="../index.html#chapters"><span>Start the journey</span><strong>All chapters</strong></a>`}
+      ${nextDay ? `<a class="chapter-navigation-link chapter-navigation-next" href="Day_${String(nextDay).padStart(2, "0")}.html"><span>Next chapter</span><strong>Day ${String(nextDay).padStart(2, "0")} →</strong></a>` : `<a class="chapter-navigation-link chapter-navigation-next" href="../index.html#chapters"><span>Journey complete</span><strong>Back to all chapters →</strong></a>`}
+    </nav>`;
 
   const html = `<!doctype html>
 <html lang="en">
@@ -76,6 +86,11 @@ for (let day = 1; day <= 24; day += 1) {
     .visual{position:sticky;top:24px;border-radius:6px 6px 60px 6px;overflow:hidden;box-shadow:14px 14px 0 var(--soft);background:var(--plum)}
     .visual img{width:100%;display:block} article{min-width:0} h1{margin:.35rem 0 26px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,6vw,5rem);line-height:.98;letter-spacing:-.04em}
     article p{font-size:1.08rem;margin:0 0 1.15em} strong{color:var(--pink)} code{font-family:Consolas,monospace;background:#fff;border-radius:4px;padding:2px 5px}
+    .chapter-navigation{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:42px;padding-top:24px;border-top:1px solid #ddd4df}
+    .chapter-navigation-link{display:flex;flex-direction:column;min-height:88px;justify-content:center;padding:14px 16px;border:1px solid #ddd4df;border-radius:8px;text-decoration:none;background:#fffdf9}
+    .chapter-navigation-link span{color:#756c7a;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+    .chapter-navigation-link strong{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem}
+    .chapter-navigation-next{text-align:right}
     @media(max-width:760px){.chapter{width:min(100% - 28px,1120px);padding-top:24px}.layout{grid-template-columns:1fr;gap:24px}.visual{position:static;width:min(280px,85%);margin:0 auto 18px}.top{align-items:flex-start}.top span{max-width:200px;text-align:right}}
   </style>
 </head>
@@ -84,7 +99,7 @@ for (let day = 1; day <= 24; day += 1) {
     <nav class="top"><a href="../index.html">← Back to the North Pole</a><span class="kicker">Chapter ${number} / 24</span></nav>
     <div class="layout">
       <aside class="visual"><img src="../Day_${number}.png" alt="Mission image for ${escapeHtml(title)}"></aside>
-      <article><div class="kicker">The North Pole Data Crisis</div><h1>${escapeHtml(title)}</h1>${body}</article>
+      <article><div class="kicker">The North Pole Data Crisis</div><h1>${escapeHtml(title)}</h1>${body}${navigation}</article>
     </div>
   </main>
 </body>
