@@ -196,11 +196,13 @@
     .np-journey span:last-child { margin-top:auto; color:var(--pink); font-weight:900; }
 
     .np-team {
-      display:grid;
-      grid-template-columns:repeat(7,1fr);
-      gap:10px;
+      display:flex;
+      justify-content:space-between;
+      align-items:stretch;
+      gap:8px;
     }
     .np-person {
+      flex:0 0 auto;
       min-width:0;
       padding:0;
       overflow:hidden;
@@ -220,16 +222,17 @@
       box-shadow:0 14px 34px rgba(0,0,0,.18);
     }
     .np-person-image {
-      height:190px;
+      height:110px;
       overflow:hidden;
       background:#171021;
     }
     .np-person-image img {
-      width:100%;
-      height:100%;
+      width:auto;
+      height:110px;
+      max-width:none;
+      max-height:none;
       display:block;
-      object-fit:contain;
-      object-position:center top;
+      margin:auto;
       transition:.25s ease;
     }
     .np-person:hover .np-person-image img { transform:scale(1.035); }
@@ -470,7 +473,7 @@
     @media (max-width:980px) {
       .np-hero-grid { grid-template-columns:1fr 340px; }
       .np-hero-visual { height:500px; }
-      .np-team { grid-template-columns:repeat(4,1fr); }
+      .np-team { flex-wrap:wrap; justify-content:flex-start; }
       .np-chapters { grid-template-columns:repeat(3,1fr); }
       .np-fieldbook { grid-template-columns:minmax(0,1fr) 320px; }
     }
@@ -694,6 +697,16 @@
       card.className="np-person";
       card.setAttribute("aria-label","Read about "+character.name);
       card.innerHTML=`<div class="np-person-image"><img src="${character.image}" alt="${character.name}" loading="lazy"></div><div class="np-person-copy"><strong>${character.name}</strong><span>${character.short}</span><b>View profile →</b></div>`;
+      const cardImage=card.querySelector(".np-person-image");
+      const cardImageElement=card.querySelector("img");
+      const fitCharacterImage=()=>{
+        if(!cardImageElement.naturalWidth) return;
+        const displayWidth=Math.round(110*(cardImageElement.naturalWidth/cardImageElement.naturalHeight));
+        cardImage.style.width=displayWidth+"px";
+        card.style.width=displayWidth+"px";
+      };
+      if(cardImageElement.complete) fitCharacterImage();
+      cardImageElement.addEventListener("load",fitCharacterImage);
       card.addEventListener("click",()=>{
         const image=characterDialog.querySelector(".np-character-dialog-image img");
         image.src=character.image;
