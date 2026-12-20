@@ -5,6 +5,7 @@ Static website for the permanent North Pole Data Crisis learning experience.
 ## Files
 
 - `index.html` - published homepage
+- `Characters/` - clickable character portraits and profile gallery
 - `Day_01.png` through `Day_24.png` - chapter and mission images
 - `chapters/Day_01.html` through `chapters/Day_24.html` - static chapter pages
 - `Clara-Claus-Fieldbook.pdf` - downloadable Fieldbook

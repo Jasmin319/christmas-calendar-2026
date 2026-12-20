@@ -201,27 +201,129 @@
       gap:10px;
     }
     .np-person {
-      min-height:220px;
-      padding:16px 12px;
+      min-width:0;
+      padding:0;
+      overflow:hidden;
       border:1px solid rgba(254,205,108,.22);
       border-radius:6px;
       background:rgba(255,255,255,.035);
-      text-align:center;
+      text-align:left;
+      color:white;
+      cursor:pointer;
+      transition:.18s ease;
     }
-    .np-avatar {
-      width:78px;
-      height:78px;
-      display:grid;
-      place-items:center;
-      margin:4px auto 16px;
-      border-radius:50%;
-      border:1px solid var(--soft-gold);
-      color:var(--soft-gold);
+    .np-person:hover,
+    .np-person:focus-visible {
+      transform:translateY(-5px);
+      border-color:var(--soft-gold);
+      outline:none;
+      box-shadow:0 14px 34px rgba(0,0,0,.18);
+    }
+    .np-person-image {
+      aspect-ratio:1/1;
+      overflow:hidden;
+      background:#171021;
+    }
+    .np-person-image img {
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      object-position:center top;
+      transition:.25s ease;
+    }
+    .np-person:hover .np-person-image img { transform:scale(1.035); }
+    .np-person-copy { padding:14px 12px 16px; }
+    .np-person-copy strong {
+      display:block;
       font-family:Georgia,"Times New Roman",serif;
-      font-size:2.2rem;
+      font-size:1.08rem;
     }
-    .np-person strong { display:block; }
-    .np-person span { display:block; margin-top:7px; color:#dcd4df; font-size:.78rem; line-height:1.35; }
+    .np-person-copy span {
+      display:block;
+      min-height:48px;
+      margin-top:5px;
+      color:#dcd4df;
+      font-size:.76rem;
+      line-height:1.35;
+    }
+    .np-person-copy b {
+      display:inline-block;
+      margin-top:8px;
+      color:var(--soft-gold);
+      font-size:.72rem;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+    }
+    .np-character-dialog {
+      width:min(760px,calc(100% - 28px));
+      max-height:calc(100vh - 28px);
+      border:0;
+      border-radius:12px;
+      padding:0;
+      background:var(--white);
+      color:var(--ink);
+      box-shadow:0 24px 80px rgba(17,8,23,.38);
+    }
+    .np-character-dialog::backdrop { background:rgba(20,10,28,.78); }
+    .np-character-dialog-grid {
+      display:grid;
+      grid-template-columns:minmax(220px,.75fr) 1.25fr;
+      min-height:460px;
+    }
+    .np-character-dialog-image {
+      min-height:460px;
+      background:var(--plum);
+    }
+    .np-character-dialog-image img {
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:cover;
+      object-position:center top;
+    }
+    .np-character-dialog-copy {
+      position:relative;
+      padding:42px 38px 36px;
+    }
+    .np-character-dialog-copy h3 {
+      margin:.35rem 0 .7rem;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2.4rem,5vw,4.2rem);
+      line-height:.95;
+      letter-spacing:-.05em;
+    }
+    .np-character-role {
+      color:var(--pink);
+      font-size:.92rem;
+      font-weight:900;
+    }
+    .np-character-description {
+      margin:18px 0;
+      color:var(--muted);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:1.08rem;
+      line-height:1.5;
+    }
+    .np-character-focus {
+      border-left:3px solid var(--gold);
+      padding:12px 16px;
+      background:#f5eee7;
+      font-size:.9rem;
+    }
+    .np-character-close {
+      position:absolute;
+      right:14px;
+      top:14px;
+      width:40px;
+      height:40px;
+      border:1px solid var(--line);
+      border-radius:50%;
+      background:white;
+      color:var(--plum);
+      font-size:1.25rem;
+      cursor:pointer;
+    }
 
     .np-chapter-bar {
       display:flex;
@@ -388,6 +490,9 @@
       .np-journey { border-right:0; border-bottom:1px solid var(--line); }
       .np-journey:last-child { border-bottom:0; }
       .np-team { grid-template-columns:repeat(2,1fr); }
+      .np-character-dialog-grid { grid-template-columns:1fr; }
+      .np-character-dialog-image { min-height:260px; height:260px; }
+      .np-character-dialog-copy { padding:28px 22px 24px; }
       .np-chapter-bar { align-items:flex-start; flex-direction:column; }
       .np-filters { justify-content:flex-start; }
       .np-chapters { grid-template-columns:repeat(2,1fr); }
@@ -447,15 +552,7 @@
     <section class="np-section np-section-dark">
       <div class="np-container">
         <div class="np-section-heading"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
-        <div class="np-team">
-          <article class="np-person"><div class="np-avatar">C</div><strong>Clara</strong><span>The curious problem-solver</span></article>
-          <article class="np-person"><div class="np-avatar">S</div><strong>Santa</strong><span>The optimistic decision-maker</span></article>
-          <article class="np-person"><div class="np-avatar">P</div><strong>Pixel</strong><span>The overwhelmed expert</span></article>
-          <article class="np-person"><div class="np-avatar">H</div><strong>Holly</strong><span>The pragmatic domain expert</span></article>
-          <article class="np-person"><div class="np-avatar">R</div><strong>Rudolph</strong><span>The frustrated realist</span></article>
-          <article class="np-person"><div class="np-avatar">N</div><strong>Noel</strong><span>The overlooked knowledge holder</span></article>
-          <article class="np-person"><div class="np-avatar">E</div><strong>ELF-GPT</strong><span>The enthusiastic AI assistant</span></article>
-        </div>
+        <div class="np-team" id="character-grid" aria-label="Meet the North Pole characters"></div>
       </div>
     </section>
 
@@ -518,6 +615,98 @@
   </main>
 
   <script>
+    const characters = [
+      {
+        name:"Clara Claus",
+        short:"The curious problem-solver",
+        role:"Requirements engineering, consulting and problem discovery",
+        image:"Characters/Clara.png",
+        description:"Clara arrived at the North Pole with a laptop, a notebook and enough emergency Christmas cookies to survive seven executive meetings. She asks the inconvenient questions, checks whether everyone means the same thing and refuses to believe that another dashboard is automatically the answer.",
+        focus:"Her superpower: turning “Santa just wants a report” into a useful decision."
+      },
+      {
+        name:"Santa Claus",
+        short:"The optimistic decision-maker",
+        role:"Leadership, confirmation bias and decision-making",
+        image:"Characters/Santa.png",
+        description:"Santa is enthusiastic, well-intentioned and absolutely convinced that every crisis improves with a green KPI. As Chief Christmas Officer, he can make one meeting feel like a strategy, a second meeting feel like alignment and a third one feel suspiciously like the first.",
+        focus:"His lesson: optimism is useful; blind confidence in a dashboard is less useful."
+      },
+      {
+        name:"Pixel",
+        short:"The overwhelmed expert",
+        role:"Power BI, technical debt and workload",
+        image:"Characters/Pixel.png",
+        description:"Pixel can build almost anything in Power BI, provided nobody interrupts him. He inherited more measures, models and urgent requests than one elf can reasonably maintain. He has not taken a proper holiday since 2019 — which, in North Pole terms, is practically never.",
+        focus:"His lesson: a technically impressive solution can still be the wrong solution."
+      },
+      {
+        name:"Holly",
+        short:"The pragmatic domain expert",
+        role:"Business knowledge, Excel and data adoption",
+        image:"Characters/Holly.png",
+        description:"Holly knows how the workshop really works. Her spreadsheet is often more useful than the official model because it contains operational knowledge the system has never bothered to ask about. She is polite, practical and running out of patience with reports nobody understands.",
+        focus:"Her lesson: the people closest to the work usually know where the real answers are."
+      },
+      {
+        name:"Rudolph",
+        short:"The frustrated realist",
+        role:"Fair KPIs, conflicting objectives and operations",
+        image:"Characters/Rudoloh.png",
+        description:"Rudolph delivers presents through weather, deadlines and an operational reality that never quite matches the PowerPoint version. He notices when KPIs reward the wrong behavior, because he is usually the first person expected to compensate for the resulting decisions.",
+        focus:"His lesson: a faster KPI is not always a better outcome."
+      },
+      {
+        name:"Noel",
+        short:"The overlooked knowledge holder",
+        role:"Accessibility, inclusion and tacit knowledge",
+        image:"Characters/Noel.png",
+        description:"Noel remembers how Christmas operated before the dashboard era — and that may be exactly why he is dangerous to the status quo. He sees excluded users, informal knowledge and inconvenient exceptions before the organization notices any of them.",
+        focus:"His lesson: if people cannot access or trust the system, the system is not working."
+      },
+      {
+        name:"ELF-GPT",
+        short:"The enthusiastic AI assistant",
+        role:"AI governance, business context and verification",
+        image:"Characters/ELF-GPT.png",
+        description:"ELF-GPT has many skills, a confident answer and at least as much imagination as evidence. It can summarize a meeting before it has happened, invent a metric nobody requested and calculate Christmas success to impressive decimal places.",
+        focus:"Its lesson: AI can accelerate work, but evidence and human judgment still matter."
+      }
+    ];
+
+    const characterGrid=document.getElementById("character-grid");
+    const characterDialog=document.createElement("dialog");
+    characterDialog.className="np-character-dialog";
+    characterDialog.innerHTML=`<button class="np-character-close" type="button" aria-label="Close character description">×</button><div class="np-character-dialog-grid"><div class="np-character-dialog-image"><img src="" alt=""></div><div class="np-character-dialog-copy"><div class="np-kicker">North Pole team</div><h3></h3><div class="np-character-role"></div><p class="np-character-description"></p><div class="np-character-focus"></div></div></div>`;
+    document.body.appendChild(characterDialog);
+
+    const closeCharacter=()=>{
+      if(characterDialog.open) characterDialog.close();
+    };
+    characterDialog.querySelector(".np-character-close").addEventListener("click",closeCharacter);
+    characterDialog.addEventListener("click",(event)=>{
+      if(event.target===characterDialog) closeCharacter();
+    });
+
+    characters.forEach((character)=>{
+      const card=document.createElement("button");
+      card.type="button";
+      card.className="np-person";
+      card.setAttribute("aria-label","Read about "+character.name);
+      card.innerHTML=`<div class="np-person-image"><img src="${character.image}" alt="${character.name}" loading="lazy"></div><div class="np-person-copy"><strong>${character.name}</strong><span>${character.short}</span><b>View profile →</b></div>`;
+      card.addEventListener("click",()=>{
+        const image=characterDialog.querySelector(".np-character-dialog-image img");
+        image.src=character.image;
+        image.alt=character.name;
+        characterDialog.querySelector("h3").textContent=character.name;
+        characterDialog.querySelector(".np-character-role").textContent=character.role;
+        characterDialog.querySelector(".np-character-description").textContent=character.description;
+        characterDialog.querySelector(".np-character-focus").textContent=character.focus;
+        characterDialog.showModal();
+      });
+      characterGrid.appendChild(card);
+    });
+
     const chapters = [
       ["Santa, We Have a Problem","Start with the business problem","decision"],
       ["The Attack of the 47 Dashboards","Reduce reporting complexity","decision"],
