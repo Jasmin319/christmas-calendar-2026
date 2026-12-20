@@ -447,8 +447,8 @@
     }
     .np-chapter-body { min-height:190px; display:flex; flex-direction:column; padding:16px; }
     .np-chapter-body h3 { margin:0 0 7px; font-family:Georgia,"Times New Roman",serif; font-size:1.18rem; line-height:1.12; }
-    .np-chapter-body p { margin:0 0 12px; color:var(--muted); font-size:.86rem; }
-    .np-chapter-body a { margin-top:auto; color:var(--pink); font-size:.84rem; font-weight:900; text-decoration:none; }
+    .np-chapter-body p { margin:0 0 8px; color:var(--muted); font-size:1rem; line-height:1.35; }
+    .np-chapter-body a { margin-top:auto; color:var(--pink); font-size:.9rem; font-weight:900; text-decoration:none; }
 
     .np-lesson-library {
       display:grid;
@@ -1088,30 +1088,30 @@
     renderLessons("decision");
 
     const chapters = [
-      ["Santa, We Have a Problem","Start with the business problem","decision"],
-      ["The Attack of the 47 Dashboards","Reduce reporting complexity","decision"],
-      ["The Great KPI Identity Crisis","Define meaningful KPIs","decision"],
-      ["The Elf Who Knew Too Much","Make business knowledge accessible","change"],
-      ["The Case of the Vanishing Wish Lists","Investigate data quality","semantic"],
-      ["Rudolph and the Terrible, Horrible KPI","Design fair performance measures","decision"],
-      ["The Ghost of Dashboards Unused","Understand user adoption","change"],
-      ["Gone in Three Seconds","Make insights visible quickly","decision"],
-      ["The Slicer That Stole Christmas","Design meaningful filters","platform"],
-      ["The Elf of the Month Scandal","Measure fairly across differences","change"],
-      ["Fifty Shades of Christmas Red","Use color with purpose","change"],
-      ["The Nightmare Before January","Check source formats and validity","semantic"],
-      ["The Christmas Spaghetti Model","Understand model grain","semantic"],
-      ["The Curse of Final_Total_v7","Investigate and document measures","semantic"],
-      ["ELF-GPT and the 112% Christmas Miracle","Verify AI confidence with evidence","platform"],
-      ["The Great Gift Traffic Jam","Fix bottlenecks, not symptoms","decision"],
-      ["No Elf Left Behind","Make reporting accessible","change"],
-      ["The Ghosts of Measures Past","Manage technical debt","semantic"],
-      ["O KPI Tree, O KPI Tree","Connect KPIs to strategic goals","decision"],
-      ["The Red KPI That Saved Christmas","Interpret change before judging it","decision"],
-      ["All I Want for Christmas Is One Good Dashboard","Start with audience and decisions","decision"],
-      ["The Elves Who Didn't Believe in Data","Build trust and adoption","change"],
-      ["Mission: Impossibly Close to Christmas","Test for failure scenarios","platform"],
-      ["It's a Wonderful Data Life","Make data meaningful","decision"]
+      ["Santa, We Have a Problem","What if your dashboard is green, but your business is failing?","decision"],
+      ["Attack of 47 Dashboards","How many dashboards does an organization really need?","decision"],
+      ["The Great KPI Identity Crisis","What happens when everyone measures the same thing differently?","decision"],
+      ["The Elf Who Knew Too Much","What happens when critical business knowledge lives in one person's head?","change"],
+      ["The Case of the Vanishing Wish Lists","How do you find data you don't know is missing?","semantic"],
+      ["Rudolph and the Terrible, Horrible KPI","Can a KPI punish people for doing a good job?","decision"],
+      ["The Ghost of Dashboards Unused","When is it time to let a dashboard go?","change"],
+      ["Gone in Three Seconds","How quickly can your users find what really matters?","decision"],
+      ["The Slicer That Stole Christmas","Can a single filter change the meaning of your numbers?","platform"],
+      ["The Elf of the Month Scandal","Are your KPIs rewarding the wrong behavior?","change"],
+      ["Fifty Shades of Christmas Red","Does a red KPI always mean something is wrong?","change"],
+      ["The Nightmare Before January","What happens when your data speaks a different regional language?","semantic"],
+      ["The Christmas Spaghetti Model","Is your semantic model reflecting the business or its historical chaos?","semantic"],
+      ["The Curse of Final_Total_v7","Can you trust a measure that nobody can explain?","semantic"],
+      ["ELF-GPT and the 112% Christmas Miracle","What happens when AI sounds more confident than the evidence allows?","platform"],
+      ["The Great Gift Traffic Jam","Can one department's success become another department's problem?","decision"],
+      ["No Elf Left Behind","Whose knowledge are we losing through inaccessible reporting?","change"],
+      ["The Ghosts of Measures Past","How much technical debt is hiding in your semantic model?","semantic"],
+      ["O KPI Tree, O KPI Tree","Are your KPIs working towards the same goal?","decision"],
+      ["The Red KPI That Saved Christmas","What if bad news is actually the best news?","decision"],
+      ["All I Want for Christmas Is One Good Dashboard","What makes a dashboard genuinely useful?","decision"],
+      ["The Elves Who Didn't Believe in Data","Why do people trust their spreadsheets more than your BI solution?","change"],
+      ["Mission Impossibly Close to Christmas","Have you tested what happens when reality doesn't follow the plan?","platform"],
+      ["It's a Wonderful Data Life","What does success look like when your team no longer needs you?","decision"]
     ];
     const grid=document.getElementById("chapter-grid");
     chapters.forEach((chapter,index)=>{
