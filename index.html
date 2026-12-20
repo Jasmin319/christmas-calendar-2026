@@ -853,7 +853,7 @@
         <div class="np-journeys">
           <a class="np-journey" href="#chapters"><span class="np-journey-index">01</span><h3>The complete story</h3><p>Follow Clara and the North Pole team from Day 1 to Day 24.</p><span>Explore all chapters →</span></a>
           <a class="np-journey" href="#lessons"><span class="np-journey-index">02</span><h3>The lessons</h3><p>Explore decisions, semantic models, change and Microsoft technology.</p><span>Explore by topic →</span></a>
-          <a class="np-journey" href="#fieldbook"><span class="np-journey-index">03</span><h3>Clara's Fieldbook</h3><p>Turn 24 practical notes into exercises for your own team.</p><span>View the workbook →</span></a>
+          <a class="np-journey" id="fieldbook-journey-link" href="#fieldbook"><span class="np-journey-index">03</span><h3>Clara's Fieldbook</h3><p>Turn 24 practical notes into exercises for your own team.</p><span>View the workbook →</span></a>
         </div>
       </div>
     </section>
@@ -926,7 +926,7 @@
             <h2>Take the lessons into your own organization.</h2>
             <p>Christmas is saved, but your next data challenge is probably just around the corner.</p>
             <ul><li>24 practical field notes and missions</li><li>Character and relationship observations</li><li>Technical and organizational exercises</li><li>Reflection questions for your team</li><li>Practical BI frameworks</li></ul>
-            <div class="np-actions"><a class="np-button np-button-primary" href="Clara-Claus-Fieldbook.pdf" download>Download the Fieldbook PDF</a></div>
+            <div class="np-actions"><a class="np-button np-button-primary" id="fieldbook-download" href="Clara-Claus-Fieldbook.pdf" download>Download the Fieldbook PDF</a></div>
           </div>
           <div class="np-fieldbook-art"><img src="Clara%20Claus%E2%80%99s%20North%20Pole%20Data%20Crisis%20Notebook.png" alt="Clara Claus's North Pole Data Crisis Notebook"></div>
         </div>
@@ -969,6 +969,7 @@
     </footer>
   </main>
 
+  <script src="availability.js"></script>
   <script src="analytics.js"></script>
   <script>
     const characters = [
@@ -1144,14 +1145,13 @@
       const lessons=businessLessons.filter(item=>item[1]===category);
       lessonCategoryTitle.textContent=lessonCategories[category].title;
       lessonCategoryCount.textContent=`${lessons.length} ${lessons.length===1?"lesson":"lessons"}`;
-      lessonGrid.innerHTML=lessons.map(item=>`
-        <a class="np-lesson-card" href="lessons/lesson-${String(item[0]).padStart(2,"0")}.html">
-          <span class="np-lesson-card-number">Lesson ${String(item[0]).padStart(2,"0")}</span>
-          <strong>${item[2]}</strong>
-          <p class="np-lesson-card-question">${centralQuestions[item[0]]}</p>
-          <span>Explore this lesson →</span>
-        </a>
-      `).join("");
+      lessonGrid.innerHTML=lessons.map(item=>{
+        const released=window.NorthPoleAvailability.isReleased(item[0]);
+        if(!released){
+          return `<article class="np-lesson-card locked"><span class="np-lesson-card-number">Lesson ${String(item[0]).padStart(2,"0")}</span><strong>${item[2]}</strong><p class="np-lesson-card-question">${centralQuestions[item[0]]}</p><span class="np-lesson-card-lock">Available December ${item[0]}</span></article>`;
+        }
+        return `<a class="np-lesson-card" href="lessons/lesson-${String(item[0]).padStart(2,"0")}.html"><span class="np-lesson-card-number">Lesson ${String(item[0]).padStart(2,"0")}</span><strong>${item[2]}</strong><p class="np-lesson-card-question">${centralQuestions[item[0]]}</p><span>Explore this lesson →</span></a>`;
+      }).join("");
     };
 
     document.querySelectorAll(".np-lesson-category").forEach(button=>{
@@ -1195,7 +1195,13 @@
       const article=document.createElement("article");
       article.className="np-chapter";
       article.dataset.category=chapter[2];
-      article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
+      const released=window.NorthPoleAvailability.isReleased(index+1);
+      if(released){
+        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
+      }else{
+        article.classList.add("locked");
+        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><span class="np-chapter-lock">Available December ${n}</span></div>`;
+      }
       grid.appendChild(article);
     });
     document.querySelectorAll(".np-filter").forEach(button=>{

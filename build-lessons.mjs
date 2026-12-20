@@ -97,7 +97,7 @@ for(const lesson of lessons){
   </style>
 </head>
 <body>
-  <main class="lesson">
+  <main class="lesson" data-release-day="${lesson.day}">
     <header class="hero">
       <div class="container hero-grid">
         <div><div class="kicker">${escapeHtml(categoryNames[lesson.category])}</div><h1>${escapeHtml(lesson.question)}</h1><p class="hero-subtitle"><span>Central question</span>${escapeHtml(lesson.subtitle)}</p><div class="actions"><a class="button button-primary" href="../chapters/Day_${String(lesson.day).padStart(2,"0")}.html">Read the Day ${String(lesson.day).padStart(2,"0")} story</a><a class="button" href="../index.html#lessons">All lessons</a></div></div>
@@ -115,6 +115,7 @@ for(const lesson of lessons){
     <div class="container" style="text-align:right;padding:0 0 28px"><a href="../privacy.html" style="font-size:.78rem;font-weight:800;text-decoration:none">Privacy &amp; analytics</a></div>
     <section class="section section-dark"><div class="container"><div class="takeaway" style="border:0"><div><div class="kicker" style="color:var(--soft)">Related lessons</div><h2>Continue learning</h2></div><div class="related-grid">${relatedHtml}</div></div></div></section>
   </main>
+  <script src="../availability.js"></script>
   <script src="../analytics.js"></script>
 </body>
 </html>`;
