@@ -338,6 +338,9 @@
 
   function buildLinkedInPost(result) {
     const primary = result.primary;
+    if (result.multitalent) {
+      return "Apparently, I'm a North Pole Multitalent.\n\nSeveral perspectives tied for the highest score, so " + primary.fullName + " was selected as my primary match and for the downloadable card.\n\nWhy choose just one North Pole personality when one situation might need a complete cast?\n\nDiscover your North Pole alter ego:\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics";
+    }
     const posts = {
       clara:"Apparently, I'm the Chief Why Officer of the North Pole.\n\nI connect data, people and decisions, ask uncomfortable questions and firmly believe that every dashboard should start with a \"why\".\n\nMy gingerbread consumption increases exponentially with the number of ad hoc requests.\n\nFinally, a KPI I don't want to optimize.\n\nWhat's your North Pole alter ego?\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
       santa:"The results are in. I'm Santa Claus.\n\nI believe every deadline is achievable, every dashboard needs a little more Christmas spirit, and every red KPI could benefit from a more festive shade of green.\n\nMy team calls it scope creep.\nI call it Christmas magic.\n\nWhich North Pole character are you?\n\nhttps://jasmin319.github.io/christmas-calendar-2026/\n\n#DataTherapy #DataAnalytics",
