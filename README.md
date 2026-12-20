@@ -37,3 +37,22 @@ Then open `http://localhost:8000/`.
 4. Under **Build and deployment**, select **Deploy from a branch**.
 5. Choose **main** and **/(root)**.
 6. Save and wait for GitHub Pages to publish the site.
+
+## Future app maintenance instructions
+
+When working on this North Pole Data Crisis app:
+
+- Treat `C:\Users\JasminSimader\Documents\Git Hub Projects\Christmas Calendar 2026` as the application repository.
+- Edit `index.html` for homepage UI and `build-lessons.mjs` / `build-chapters.mjs` for generated lesson and chapter pages.
+- Keep Data Therapy source stories and Substack drafts in `C:\Users\JasminSimader\Documents\Data Therapy Brain`; do not make the app project the source of rewritten story or lesson content.
+- Keep desktop behavior unchanged unless the request explicitly targets mobile.
+- On mobile widths at 480 px and below, character cards use one column. At 680 px and below, use tablet/mobile layouts only where they do not alter the desktop 4+3 character grid.
+- Preserve Deep Plum `#290E30` for dark sections and primary buttons. Do not introduce a lighter purple or near-black button in its place.
+- Use 24 px Deep Plum text for the two main right-column lesson descriptions, with 19.2 px on mobile.
+- Keep lesson pages free of story retelling. Every lesson must include plain-language explanation, business risk, practical action, technical check, success criterion and takeaway.
+- Keep “Back to all lessons” right-aligned and immediately before the “Continue learning” section.
+- Put the Fieldbook before Wrapped in the homepage. Wrapped cards remain “Coming soon” until publication is explicitly requested.
+- Use the preferred 4000 × 6000 `Jasmin Simader portrait.jpg` for author content. Do not replace it with the low-resolution article portrait.
+- Write the author name as `DI Jasmin Simader, MBA`; do not repeat DI/MBA in the role line.
+- Add Auri `auri-logo.png` as favicon, canonical metadata, Open Graph metadata, structured data, `robots.txt` and `sitemap.xml`.
+- After edits, validate homepage and lesson/chapter pages at 1440 px and 390 px, confirm no horizontal overflow, no broken image or link, and verify GitHub Pages HTTP 200.
