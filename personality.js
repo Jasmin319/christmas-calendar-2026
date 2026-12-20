@@ -280,7 +280,7 @@
       blindSpot = "May need to choose a clear perspective when a decision becomes urgent.";
       sideEffect = "Depending on the situation, becoming every character at once.";
     } else {
-      characterReveal = "You're " + primary.name + "!";
+      characterReveal = "I'm " + primary.fullName + "!";
     }
 
     const learningLinks = getLearningLinks(primary);
@@ -413,22 +413,20 @@
     canvas.width = 1080;
     canvas.height = 1350;
     const context = canvas.getContext("2d");
-
-    context.fillStyle = "#290e30";
-    context.fillRect(0,0,1080,1350);
-
-    context.fillStyle = "#fffdf9";
-    roundedRect(context,24,24,1032,1302,18);
-    context.fill();
-    context.strokeStyle = "#290e30";
-    context.lineWidth = 10;
-    roundedRect(context,24,24,1032,1302,18);
-    context.stroke();
-
     const primary = result.primary;
     const identity = getCardIdentity(result);
     const illustrationSrc = getCardIllustration(primary);
     const image = await loadImage(illustrationSrc);
+
+    context.fillStyle = "#290e30";
+    context.fillRect(0, 0, 1080, 1350);
+    context.fillStyle = "#fffdf9";
+    roundedRect(context, 24, 24, 1032, 1302, 24);
+    context.fill();
+    context.strokeStyle = "#290e30";
+    context.lineWidth = 10;
+    roundedRect(context, 24, 24, 1032, 1302, 24);
+    context.stroke();
 
     context.fillStyle = "#b5137e";
     context.font = "900 24px Segoe UI";
@@ -447,82 +445,84 @@
 
     context.textAlign = "left";
     context.fillStyle = "#fecd6c";
-    context.font = "italic 900 74px Georgia";
-    context.fillText("I'm",70,248);
+    context.font = "italic 900 58px Georgia";
+    context.fillText("I'm",70,210);
     context.fillStyle = "#290e30";
-    const nameSize = identity.length > 24 ? 78 : 100;
-    context.font = "900 " + nameSize + "px Georgia";
-    drawWrappedText(context,identity.replace(/^I'm\s*/i,"").replace(/!$/,""),220,248,760,nameSize+10,2);
+    context.font = identity.length > 28 ? "900 74px Georgia" : "900 88px Georgia";
+    drawWrappedText(context, identity.replace(/^I'm\s*/i, "").replace(/!$/, ""), 210, 210, 790, 96, 2);
 
     const jobTitle = getCardJobTitle(result);
     context.save();
-    context.translate(610,348);
-    context.rotate(-0.035);
+    context.translate(650,315);
+    context.rotate(-0.025);
     context.fillStyle = "#fecd6c";
-    roundedRect(context,-18,-48,410,96,42);
+    roundedRect(context,-18,-52,360,104,44);
     context.fill();
     context.fillStyle = "#290e30";
     context.textAlign = "center";
-    context.font = "italic 900 34px Georgia";
-    drawWrappedText(context,jobTitle,187,2,380,38,2);
+    context.font = "italic 900 30px Georgia";
+    drawWrappedText(context, jobTitle, 162, 2, 330, 34, 2);
     context.restore();
 
-    const imageX = 66, imageY = 340, imageW = 510, imageH = 635;
+    const imageX = 70;
+    const imageY = 350;
+    const imageW = 520;
+    const imageH = 610;
     context.save();
-    context.translate(imageX + imageW / 2,imageY + imageH / 2);
-    context.rotate(-0.018);
-    context.translate(-(imageX + imageW / 2),-(imageY + imageH / 2));
+    context.translate(imageX + imageW / 2, imageY + imageH / 2);
+    context.rotate(-0.012);
+    context.translate(-(imageX + imageW / 2), -(imageY + imageH / 2));
     context.fillStyle = "#d7cfe2";
-    roundedRect(context,imageX+16,imageY+16,imageW,imageH,12);
+    roundedRect(context, imageX + 16, imageY + 16, imageW, imageH, 14);
     context.fill();
     context.fillStyle = "#fffdf9";
-    roundedRect(context,imageX-8,imageY-8,imageW,imageH,12);
+    roundedRect(context, imageX - 8, imageY - 8, imageW, imageH, 14);
     context.fill();
     context.save();
-    roundedRect(context,imageX,imageY,imageW,imageH,18);
+    roundedRect(context, imageX, imageY, imageW, imageH, 14);
     context.clip();
-    drawContainImage(context,image,imageX,imageY,imageW,imageH);
+    drawContainImage(context, image, imageX, imageY, imageW, imageH);
     context.restore();
     context.strokeStyle = "#290e30";
-    context.lineWidth = 12;
-    roundedRect(context,imageX,imageY,imageW,imageH,12);
+    context.lineWidth = 10;
+    roundedRect(context, imageX, imageY, imageW, imageH, 14);
     context.stroke();
     context.restore();
 
     context.textAlign = "left";
     context.fillStyle = "#290e30";
-    context.font = "900 32px Segoe UI";
-    context.fillText("SUPERPOWER",610,620);
+    context.font = "900 29px Segoe UI";
+    context.fillText("SUPERPOWER",650,620);
     context.fillStyle = "#290e30";
-    context.font = "900 34px Georgia";
-    drawWrappedText(context,primary.superpower,610,674,370,42,5);
+    context.font = "900 32px Georgia";
+    drawWrappedText(context, primary.superpower, 650, 674, 360, 40, 5);
 
     context.fillStyle = "#b5137e";
-    context.font = "900 32px Segoe UI";
-    context.fillText("KNOWN SIDE EFFECT",610,826);
+    context.font = "900 29px Segoe UI";
+    context.fillText("KNOWN SIDE EFFECT",650,826);
     context.fillStyle = "#290e30";
-    context.font = "900 34px Georgia";
-    drawWrappedText(context,primary.sideEffect,610,880,370,42,5);
+    context.font = "900 32px Georgia";
+    drawWrappedText(context, primary.sideEffect, 650, 880, 360, 40, 5);
 
     context.fillStyle = "#290e30";
     context.beginPath();
-    context.moveTo(58,1088);
-    context.lineTo(1022,1088);
-    context.lineTo(1010,1260);
-    context.lineTo(70,1260);
+    context.moveTo(58, 1088);
+    context.lineTo(1022, 1088);
+    context.lineTo(1010, 1260);
+    context.lineTo(70, 1260);
     context.closePath();
     context.fill();
     context.textAlign = "center";
     context.fillStyle = "#fffdf9";
-    context.font = "900 50px Georgia";
-    context.fillText("Which North Pole character are you?",540,1152);
+    context.font = "900 46px Georgia";
+    context.fillText("Which North Pole character are you?", 540, 1154);
 
     context.fillStyle = "#fecd6c";
-    roundedRect(context,310,1182,460,104,52);
+    roundedRect(context, 310, 1182, 460, 104, 52);
     context.fill();
     context.fillStyle = "#290e30";
     context.font = "900 34px Segoe UI";
-    context.fillText("TAKE THE QUIZ & FIND OUT!",540,1248);
+    context.fillText("TAKE THE QUIZ & FIND OUT!", 540, 1248);
 
     canvas.toBlob(function (blob) {
       if (!blob) {

@@ -10,14 +10,14 @@
       jobTitle:"Chief Why Officer",
       coreTraits:["Reflection","critical thinking","curiosity","purpose","strategic thinking"],
       superpower:"Connecting the dots between data, people and decisions.",
-      blindSpot:"Sometimes asking one more question instead of taking action.",
+      blindSpot:"Sometimes asking one more question — and reaching for another emergency gingerbread.",
       signature:"Before we build anything, can we please understand the problem?",
-      sideEffect:"Turning a quick question into a three-hour reflection.",
+      sideEffect:"Eating emergency gingerbread while turning a quick question into a three-hour reflection.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture",
       image:"personality/character-cards/Clara Claus.png",
-      description:"You see beyond dashboards, technologies and quick answers. You naturally question assumptions, connect different perspectives and search for the underlying purpose. You believe that better decisions begin with better questions.",
-      challenge:"Your challenge is recognizing when you have enough information to move forward."
+      description:"You see beyond dashboards, technologies and quick answers. You naturally question assumptions, connect different perspectives and search for the underlying purpose. You believe that better decisions begin with better questions - preferably after the emergency gingerbread.",
+      challenge:"Your challenge is recognizing when you have enough information to move forward, even if the next question sounds tempting."
     },
     {
       id:"pixel",
@@ -27,14 +27,14 @@
       jobTitle:"Director of Unnecessary Complexity Removal",
       coreTraits:["Precision","structure","technical curiosity","reliability","efficiency"],
       superpower:"Turning complexity into reliable and elegant solutions.",
-      blindSpot:"Sometimes optimizing things that nobody asked you to optimize.",
+      blindSpot:"Optimizing the reporting system, the backup process and possibly the workshop coffee machine instead of taking a holiday.",
       signature:"Technically, this could be much more efficient.",
-      sideEffect:"Refactoring things that already work.",
+      sideEffect:"Desperately waiting for his first proper holiday since 2019 while quietly checking whether everything will survive without him.",
       complementary:"Clara",
       learningFocus:"Semantic Architecture and Microsoft Data Platform",
       image:"personality/character-cards/Pixel.png",
-      description:"You enjoy understanding how things work and making them work better. Complexity does not intimidate you. It gives you something interesting to solve. You appreciate reliable systems, clear definitions and elegant technical solutions.",
-      challenge:"Your challenge is remembering that the technically perfect solution is not always the solution people actually need."
+      description:"You enjoy understanding how things work and making them work better. Complexity does not intimidate you. It gives you something interesting to solve. You appreciate reliable systems, clear definitions and elegant technical solutions - especially just before your well-earned holiday.",
+      challenge:"Your challenge is remembering that the technically perfect solution is not always the solution people actually need, and that a holiday can be part of the plan."
     },
     {
       id:"elf-gpt",
@@ -44,14 +44,14 @@
       jobTitle:"Chief Possibility Officer",
       coreTraits:["Innovation","optimism","experimentation","curiosity","creativity"],
       superpower:"Seeing possibilities others have not considered yet.",
-      blindSpot:"Generating solutions faster than anyone can verify them.",
+      blindSpot:"Knowing plenty of skills but losing track of which one to use, then choosing confidence at maximum volume.",
       signature:"Great news! I've already generated 17 possible solutions.",
-      sideEffect:"Getting excited about the next shiny thing.",
+      sideEffect:"Having plenty of skills but losing track of which one to use, so confidence goes to eleven.",
       complementary:"Clara",
       learningFocus:"Microsoft Data Platform & AI, AI governance and critical thinking",
       image:"personality/character-cards/ELF-GPT.png",
-      description:"You see possibilities everywhere. New technologies, unconventional approaches and unexpected ideas give you energy. You are often the first person to ask what else might be possible.",
-      challenge:"Your challenge is balancing enthusiasm with verification and turning promising experiments into sustainable solutions."
+      description:"You see possibilities everywhere. New technologies, unconventional approaches and unexpected ideas give you energy. You know many skills and are always ready to suggest one - even if the situation is a little more specific than the answer.",
+      challenge:"Your challenge is choosing the right skill for the moment, checking the evidence and turning enthusiasm into something reliable."
     },
     {
       id:"santa",
@@ -61,14 +61,14 @@
       jobTitle:"Chief Christmas Officer",
       coreTraits:["Leadership","direction","ambition","accountability","prioritization"],
       superpower:"Keeping everyone focused on the bigger mission.",
-      blindSpot:"Underestimating the complexity behind seemingly simple requests.",
+      blindSpot:"Believing that another dashboard ornament may solve a problem that the dashboard itself cannot explain.",
       signature:"Wonderful. But will Christmas be ready on time?",
-      sideEffect:"Asking for a simple dashboard that requires six months of work.",
+      sideEffect:"Adding too many Christmas decorations to dashboards until it becomes difficult to find the KPI.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture and Change & Communication",
       image:"personality/character-cards/Santa Claus.png",
-      description:"You naturally focus on the bigger picture. You want to know where the team is going, what matters most and whether everyone is moving in the right direction. You bring purpose, energy and direction to complex situations.",
-      challenge:"Your challenge is appreciating the work, uncertainty and complexity behind the results you expect."
+      description:"You naturally focus on the bigger picture. You want to know where the team is going, what matters most and whether everyone is moving in the right direction. You bring purpose, energy and plenty of decoration to complex situations.",
+      challenge:"Your challenge is appreciating the work, uncertainty and complexity behind the results you expect - and keeping the ornaments out of the KPI area."
     },
     {
       id:"holly",
@@ -78,14 +78,14 @@
       jobTitle:"Head of Elf Experience",
       coreTraits:["Empathy","collaboration","communication","trust","inclusion"],
       superpower:"Making people feel heard and bringing different perspectives together.",
-      blindSpot:"Trying to solve everyone's problems at once.",
+      blindSpot:"Trying to solve everyone's problems at once and keeping one secret Excel export for emergencies.",
       signature:"Has anyone actually asked the elves how they feel about this?",
-      sideEffect:"Saying yes when you should probably say no.",
+      sideEffect:"Quietly hiding a final Excel export that becomes the only live-saving source when the KPIs go wrong.",
       complementary:"Santa",
       learningFocus:"Change & Communication",
       image:"personality/character-cards/Holly.png",
-      description:"You understand that successful transformation is about more than technology. It is about people, trust and shared understanding. You notice when someone is struggling, when communication breaks down and when a technically excellent solution fails to meet human needs.",
-      challenge:"Your challenge is protecting your own energy while supporting everyone else."
+      description:"You understand that successful transformation is about more than technology. It is about people, trust and shared understanding. You notice when someone is struggling, when communication breaks down and when the official dashboard suddenly needs backup.",
+      challenge:"Your challenge is protecting your energy, sharing the emergency exports and turning practical knowledge into a trusted source."
     },
     {
       id:"rudolph",
@@ -95,14 +95,12 @@
       jobTitle:"Chief What-If Officer",
       coreTraits:["Independent thinking","creativity","observation","adaptability","courage"],
       superpower:"Seeing what everyone else overlooks.",
-      blindSpot:"Sometimes keeping your most interesting ideas to yourself or getting distracted by side quests.",
+      blindSpot:"Keeping your most interesting ideas to yourself, or muttering about nonsense KPIs into a very busy scarf.",
       signature:"What if we're all looking in the wrong direction?",
-      sideEffect:"Your side quests have side quests.",
+      sideEffect:"Muttering grumpily into your scarf whenever nonsense KPIs reach the route plan.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture and creative problem-solving",
       image:"personality/character-cards/Rudolph.png",
-      description:"You notice things others miss. You question established approaches, explore unexpected alternatives and are not afraid to take a different path. Your greatest contribution often comes from seeing a familiar situation from an unfamiliar perspective.",
-      challenge:"Your challenge is trusting your own ideas enough to share them and knowing which unexpected paths are worth pursuing."
     }
   ];
 
