@@ -420,104 +420,86 @@
 
     context.fillStyle = "#290e30";
     context.fillRect(0, 0, 1080, 1350);
-
     context.fillStyle = "#fffdf9";
-    roundedRect(context, 44, 44, 992, 1262, 28);
+    roundedRect(context, 30, 30, 1020, 1290, 18);
     context.fill();
-
-    context.fillStyle = "#b5137e";
-    context.fillRect(44, 44, 992, 18);
 
     context.textAlign = "left";
     context.fillStyle = "#290e30";
     context.font = "900 22px Segoe UI";
-    context.fillText("DATA THERAPY",82,100);
+    context.fillText("DATA THERAPY",70,92);
+    context.fillStyle = "#b5137e";
+    context.fillRect(70,108,210,8);
     context.textAlign = "right";
-    context.fillText("THE NORTH POLE PERSONALITY EXPERIENCE",998,100);
+    context.fillStyle = "#290e30";
+    context.font = "900 22px Segoe UI";
+    context.fillText("THE NORTH POLE DATA CRISIS",1010,92);
 
     context.textAlign = "left";
-    context.fillStyle = "#290e30";
-    context.font = identity.length > 30 ? "900 62px Georgia" : "900 76px Georgia";
-    drawWrappedText(context, identity, 82, 190, 916, 82, 2);
-
-    context.save();
-    context.translate(690, 292);
-    context.rotate(-0.018);
     context.fillStyle = "#fecd6c";
-    roundedRect(context, -145, -46, 360, 92, 46);
-    context.fill();
+    context.font = "italic 900 58px Georgia";
+    context.fillText("I'm",70,214);
     context.fillStyle = "#290e30";
-    context.textAlign = "center";
-    context.font = "italic 900 28px Georgia";
-    drawWrappedText(context, getCardJobTitle(result), 35, -4, 330, 32, 2);
-    context.restore();
+    context.font = identity.length > 28 ? "900 74px Georgia" : "900 92px Georgia";
+    drawWrappedText(context, identity.replace(/^I'm\s*/i, "").replace(/!$/, ""), 210, 214, 760, 94, 2);
 
     context.save();
-    context.translate(76, 330);
+    context.translate(760,342);
     context.rotate(-0.012);
-    context.fillStyle = "#d7cfe2";
-    roundedRect(context, 16, 16, 532, 610, 18);
-    context.fill();
-    context.fillStyle = "#fffdf9";
-    roundedRect(context, -8, -8, 532, 610, 18);
-    context.fill();
-    context.save();
-    roundedRect(context, 0, 0, 532, 610, 18);
-    context.clip();
-    drawContainImage(context, image, 0, 0, 532, 610);
-    context.restore();
-    context.strokeStyle = "#290e30";
-    context.lineWidth = 9;
-    roundedRect(context, 0, 0, 532, 610, 18);
-    context.stroke();
-    context.restore();
-
-    context.fillStyle = "#f4edf3";
-    roundedRect(context, 650, 390, 318, 238, 18);
-    context.fill();
-    context.fillStyle = "#b5137e";
-    context.font = "900 22px Segoe UI";
-    context.textAlign = "left";
-    context.fillText("YOUR SUPERPOWER",684,438);
-    context.fillStyle = "#290e30";
-    context.font = "900 29px Georgia";
-    drawWrappedText(context, primary.superpower, 684, 486, 250, 36, 5);
-
-    context.fillStyle = "#fff3c9";
-    roundedRect(context, 650, 650, 318, 238, 18);
-    context.fill();
-    context.fillStyle = "#b5137e";
-    context.font = "900 22px Segoe UI";
-    context.fillText("KNOWN SIDE EFFECT",684,698);
-    context.fillStyle = "#290e30";
-    context.font = "900 29px Georgia";
-    drawWrappedText(context, primary.sideEffect, 684, 746, 250, 36, 5);
-
-    context.fillStyle = "#290e30";
-    roundedRect(context, 44, 1006, 992, 300, 22);
-    context.fill();
-
     context.fillStyle = "#fecd6c";
-    context.font = "italic 900 36px Georgia";
-    context.textAlign = "left";
-    context.fillText("Which North Pole character are you?",82,1072);
-
-    context.fillStyle = "#fffdf9";
-    context.font = "900 48px Georgia";
-    context.fillText("Meet your North Pole alter ego.",82,1140);
-
-    context.fillStyle = "#fecd6c";
-    roundedRect(context, 82, 1180, 410, 74, 37);
+    roundedRect(context,-145,-48,340,96,48);
     context.fill();
     context.fillStyle = "#290e30";
     context.textAlign = "center";
-    context.font = "900 26px Segoe UI";
-    context.fillText("TAKE THE QUIZ",287,1228);
+    context.font = "italic 900 30px Georgia";
+    drawWrappedText(context,getCardJobTitle(result),25,-8,310,34,2);
+    context.restore();
 
+    context.save();
+    context.translate(92,330);
+    context.rotate(-0.018);
     context.fillStyle = "#fffdf9";
-    context.textAlign = "right";
-    context.font = "900 20px Segoe UI";
-    context.fillText("DATA THERAPY",998,1248);
+    roundedRect(context,0,0,520,610,18);
+    context.fill();
+    context.save();
+    roundedRect(context,18,18,484,574,18);
+    context.clip();
+    drawContainImage(context,image,18,18,484,574);
+    context.restore();
+    context.restore();
+
+    context.fillStyle = "#b5137e";
+    context.font = "900 24px Segoe UI";
+    context.fillText("SUPERPOWER",650,470);
+    context.fillStyle = "#290e30";
+    context.font = "900 34px Georgia";
+    drawWrappedText(context,primary.superpower,650,526,310,42,5);
+
+    context.fillStyle = "#b5137e";
+    context.font = "900 24px Segoe UI";
+    context.fillText("KNOWN SIDE EFFECT",650,694);
+    context.fillStyle = "#290e30";
+    context.font = "900 34px Georgia";
+    drawWrappedText(context,primary.sideEffect,650,750,310,42,5);
+
+    context.fillStyle = "#290e30";
+    context.beginPath();
+    context.moveTo(30,1040);
+    context.lineTo(1050,1040);
+    context.quadraticCurveTo(1050,1100,1050,1320);
+    context.lineTo(30,1320);
+    context.closePath();
+    context.fill();
+    context.textAlign = "center";
+    context.fillStyle = "#fffdf9";
+    context.font = "900 42px Georgia";
+    context.fillText("Which North Pole character are you?",540,1120);
+    context.fillStyle = "#fecd6c";
+    roundedRect(context,310,1160,460,92,46);
+    context.fill();
+    context.fillStyle = "#290e30";
+    context.font = "900 30px Segoe UI";
+    context.fillText("TAKE THE QUIZ & FIND OUT!",540,1218);
 
     canvas.toBlob(function (blob) {
       if (!blob) {
