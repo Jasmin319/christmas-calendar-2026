@@ -715,6 +715,8 @@
       background:var(--plum);
     }
     .np-wrapped img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.70; }
+    .np-wrapped:nth-of-type(1) img { object-position:42% 42%; }
+    .np-wrapped:nth-of-type(2) img { object-position:28% center; }
     .np-wrapped::after {
       content:"";
       position:absolute;
@@ -1126,8 +1128,8 @@
       <div class="np-container">
         <div class="np-section-heading np-heading-stacked"><div class="np-kicker">North Pole Wrapped</div><h2>Two perspectives on the same crisis.</h2></div>
         <div class="np-wrapped-grid">
-          <article class="np-wrapped"><img src="assets/wrapped/ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><strong>Coming soon</strong></div></article>
-          <article class="np-wrapped"><img src="assets/chapters/Day_24.webp" alt="Pixel's Wrapped themed mission image" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><strong>Coming soon</strong></div></article>
+          <article class="np-wrapped" data-wrapped-release-day="28"><img src="assets/wrapped/ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><strong class="np-wrapped-status">Coming soon</strong></div></article>
+          <article class="np-wrapped"><img src="assets/wrapped/Pixel%E2%80%99s%20North%20Pole%20Analytics%20Wrapped.webp" alt="Pixel's North Pole Analytics Wrapped 2026 infographic" width="1672" height="941" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><strong>Available now</strong></div></article>
         </div>
       </div>
     </section>
@@ -1454,6 +1456,17 @@
           card.classList.toggle("hidden",filter!== "all" && card.dataset.category!==filter);
         });
       });
+    });
+
+    document.querySelectorAll("[data-wrapped-release-day]").forEach((card)=>{
+      const releaseDay=Number(card.dataset.wrappedReleaseDay);
+      const status=card.querySelector(".np-wrapped-status");
+      if(!status) return;
+      if(window.NorthPoleAvailability.isReleased(releaseDay)){
+        status.textContent="Available now";
+      }else{
+        status.textContent="Available December "+releaseDay;
+      }
     });
   </script>
 </body>
