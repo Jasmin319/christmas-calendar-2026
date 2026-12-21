@@ -16,7 +16,8 @@ Static website for the permanent North Pole Data Crisis learning experience.
 - `ELF-GPT_Wrapped_2026.md` - ELF-GPT Wrapped article
 - `ELF-GPT Wrapped am Nordpol.webp` - ELF-GPT Wrapped visual
 - `Pixel_Wrapped_2026_Substack.docx` - Pixel's Wrapped draft
-- `Cozy North Pole Office Scene.png` - homepage visual
+- `Cozy North Pole Office Scene.webp` - optimized homepage visual
+- `Cozy North Pole Office Scene.png` - social sharing preview
 - `build-chapters.mjs` - regenerates static chapter pages from the source Knowledge folder
 
 ## Preview locally
