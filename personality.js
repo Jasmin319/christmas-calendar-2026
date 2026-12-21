@@ -461,12 +461,12 @@
 
   function getShareableCard(primary) {
     const cards = {
-      clara:"personality/shareable-cards/Clara Claus.png",
-      pixel:"personality/shareable-cards/Pixel.png",
-      "elf-gpt":"personality/shareable-cards/ELF-GPT.png",
-      santa:"personality/shareable-cards/Santa Claus.png",
-      holly:"personality/shareable-cards/Holly.png",
-      rudolph:"personality/shareable-cards/Rudolph.png"
+      clara:"assets/personality/shareable-cards/Clara Claus.png",
+      pixel:"assets/personality/shareable-cards/Pixel.png",
+      "elf-gpt":"assets/personality/shareable-cards/ELF-GPT.png",
+      santa:"assets/personality/shareable-cards/Santa Claus.png",
+      holly:"assets/personality/shareable-cards/Holly.png",
+      rudolph:"assets/personality/shareable-cards/Rudolph.png"
     };
     return cards[primary.id] || cards.clara;
   }
