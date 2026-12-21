@@ -6,18 +6,16 @@ Static website for the permanent North Pole Data Crisis learning experience.
 
 - `index.html` - published homepage
 - `Characters/` - clickable character portraits and profile gallery
-- `Day_01.webp` through `Day_24.webp` - chapter and mission images
+- `assets/chapters/Day_01.webp` through `assets/chapters/Day_24.webp` - chapter and mission images
 - `chapters/Day_01.html` through `chapters/Day_24.html` - static chapter pages
 - `lessons/lesson-01.html` through `lessons/lesson-24.html` - business lesson and take-away pages
 - Each lesson page includes a plain-language explanation, business risk, practical action, technical check, success check and one takeaway
-- `lessons/sources/` - copied Substack drafts for the available episodes
 - `Clara-Claus-Fieldbook.pdf` - downloadable Fieldbook
-- `Clara-Claus-Fieldbook.docx` - editable Fieldbook draft
 - `ELF-GPT_Wrapped_2026.md` - ELF-GPT Wrapped article
-- `ELF-GPT Wrapped am Nordpol.webp` - ELF-GPT Wrapped visual
+- `assets/wrapped/ELF-GPT Wrapped am Nordpol.webp` - ELF-GPT Wrapped visual
 - `Pixel_Wrapped_2026_Substack.docx` - Pixel's Wrapped draft
-- `Cozy North Pole Office Scene.webp` - optimized homepage visual
-- `Cozy North Pole Office Scene.png` - social sharing preview
+- `assets/homepage/Cozy North Pole Office Scene.webp` - optimized homepage visual
+- `assets/social/Cozy North Pole Office Scene.png` - social sharing preview
 - `build-chapters.mjs` - regenerates static chapter pages from the source Knowledge folder
 
 ## Preview locally
@@ -60,7 +58,7 @@ When working on this North Pole Data Crisis app:
 - Keep lesson pages free of story retelling. Every lesson must include plain-language explanation, business risk, practical action, technical check, success criterion and takeaway.
 - Keep “Back to all lessons” right-aligned and immediately before the “Continue learning” section.
 - Put the Fieldbook before Wrapped in the homepage. Wrapped cards remain “Coming soon” until publication is explicitly requested.
-- Use the preferred 4000 × 6000 `Jasmin Simader portrait.jpg` for author content. Do not replace it with the low-resolution article portrait.
+- Use the preferred 4000 × 6000 `assets/author/Jasmin Simader portrait.jpg` for author content. Do not replace it with the low-resolution article portrait.
 - Write the author name as `DI Jasmin Simader, MBA`; do not repeat DI/MBA in the role line.
 - The author area provides Email, Data Therapy, LinkedIn and YouTube; do not add a scheduling button unless explicitly requested.
 - The chapter filters are All, Data Platform & AI, Decision Making, Semantic Modeling and Change & Culture.
@@ -68,5 +66,5 @@ When working on this North Pole Data Crisis app:
 - Keep Deep Plum `#290E30` throughout the lesson overview, category panels, dark cards and primary buttons.
 - The footer includes the 2026 copyright line and a link to `impressum.html`.
 - The English imprint must preserve the supplied exact Austrian content and address.
-- Add Auri `auri-logo.png` as favicon, canonical metadata, Open Graph metadata, structured data, `robots.txt` and `sitemap.xml`.
+- Add Auri `assets/branding/auri-logo.png` as favicon, canonical metadata, Open Graph metadata, structured data, `robots.txt` and `sitemap.xml`.
 - After edits, validate homepage and lesson/chapter pages at 1440 px and 390 px, confirm no horizontal overflow, no broken image or link, and verify GitHub Pages HTTP 200.

@@ -79,7 +79,7 @@ for (let day = 1; day <= 24; day += 1) {
   <title>${escapeHtml(title)} | The North Pole Data Crisis</title>
   <meta name="description" content="${escapeHtml(title)} - a chapter from The North Pole Data Crisis.">
   <link rel="canonical" href="https://jasmin319.github.io/christmas-calendar-2026/chapters/Day_${number}.html">
-  <link rel="icon" type="image/png" sizes="150x150" href="../auri-logo.png">
+  <link rel="icon" type="image/png" sizes="150x150" href="../assets/branding/auri-logo.png">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${escapeHtml(title)} | The North Pole Data Crisis">
   <meta property="og:description" content="${escapeHtml(title)} - a chapter from The North Pole Data Crisis.">
@@ -106,7 +106,7 @@ for (let day = 1; day <= 24; day += 1) {
   <main class="chapter" data-release-day="${day}">
     <nav class="top"><a href="../index.html">← Back to the North Pole</a><span class="kicker">Chapter ${number} / 24</span></nav>
     <div class="layout">
-      <aside class="visual"><img src="../Day_${number}.webp" alt="Mission image for ${escapeHtml(title)}"></aside>
+      <aside class="visual"><img src="../assets/chapters/Day_${number}.webp" alt="Mission image for ${escapeHtml(title)}"></aside>
       <article><div class="kicker">The North Pole Data Crisis</div><h1>${escapeHtml(title)}</h1>${body}${navigation}</article>
     </div>
   </main>

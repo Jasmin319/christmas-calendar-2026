@@ -66,7 +66,7 @@ for(const lesson of lessons){
   <title>${escapeHtml(lesson.question)} | The North Pole Data Crisis</title>
   <meta name="description" content="${escapeHtml(lesson.subtitle)}">
   <link rel="canonical" href="https://jasmin319.github.io/christmas-calendar-2026/lessons/${slug(lesson.day)}.html">
-  <link rel="icon" type="image/png" sizes="150x150" href="../auri-logo.png">
+  <link rel="icon" type="image/png" sizes="150x150" href="../assets/branding/auri-logo.png">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${escapeHtml(lesson.question)}">
   <meta property="og:description" content="${escapeHtml(lesson.subtitle)}">

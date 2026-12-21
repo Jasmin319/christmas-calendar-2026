@@ -49,7 +49,7 @@ Do not move edits to the Data Therapy Brain repository when the task concerns th
 
 ## Author assets
 
-- Preferred author portrait: `Jasmin Simader portrait.jpg`, 4000 × 6000 px.
+- Preferred author portrait: `assets/author/Jasmin Simader portrait.jpg`, 4000 × 6000 px.
 - Never replace it with `Jasmin Simader - author portrait.png` or a low-resolution portrait without an explicit request.
 - Author name: `DI Jasmin Simader, MBA`.
 - Role line: `Microsoft Data Platform MVP · Trainer · Speaker`.
