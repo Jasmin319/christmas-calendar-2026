@@ -101,6 +101,8 @@
       complementary:"Pixel",
       learningFocus:"Decision Architecture and creative problem-solving",
       image:"assets/personality/character-cards/Rudolph.webp",
+      description:"You notice what everyone else overlooks. You question inherited assumptions, challenge misleading metrics and look for an alternative explanation before accepting the obvious answer.",
+      challenge:"Your challenge is sharing unconventional concerns constructively and moving from skepticism to a practical idea the team can test."
     }
   ];
 
