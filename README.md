@@ -5,7 +5,7 @@ Static website for the permanent North Pole Data Crisis learning experience.
 ## Files
 
 - `index.html` - published homepage
-- `Characters/` - clickable character portraits and profile gallery
+- `assets/characters/` - clickable character portraits and profile gallery
 - `assets/chapters/Day_01.webp` through `assets/chapters/Day_24.webp` - chapter and mission images
 - `chapters/Day_01.html` through `chapters/Day_24.html` - static chapter pages
 - `lessons/lesson-01.html` through `lessons/lesson-24.html` - business lesson and take-away pages
