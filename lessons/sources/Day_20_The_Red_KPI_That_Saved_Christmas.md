@@ -127,7 +127,7 @@ Where the KPI is used as a management threshold, agree on the action associated 
 
 ## Your mission
 
-![Day 20 North Pole Mission Mail: Understand the change before judging the number. Find a changed KPI and identify three possible explanations.](../../Christmas%202026/Day_20.png)
+![Day 20 North Pole Mission Mail: Understand the change before judging the number. Find a changed KPI and identify three possible explanations.](../../Christmas%202026/Day_20.webp)
 
 Choose a KPI that changed significantly:
 

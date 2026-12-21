@@ -15,7 +15,7 @@
       sideEffect:"Eating emergency gingerbread while turning a quick question into a three-hour reflection.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture",
-      image:"personality/character-cards/Clara Claus.png",
+      image:"personality/character-cards/Clara Claus.webp",
       description:"You see beyond dashboards, technologies and quick answers. You naturally question assumptions, connect different perspectives and search for the underlying purpose. You believe that better decisions begin with better questions - preferably after the emergency gingerbread.",
       challenge:"Your challenge is recognizing when you have enough information to move forward, even if the next question sounds tempting."
     },
@@ -32,7 +32,7 @@
       sideEffect:"Desperately waiting for his first proper holiday since 2019 while quietly checking whether everything will survive without him.",
       complementary:"Clara",
       learningFocus:"Semantic Architecture and Microsoft Data Platform",
-      image:"personality/character-cards/Pixel.png",
+      image:"personality/character-cards/Pixel.webp",
       description:"You enjoy understanding how things work and making them work better. Complexity does not intimidate you. It gives you something interesting to solve. You appreciate reliable systems, clear definitions and elegant technical solutions - especially just before your well-earned holiday.",
       challenge:"Your challenge is remembering that the technically perfect solution is not always the solution people actually need, and that a holiday can be part of the plan."
     },
@@ -49,7 +49,7 @@
       sideEffect:"Having plenty of skills but losing track of which one to use, so confidence goes to eleven.",
       complementary:"Clara",
       learningFocus:"Microsoft Data Platform & AI, AI governance and critical thinking",
-      image:"personality/character-cards/ELF-GPT.png",
+      image:"personality/character-cards/ELF-GPT.webp",
       description:"You see possibilities everywhere. New technologies, unconventional approaches and unexpected ideas give you energy. You know many skills and are always ready to suggest one - even if the situation is a little more specific than the answer.",
       challenge:"Your challenge is choosing the right skill for the moment, checking the evidence and turning enthusiasm into something reliable."
     },
@@ -66,7 +66,7 @@
       sideEffect:"Adding too many Christmas decorations to dashboards until it becomes difficult to find the KPI.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture and Change & Communication",
-      image:"personality/character-cards/Santa Claus.png",
+      image:"personality/character-cards/Santa Claus.webp",
       description:"You naturally focus on the bigger picture. You want to know where the team is going, what matters most and whether everyone is moving in the right direction. You bring purpose, energy and plenty of decoration to complex situations.",
       challenge:"Your challenge is appreciating the work, uncertainty and complexity behind the results you expect - and keeping the ornaments out of the KPI area."
     },
@@ -83,7 +83,7 @@
       sideEffect:"Quietly hiding a final Excel export that becomes the only live-saving source when the KPIs go wrong.",
       complementary:"Santa",
       learningFocus:"Change & Communication",
-      image:"personality/character-cards/Holly.png",
+      image:"personality/character-cards/Holly.webp",
       description:"You understand that successful transformation is about more than technology. It is about people, trust and shared understanding. You notice when someone is struggling, when communication breaks down and when the official dashboard suddenly needs backup.",
       challenge:"Your challenge is protecting your energy, sharing the emergency exports and turning practical knowledge into a trusted source."
     },
@@ -100,7 +100,7 @@
       sideEffect:"Muttering grumpily into your scarf whenever nonsense KPIs reach the route plan.",
       complementary:"Pixel",
       learningFocus:"Decision Architecture and creative problem-solving",
-      image:"personality/character-cards/Rudolph.png",
+      image:"personality/character-cards/Rudolph.webp",
     }
   ];
 

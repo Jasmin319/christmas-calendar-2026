@@ -135,7 +135,7 @@ The canvas should remain flexible. Test a sketch with the intended users before 
 
 ## Your mission
 
-![Day 21 North Pole Mission Mail: Start with a blank sheet, not a blank Power BI report. Sketch your dashboard around its audience, questions and decisions.](../../Christmas%202026/Day_21.png)
+![Day 21 North Pole Mission Mail: Start with a blank sheet, not a blank Power BI report. Sketch your dashboard around its audience, questions and decisions.](../../Christmas%202026/Day_21.webp)
 
 Create a dashboard canvas for your next report:
 

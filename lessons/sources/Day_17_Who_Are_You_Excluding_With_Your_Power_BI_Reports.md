@@ -119,7 +119,7 @@ Test common tasks with users and assistive technology where possible. Ask about 
 
 ## Your mission
 
-![Day 17 North Pole Mission Mail: Make data accessible to everyone. Navigate your dashboard using only your keyboard and identify what needs improvement.](../../Christmas%202026/Day_17.png)
+![Day 17 North Pole Mission Mail: Make data accessible to everyone. Navigate your dashboard using only your keyboard and identify what needs improvement.](../../Christmas%202026/Day_17.webp)
 
 Choose one report and a task someone needs to complete:
 

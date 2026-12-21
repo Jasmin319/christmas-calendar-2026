@@ -113,7 +113,7 @@ Agree on the outcome the stages share, then judge any proposed improvement by it
 
 ## Your mission
 
-![Day 16 North Pole Mission Mail: Fix the bottleneck, not just the symptom. Follow a process from beginning to end and identify where work accumulates.](../../Christmas%202026/Day_16.png)
+![Day 16 North Pole Mission Mail: Fix the bottleneck, not just the symptom. Follow a process from beginning to end and identify where work accumulates.](../../Christmas%202026/Day_16.webp)
 
 Choose one business process:
 

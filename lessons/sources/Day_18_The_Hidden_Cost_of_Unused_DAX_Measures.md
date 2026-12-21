@@ -137,7 +137,7 @@ Test proposed changes in a copy, validate dependent reports and keep a way to re
 
 ## Your mission
 
-![Day 18 North Pole Mission Mail: Stop collecting measures like Christmas ornaments. Identify one potentially obsolete measure and check its dependencies before removing it.](../../Christmas%202026/Day_18.png)
+![Day 18 North Pole Mission Mail: Stop collecting measures like Christmas ornaments. Identify one potentially obsolete measure and check its dependencies before removing it.](../../Christmas%202026/Day_18.webp)
 
 Review five measures that seem unused or unclear:
 
