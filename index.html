@@ -885,7 +885,7 @@
             <p style="margin:12px 0 0;color:var(--muted);font-size:.88rem">Warning: Your colleagues might recognize you.</p>
           </div>
           <div class="np-fieldbook-art" aria-label="North Pole character portraits">
-            <img class="np-personality-gallery" src="personality/gallery/A Magical Christmas Character Gallery.webp" alt="A complete gallery of the North Pole characters">
+            <img class="np-personality-gallery" src="personality/gallery/A Magical Christmas Character Gallery.webp" alt="A complete gallery of the North Pole characters" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
@@ -935,7 +935,7 @@
             <ul><li>24 practical field notes and missions</li><li>Character and relationship observations</li><li>Technical and organizational exercises</li><li>Reflection questions for your team</li><li>Practical BI frameworks</li></ul>
             <div class="np-actions"><a class="np-button np-button-primary" id="fieldbook-download" href="Clara-Claus-Fieldbook.pdf" download>Download the Fieldbook PDF</a></div>
           </div>
-          <div class="np-fieldbook-art"><img src="Clara%20Claus%E2%80%99s%20North%20Pole%20Data%20Crisis%20Notebook.png" alt="Clara Claus's North Pole Data Crisis Notebook"></div>
+          <div class="np-fieldbook-art"><img src="Clara%20Claus%E2%80%99s%20North%20Pole%20Data%20Crisis%20Notebook.png" alt="Clara Claus's North Pole Data Crisis Notebook" loading="lazy" decoding="async"></div>
         </div>
       </div>
     </section>
@@ -944,8 +944,8 @@
       <div class="np-container">
         <div class="np-section-heading np-heading-stacked"><div class="np-kicker">North Pole Wrapped</div><h2>Two perspectives on the same crisis.</h2></div>
         <div class="np-wrapped-grid">
-          <article class="np-wrapped"><img src="ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><strong>Coming soon</strong></div></article>
-          <article class="np-wrapped"><img src="Day_24.webp" alt="Pixel's Wrapped themed mission image"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><strong>Coming soon</strong></div></article>
+          <article class="np-wrapped"><img src="ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><strong>Coming soon</strong></div></article>
+          <article class="np-wrapped"><img src="Day_24.webp" alt="Pixel's Wrapped themed mission image" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><strong>Coming soon</strong></div></article>
         </div>
       </div>
     </section>
@@ -1072,7 +1072,7 @@
       card.type="button";
       card.className="np-person";
       card.setAttribute("aria-label","Read about "+character.name);
-      card.innerHTML=`<div class="np-person-image"><img src="${character.image}" alt="${character.name}" loading="lazy"></div><div class="np-person-copy"><strong>${character.name}</strong><span>${character.short}</span><b>View profile →</b></div>`;
+      card.innerHTML=`<div class="np-person-image"><img src="${character.image}" alt="${character.name}" loading="lazy" decoding="async"></div><div class="np-person-copy"><strong>${character.name}</strong><span>${character.short}</span><b>View profile →</b></div>`;
       card.addEventListener("click",()=>{
         const image=characterDialog.querySelector(".np-character-dialog-image img");
         image.src=character.image;
@@ -1204,10 +1204,10 @@
       article.dataset.category=chapter[2];
       const released=window.NorthPoleAvailability.isReleased(index+1);
       if(released){
-        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.webp" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
+        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.webp" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}" loading="lazy" decoding="async"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
       }else{
         article.classList.add("locked");
-        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.webp" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><span class="np-chapter-lock">Available December ${n}</span></div>`;
+        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.webp" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}" loading="lazy" decoding="async"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><span class="np-chapter-lock">Available December ${n}</span></div>`;
       }
       grid.appendChild(article);
     });
