@@ -316,7 +316,7 @@
       '<article class="np-action-card"><div class="np-kicker">Complementary teammate</div><h2>' + escapeHtml(primary.complementary) + '</h2><p>' + escapeHtml(getComplementaryExplanation(primary)) + '</p></article>' +
       '</div>' +
       '<div class="np-action-grid np-share-layout"><article class="np-action-card"><div class="np-kicker">Share your result</div><h2>Take the personality with you</h2><p>Download your personality card and share your result on LinkedIn.</p>' + hybridChoice + '<div class="np-card-preview"><img id="personality-card-preview" alt="Preview of your downloadable North Pole personality card" loading="lazy" decoding="async"></div><div class="np-share-row"><button class="np-button np-button-primary" id="download-card" type="button">Download my personality card</button></div></article>' +
-      '<article class="np-action-card np-post-card"><div class="np-kicker">LinkedIn post</div><h2>Your personalized post</h2><label class="np-post-label" for="linkedin-post-preview">Ready to copy</label><textarea class="np-post-preview" id="linkedin-post-preview" readonly></textarea><div class="np-share-row np-post-share-row"><button class="np-button np-button-primary" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button></div><p class="np-share-status" id="share-status" aria-live="polite"></p></article></div>' +
+      '<article class="np-action-card np-post-card"><div class="np-kicker">LinkedIn post</div><h2>Your personalized post</h2><label class="np-post-label" for="linkedin-post-preview">Ready to copy</label><textarea class="np-post-preview" id="linkedin-post-preview" readonly></textarea><p class="np-share-status" id="share-status" aria-live="polite"></p><div class="np-share-row np-post-share-row"><button class="np-button np-button-primary" id="copy-post" type="button">Copy my LinkedIn post</button><button class="np-button" id="share-linkedin" type="button">Share on LinkedIn</button></div></article></div>' +
       '<div class="np-action-card np-mix-summary"><div class="np-kicker">Your mix</div><h2>Three strongest matches</h2><p>' + escapeHtml(cardText) + '</p><p><a href="personality.html">Explore the quiz again →</a></p></div>' +
       '<div class="np-closing"><p>Every character brings something different to the North Pole. The magic happens when these perspectives work together.</p><p class="np-disclaimer">This personality experience is designed for entertainment and self-reflection. It is not a scientifically validated personality assessment. Your results reflect your selected answers, not a definitive classification of who you are.</p></div>' +
       '</div>';
@@ -327,13 +327,13 @@
     if (result.hybrid) {
       let hybridSwitchCount = 0;
       const maximumHybridSwitches = 3;
+      const hybridCharacters = [primary, result.secondary[0] || result.ranked[1]];
       document.querySelectorAll(".np-hybrid-option").forEach(function (button) {
         button.addEventListener("click", function () {
           const selectedId = button.getAttribute("data-character-id");
           if (button.classList.contains("selected")) return;
           if (hybridSwitchCount >= maximumHybridSwitches) return;
           const selected = getCharacter(selectedId);
-          const hybridCharacters = [primary, result.secondary[0] || result.ranked[1]];
           const other = hybridCharacters.find(function (character) { return character.id !== selectedId; });
           if (!selected || !other) return;
           hybridSwitchCount += 1;
