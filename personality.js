@@ -449,12 +449,12 @@
 
   function getCardIllustration(character) {
     const illustrations = {
-      clara:"Characters/Clara.png",
-      pixel:"Characters/Pixel.png",
-      "elf-gpt":"Characters/ELF-GPT.png",
-      santa:"Characters/Santa.png",
-      holly:"Characters/Holly.png",
-      rudolph:"Characters/Rudoloh.png"
+      clara:"Characters/Clara.webp",
+      pixel:"Characters/Pixel.webp",
+      "elf-gpt":"Characters/ELF-GPT.webp",
+      santa:"Characters/Santa.webp",
+      holly:"Characters/Holly.webp",
+      rudolph:"Characters/Rudoloh.webp"
     };
     return illustrations[character.id];
   }

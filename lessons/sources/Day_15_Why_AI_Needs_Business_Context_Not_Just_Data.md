@@ -113,7 +113,7 @@ Treat AI output as a suggestion until you can reproduce it from an approved defi
 
 ## Your mission
 
-![Day 15 North Pole Mission Mail: Don't mistake AI confidence for evidence. Verify one AI-generated answer against a result you know is correct.](../../Christmas%202026/Day_15.png)
+![Day 15 North Pole Mission Mail: Don't mistake AI confidence for evidence. Verify one AI-generated answer against a result you know is correct.](../../Christmas%202026/Day_15.webp)
 
 Choose one AI-generated KPI explanation or calculation:
 

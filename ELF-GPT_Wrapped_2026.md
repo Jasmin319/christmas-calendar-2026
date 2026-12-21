@@ -39,7 +39,7 @@ His mistakes are exaggerated.
 
 The organizational problems behind them are not.
 
-![[ELF-GPT Wrapped am Nordpol.png]]
+![[ELF-GPT Wrapped am Nordpol.webp]]
 
 ## Your journey to AI readiness
 

@@ -107,7 +107,7 @@ A measure becomes genuinely reusable when people understand its business meaning
 
 ## Your mission
 
-![Day 14 North Pole Mission Mail: Document what your future self might forget. Pick one measure and explain its meaning, calculation and exclusions.](../../Christmas%202026/Day_14.png)
+![Day 14 North Pole Mission Mail: Document what your future self might forget. Pick one measure and explain its meaning, calculation and exclusions.](../../Christmas%202026/Day_14.webp)
 
 Choose one confusing measure in a Power BI semantic model:
 

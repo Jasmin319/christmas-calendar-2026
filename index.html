@@ -885,7 +885,7 @@
             <p style="margin:12px 0 0;color:var(--muted);font-size:.88rem">Warning: Your colleagues might recognize you.</p>
           </div>
           <div class="np-fieldbook-art" aria-label="North Pole character portraits">
-            <img class="np-personality-gallery" src="personality/gallery/A Magical Christmas Character Gallery.png" alt="A complete gallery of the North Pole characters">
+            <img class="np-personality-gallery" src="personality/gallery/A Magical Christmas Character Gallery.webp" alt="A complete gallery of the North Pole characters">
           </div>
         </div>
       </div>
@@ -944,8 +944,8 @@
       <div class="np-container">
         <div class="np-section-heading np-heading-stacked"><div class="np-kicker">North Pole Wrapped</div><h2>Two perspectives on the same crisis.</h2></div>
         <div class="np-wrapped-grid">
-          <article class="np-wrapped"><img src="ELF-GPT%20Wrapped%20am%20Nordpol.png" alt="ELF-GPT Wrapped 2026 illustration"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><strong>Coming soon</strong></div></article>
-          <article class="np-wrapped"><img src="Day_24.png" alt="Pixel's Wrapped themed mission image"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><strong>Coming soon</strong></div></article>
+          <article class="np-wrapped"><img src="ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>What a Christmas Robot Can Teach Us About Enterprise AI</h3><p>AI adoption, governance, hallucinations, business context and human judgment.</p><strong>Coming soon</strong></div></article>
+          <article class="np-wrapped"><img src="Day_24.webp" alt="Pixel's Wrapped themed mission image"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>How Power BI Helped Save Christmas</h3><p>Technical solutions, semantic modeling, DAX, reporting and practical tutorials.</p><strong>Coming soon</strong></div></article>
         </div>
       </div>
     </section>
@@ -984,7 +984,7 @@
         name:"Clara Claus",
         short:"The curious problem-solver",
         role:"Clara Claus | Data Christmas Consultant",
-        image:"Characters/Clara.png",
+        image:"Characters/Clara.webp",
         description:"Curious and analytical. Never travels without her notebook, coffee and emergency gingerbread. Believes that asking the right questions is more important than immediately opening Power BI.",
         focus:"Her principle: start with the decision, not the report."
       },
@@ -992,7 +992,7 @@
         name:"Santa Claus",
         short:"The optimistic decision-maker",
         role:"Santa Claus | Chief Christmas Officer",
-        image:"Characters/Santa.png",
+        image:"Characters/Santa.webp",
         description:"Loves Christmas decorations, executive dashboards and green KPIs. Firmly believes that most organizational problems can be solved with another dashboard or a little more Christmas decoration.",
         focus:"His lesson: a green KPI is not automatically a good business result."
       },
@@ -1000,7 +1000,7 @@
         name:"Pixel",
         short:"The overwhelmed expert",
         role:"Pixel | Data Analyst",
-        image:"Characters/Pixel.png",
+        image:"Characters/Pixel.webp",
         description:"Technically talented, chronically overworked and responsible for a historically grown reporting landscape. Hasn't taken a proper holiday since 2019.",
         focus:"His lesson: maintainable and explainable work is more valuable than another complex report."
       },
@@ -1008,7 +1008,7 @@
         name:"Holly",
         short:"The pragmatic domain expert",
         role:"Holly | Head of Gift Production",
-        image:"Characters/Holly.png",
+        image:"Characters/Holly.webp",
         description:"Knows how the North Pole actually works. Has good reasons for not trusting executive dashboards and has her own Excel spreadsheet for practically everything.",
         focus:"Her lesson: the people closest to the work often hold the missing context."
       },
@@ -1016,7 +1016,7 @@
         name:"Rudolph",
         short:"The frustrated realist",
         role:"Rudolph | Head of Christmas Logistics",
-        image:"Characters/Rudoloh.png",
+        image:"Characters/Rudoloh.webp",
         description:"Responsible for the world's most ambitious overnight delivery operation. Currently wondering whether the KPIs used to evaluate his performance are actually fair.",
         focus:"His lesson: a KPI should reward an outcome people can influence."
       },
@@ -1024,7 +1024,7 @@
         name:"Noel",
         short:"The overlooked knowledge holder",
         role:"Noel | Senior Elf",
-        image:"Characters/Noel.png",
+        image:"Characters/Noel.webp",
         description:"Possesses decades of valuable domain knowledge. Unfortunately, most of it has never been documented and still lives somewhere inside his head. He's already looking forward to retirement.",
         focus:"His lesson: make essential knowledge visible before people leave."
       },
@@ -1032,7 +1032,7 @@
         name:"ELF-GPT",
         short:"The enthusiastic AI assistant",
         role:"ELF-GPT | AI Assistant",
-        image:"Characters/ELF-GPT.png",
+        image:"Characters/ELF-GPT.webp",
         description:"Overenthusiastic and knows practically everything. Or at least claims to. Loves unsolicited recommendations, extensive cheat sheets and solutions to problems nobody had in the first place. Surely there's a prompt for that.",
         focus:"His lesson: confidence is not evidence; verify before you act."
       }
@@ -1204,10 +1204,10 @@
       article.dataset.category=chapter[2];
       const released=window.NorthPoleAvailability.isReleased(index+1);
       if(released){
-        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
+        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.webp" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><a href="chapters/Day_${n}.html">Read chapter →</a></div>`;
       }else{
         article.classList.add("locked");
-        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.png" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><span class="np-chapter-lock">Available December ${n}</span></div>`;
+        article.innerHTML=`<div class="np-chapter-media"><img src="Day_${n}.webp" alt="North Pole Mission Mail, chapter ${n}: ${chapter[1]}"><span class="np-chapter-number">${n}</span></div><div class="np-chapter-body"><h3>${chapter[0]}</h3><p>${chapter[1]}</p><span class="np-chapter-lock">Available December ${n}</span></div>`;
       }
       grid.appendChild(article);
     });

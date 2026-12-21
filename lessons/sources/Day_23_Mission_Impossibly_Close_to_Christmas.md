@@ -148,7 +148,7 @@ Fix the root problem where possible, then retest the affected scenario and relat
 
 ## Your mission
 
-![Day 23 North Pole Mission Mail: Test what could go wrong, not just what should go right. Validate an unusual business scenario in your most important report.](../../Christmas%202026/Day_23.png)
+![Day 23 North Pole Mission Mail: Test what could go wrong, not just what should go right. Validate an unusual business scenario in your most important report.](../../Christmas%202026/Day_23.webp)
 
 Create a short validation checklist for an important report:
 

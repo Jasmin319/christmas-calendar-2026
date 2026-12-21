@@ -106,7 +106,7 @@ for (let day = 1; day <= 24; day += 1) {
   <main class="chapter" data-release-day="${day}">
     <nav class="top"><a href="../index.html">← Back to the North Pole</a><span class="kicker">Chapter ${number} / 24</span></nav>
     <div class="layout">
-      <aside class="visual"><img src="../Day_${number}.png" alt="Mission image for ${escapeHtml(title)}"></aside>
+      <aside class="visual"><img src="../Day_${number}.webp" alt="Mission image for ${escapeHtml(title)}"></aside>
       <article><div class="kicker">The North Pole Data Crisis</div><h1>${escapeHtml(title)}</h1>${body}${navigation}</article>
     </div>
   </main>

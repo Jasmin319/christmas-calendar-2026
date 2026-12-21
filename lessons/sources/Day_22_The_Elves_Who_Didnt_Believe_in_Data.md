@@ -137,7 +137,7 @@ Trust also requires a feedback loop. Give users a visible route for questions, a
 
 ## Your mission
 
-![Day 22 North Pole Mission Mail: Build trust instead of demanding adoption. Ask a report user what would make the numbers more trustworthy.](../../Christmas%202026/Day_22.png)
+![Day 22 North Pole Mission Mail: Build trust instead of demanding adoption. Ask a report user what would make the numbers more trustworthy.](../../Christmas%202026/Day_22.webp)
 
 Choose one report or KPI and help a user build confidence in it:
 

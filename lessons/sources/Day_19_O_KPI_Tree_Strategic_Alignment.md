@@ -129,7 +129,7 @@ Keep the tree small enough to explain. Assign an owner, definition and data sour
 
 ## Your mission
 
-![Day 19 North Pole Mission Mail: Give your KPIs a bigger purpose. Connect one operational measure to the strategic goal it supports.](../../Christmas%202026/Day_19.png)
+![Day 19 North Pole Mission Mail: Give your KPIs a bigger purpose. Connect one operational measure to the strategic goal it supports.](../../Christmas%202026/Day_19.webp)
 
 Choose one strategic objective and build a KPI tree with it:
 
