@@ -16,6 +16,7 @@ Static website for the permanent North Pole Data Crisis learning experience.
 - `Pixel_Wrapped_2026_Substack.docx` - Pixel's Wrapped draft
 - `assets/homepage/Cozy North Pole Office Scene.webp` - optimized homepage visual
 - `assets/social/Cozy North Pole Office Scene.png` - social sharing preview
+- `assets/relationships/EN_Beziehungsdiagramm der Figuren.webp` - English North Pole relationship map
 - `build-chapters.mjs` - regenerates static chapter pages from the source Knowledge folder
 
 ## Preview locally

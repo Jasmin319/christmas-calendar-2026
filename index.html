@@ -207,8 +207,14 @@
     .np-section-dark .np-kicker,
     .np-section-violet .np-kicker { color:var(--soft-gold); }
     .np-team-section .np-section-heading {
-      grid-template-columns:180px minmax(0,1fr);
-      gap:24px;
+      grid-template-columns:1fr;
+      gap:8px;
+      text-align:left;
+    }
+    .np-team-section .np-section-heading.np-heading-stacked,
+    .np-team-section .np-section-heading.np-heading-stacked .np-kicker,
+    .np-team-section .np-section-heading.np-heading-stacked h2 {
+      text-align:left !important;
     }
     .np-team-section .np-section-heading h2 {
       max-width:850px;
@@ -337,6 +343,138 @@
       background:var(--white);
       color:var(--ink);
       box-shadow:0 24px 80px rgba(17,8,23,.38);
+    }
+    .np-relationship-section {
+      margin-top:64px;
+      padding-top:56px;
+      border-top:1px solid rgba(254,205,108,.22);
+    }
+    .np-relationship-heading h2 {
+      max-width:850px;
+      margin:0;
+      color:var(--white);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2.5rem,5vw,4.6rem);
+      line-height:.98;
+      letter-spacing:-.045em;
+    }
+    .np-relationship-subtitle {
+      margin:14px 0 18px;
+      color:var(--soft-gold);
+      font-size:1.05rem;
+      font-weight:800;
+    }
+    .np-relationship-intro {
+      max-width:820px;
+      color:#ddd4df;
+      line-height:1.65;
+    }
+    .np-relationship-intro p { margin:0 0 10px; }
+    .np-relationship-figure {
+      margin:28px 0 0;
+    }
+    .np-relationship-trigger {
+      width:100%;
+      display:block;
+      padding:10px;
+      border:1px solid rgba(254,205,108,.35);
+      border-radius:10px;
+      background:var(--white);
+      cursor:pointer;
+    }
+    .np-relationship-trigger:focus-visible {
+      outline:3px solid var(--soft-gold);
+      outline-offset:4px;
+    }
+    .np-relationship-trigger img {
+      width:100%;
+      height:auto;
+      display:block;
+      border-radius:6px;
+    }
+    .np-relationship-caption,
+    .np-relationship-instruction,
+    .np-relationship-closing {
+      text-align:center;
+    }
+    .np-relationship-caption {
+      margin:14px 0 6px;
+      color:#ddd4df;
+      font-size:.9rem;
+    }
+    .np-relationship-instruction {
+      margin:0;
+      color:var(--soft-gold);
+      font-size:.82rem;
+      font-weight:850;
+    }
+    .np-relationship-closing {
+      margin:30px 0 0;
+      color:var(--white);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:1.35rem;
+      line-height:1.55;
+    }
+    .np-sr-only {
+      position:absolute;
+      width:1px;
+      height:1px;
+      padding:0;
+      margin:-1px;
+      overflow:hidden;
+      clip:rect(0,0,0,0);
+      white-space:nowrap;
+      border:0;
+    }
+    .np-relationship-dialog {
+      width:min(1500px,calc(100% - 28px));
+      max-height:calc(100vh - 28px);
+      border:0;
+      border-radius:12px;
+      padding:0;
+      background:var(--white);
+      color:var(--ink);
+      box-shadow:0 24px 80px rgba(17,8,23,.38);
+      overflow:hidden;
+    }
+    .np-relationship-dialog::backdrop { background:rgba(20,10,28,.86); }
+    .np-relationship-dialog-header {
+      min-height:58px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:8px;
+      padding:8px 12px;
+      border-bottom:1px solid var(--line);
+    }
+    .np-relationship-zoom-label {
+      margin-right:auto;
+      color:var(--muted);
+      font-size:.82rem;
+      font-weight:850;
+    }
+    .np-relationship-dialog button {
+      min-height:42px;
+      border:1px solid var(--line);
+      border-radius:8px;
+      background:var(--white);
+      color:var(--ink);
+      font-weight:850;
+      cursor:pointer;
+    }
+    .np-relationship-dialog-viewport {
+      max-height:calc(100vh - 108px);
+      overflow:auto;
+      background:#f1edf3;
+      text-align:center;
+    }
+    .np-relationship-dialog-viewport img {
+      --relationship-zoom:1;
+      width:calc(100% * var(--relationship-zoom));
+      max-width:none;
+      height:auto;
+      display:block;
+      margin:auto;
     }
     .np-character-dialog::backdrop { background:rgba(20,10,28,.78); }
     .np-character-dialog-grid {
@@ -766,6 +904,13 @@
       .np-character-dialog-grid { grid-template-columns:1fr; }
       .np-character-dialog-image { min-height:260px; height:260px; }
       .np-character-dialog-copy { padding:28px 22px 24px; }
+      .np-relationship-section { margin-top:48px; padding-top:42px; }
+      .np-relationship-heading h2 { font-size:clamp(2.2rem,10vw,3.4rem); }
+      .np-relationship-subtitle { line-height:1.4; }
+      .np-relationship-trigger { padding:6px; }
+      .np-relationship-dialog-header { flex-wrap:wrap; justify-content:flex-end; }
+      .np-relationship-zoom-label { width:100%; }
+      .np-relationship-dialog-viewport { max-height:calc(100vh - 140px); }
       .np-chapter-bar { align-items:flex-start; flex-direction:column; }
       .np-filters { justify-content:flex-start; }
       .np-chapters { grid-template-columns:repeat(2,1fr); }
@@ -867,8 +1012,41 @@
 
     <section class="np-section np-section-dark np-team-section">
       <div class="np-container">
-        <div class="np-section-heading"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
+        <div class="np-section-heading np-heading-stacked"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
         <div class="np-team" id="character-grid" aria-label="Meet the North Pole characters"></div>
+        <div class="np-relationship-section" id="relationship-map">
+          <div class="np-relationship-heading">
+            <h2>It's complicated. Even at the North Pole.</h2>
+            <p class="np-relationship-subtitle">Seven characters. Different perspectives. Conflicting priorities. One shared mission.</p>
+          </div>
+          <div class="np-relationship-intro">
+            <p>Behind the Christmas decorations and the 47 dashboards lies a surprisingly familiar network of professional relationships, expectations and organizational tensions.</p>
+            <p>Because the North Pole's biggest challenges aren't always technical. Sometimes, it's the relationships between the people behind the data that make things complicated.</p>
+          </div>
+          <figure class="np-relationship-figure">
+            <button class="np-relationship-trigger" id="relationship-map-trigger" type="button" aria-haspopup="dialog" aria-describedby="relationship-map-description relationship-map-instruction">
+              <img src="assets/relationships/EN_Beziehungsdiagramm der Figuren.webp" width="1672" height="941" alt="Relationship map of the seven North Pole characters, illustrating professional tensions, collaboration, mentoring, trust and different perspectives on data, technology and Christmas operations." loading="lazy" decoding="async">
+            </button>
+            <figcaption class="np-relationship-caption">The North Pole Relationship Map: Different perspectives, shared challenges and the wonderfully complicated dynamics behind Christmas.</figcaption>
+            <p class="np-relationship-instruction" id="relationship-map-instruction">Click or tap to explore the full relationship map.</p>
+            <div class="np-sr-only" id="relationship-map-description">
+              Santa and Holly differ between management optimism and operational reality. Santa balances stakeholder management and growing respect with Clara. Holly sees production reality meet Clara's reporting. Clara mentors and trusts Pixel, while Pixel works with Noel on the meeting between technology and domain knowledge. Clara and ELF-GPT move from skepticism to cautious appreciation. Rudolph balances limited patience with ELF-GPT's limitless optimism.
+            </div>
+          </figure>
+          <p class="np-relationship-closing">Recognize any of these dynamics from your own organization?</p>
+        </div>
+        <dialog class="np-relationship-dialog" id="relationship-map-dialog" aria-labelledby="relationship-map-dialog-title">
+          <div class="np-relationship-dialog-header">
+            <span class="np-relationship-zoom-label" id="relationship-map-dialog-title">North Pole Relationship Map</span>
+            <button type="button" id="relationship-zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="relationship-zoom-reset" aria-label="Reset zoom">100%</button>
+            <button type="button" id="relationship-zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="relationship-map-close" aria-label="Close relationship map">Close</button>
+          </div>
+          <div class="np-relationship-dialog-viewport" id="relationship-map-viewport">
+            <img src="assets/relationships/EN_Beziehungsdiagramm der Figuren.webp" width="1672" height="941" alt="Relationship map of the seven North Pole characters, illustrating professional tensions, collaboration, mentoring, trust and different perspectives on data, technology and Christmas operations." loading="lazy" decoding="async">
+          </div>
+        </dialog>
       </div>
     </section>
 
@@ -1041,7 +1219,7 @@
     const characterGrid=document.getElementById("character-grid");
     const characterDialog=document.createElement("dialog");
     characterDialog.className="np-character-dialog";
-    characterDialog.innerHTML=`<button class="np-character-close" type="button" aria-label="Close character description">×</button><div class="np-character-dialog-grid"><div class="np-character-dialog-image"><img src="" alt=""></div><div class="np-character-dialog-copy"><div class="np-kicker">North Pole team</div><h3></h3><div class="np-character-role"></div><p class="np-character-description"></p><div class="np-character-focus"></div></div></div>`;
+    characterDialog.innerHTML=`<button class="np-character-close" type="button" aria-label="Close character description">×</button><div class="np-character-dialog-grid"><div class="np-character-dialog-image"><img src="" alt="North Pole character portrait"></div><div class="np-character-dialog-copy"><div class="np-kicker">North Pole team</div><h3></h3><div class="np-character-role"></div><p class="np-character-description"></p><div class="np-character-focus"></div></div></div>`;
     document.body.appendChild(characterDialog);
 
     const closeCharacter=()=>{
@@ -1065,6 +1243,58 @@
         event.preventDefault();
         closeCharacter();
       }
+    });
+
+    const relationshipDialog=document.getElementById("relationship-map-dialog");
+    const relationshipTrigger=document.getElementById("relationship-map-trigger");
+    const relationshipViewport=document.getElementById("relationship-map-viewport");
+    const relationshipImage=relationshipViewport.querySelector("img");
+    const relationshipZoomLabel=document.getElementById("relationship-map-dialog-title");
+    let relationshipZoom=1;
+    const relationshipZoomLevels=[1,1.25,1.5,2];
+
+    const setRelationshipZoom=(zoom)=>{
+      relationshipZoom=relationshipZoomLevels.includes(zoom)?zoom:1;
+      relationshipViewport.style.setProperty("--relationship-zoom",String(relationshipZoom));
+      relationshipImage.style.setProperty("--relationship-zoom",String(relationshipZoom));
+      document.getElementById("relationship-zoom-reset").textContent=Math.round(relationshipZoom*100)+"%";
+    };
+    document.getElementById("relationship-zoom-in").addEventListener("click",()=>{
+      const index=relationshipZoomLevels.indexOf(relationshipZoom);
+      setRelationshipZoom(relationshipZoomLevels[Math.min(index+1,relationshipZoomLevels.length-1)]);
+    });
+    document.getElementById("relationship-zoom-out").addEventListener("click",()=>{
+      const index=relationshipZoomLevels.indexOf(relationshipZoom);
+      setRelationshipZoom(relationshipZoomLevels[Math.max(index-1,0)]);
+    });
+    document.getElementById("relationship-zoom-reset").addEventListener("click",()=>{
+      setRelationshipZoom(1);
+      relationshipViewport.scrollTo({top:0,left:0});
+    });
+    const closeRelationship=()=>{
+      if(!relationshipDialog.open) return;
+      relationshipDialog.close("close");
+      relationshipTrigger.focus();
+    };
+    document.getElementById("relationship-map-close").addEventListener("click",closeRelationship);
+    relationshipDialog.addEventListener("click",(event)=>{
+      if(event.target===relationshipDialog) closeRelationship();
+    });
+    relationshipDialog.addEventListener("cancel",(event)=>{
+      event.preventDefault();
+      closeRelationship();
+    });
+    relationshipDialog.addEventListener("keydown",(event)=>{
+      if(event.key==="Escape"){
+        event.preventDefault();
+        closeRelationship();
+      }
+    });
+    relationshipTrigger.addEventListener("click",()=>{
+      setRelationshipZoom(1);
+      relationshipViewport.scrollTo({top:0,left:0});
+      relationshipDialog.showModal();
+      document.getElementById("relationship-map-close").focus();
     });
 
     characters.forEach((character)=>{
