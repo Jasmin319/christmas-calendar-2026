@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Readiness Check | Data Therapy</title>
+  <meta name="description" content="Review 18 statements across six organizational foundations and reflect on AI readiness in purpose, knowledge, governance, human judgment and business value.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Jasmin Simader">
+  <meta property="og:locale" content="en_US">
+  <link rel="canonical" href="https://jasmin319.github.io/christmas-calendar-2026/ai-readiness-check.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI Readiness Check | Data Therapy">
+  <meta property="og:description" content="Take an 18-statement readiness reflection across six organizational foundations for enterprise AI.">
+  <meta property="og:url" content="https://jasmin319.github.io/christmas-calendar-2026/ai-readiness-check.html">
+  <meta property="og:image" content="https://jasmin319.github.io/christmas-calendar-2026/assets/wrapped/ELF-GPT%20Wrapped%20am%20Nordpol.webp">
+  <meta property="og:image:alt" content="ELF-GPT Wrapped 2026 illustration for the North Pole enterprise AI readiness check">
+  <meta property="og:image:width" content="1672">
+  <meta property="og:image:height" content="941">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Readiness Check | Data Therapy">
+  <meta name="twitter:description" content="Reflect on 18 statements across purpose, knowledge, governance, judgment and business value.">
+  <meta name="twitter:image" content="https://jasmin319.github.io/christmas-calendar-2026/assets/wrapped/ELF-GPT%20Wrapped%20am%20Nordpol.webp">
+  <meta name="twitter:image:alt" content="ELF-GPT Wrapped 2026 illustration for the North Pole enterprise AI readiness check">
+  <link rel="icon" type="image/png" sizes="150x150" href="assets/branding/auri-logo.png">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"Data Therapy AI Readiness Check","description":"A reflection exercise with 18 statements across six organizational foundations for enterprise AI readiness.","url":"https://jasmin319.github.io/christmas-calendar-2026/ai-readiness-check.html","isPartOf":{"@type":"WebSite","name":"The North Pole Data Crisis","url":"https://jasmin319.github.io/christmas-calendar-2026/"},"publisher":{"@type":"Organization","name":"Data Therapy","url":"https://www.jasminsimader.com/"}}
+  </script>
+  <link rel="stylesheet" href="personality.css">
+  <style>
+    .np-readiness-shell{min-height:100vh;background:linear-gradient(135deg,var(--white),#f3eaf1)}
+    .np-readiness-layout{width:min(820px,calc(100% - 40px));margin:auto;padding:56px 0 80px}
+    .np-readiness-progress-head{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:12px}
+    .np-readiness-progress-count,.np-readiness-dimension{text-transform:uppercase;letter-spacing:.12em;font-size:.78rem;font-weight:900}
+    .np-readiness-dimension{color:var(--pink)}
+    #readiness-foundation{color:var(--pink);font-weight:900}
+    .np-readiness-progress-bar{height:8px;border-radius:999px;background:#e7dfeb;overflow:hidden;margin-bottom:24px}.np-readiness-progress-bar span{display:block;height:100%;width:0;background:var(--pink);transition:width .25s ease}
+    .np-readiness-question-card{padding:34px;border:1px solid var(--line);border-radius:14px;background:var(--white);box-shadow:0 18px 50px rgba(41,14,48,.08)}
+    .np-readiness-question-card h1{margin:.35rem 0 24px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.02}
+    .np-readiness-answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .np-readiness-answer{min-height:92px;padding:16px 18px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:800 1rem/1.35 "Segoe UI",Aptos,Arial,sans-serif;text-align:left;cursor:pointer}
+    .np-readiness-answer:hover{border-color:var(--pink);transform:translateY(-1px)}.np-readiness-answer.selected{border:2px solid var(--pink);background:#f6eaf2}
+    .np-readiness-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px}
+    .np-readiness-actions button{min-height:44px;padding:.65rem .9rem;border:1px solid var(--plum);border-radius:8px;background:var(--white);color:var(--ink);font-weight:850;cursor:pointer}.np-readiness-actions .primary{background:var(--plum);color:white}.np-readiness-actions button:disabled{opacity:.45;cursor:not-allowed}
+    .np-readiness-results{display:none;padding:56px 0 80px}.np-readiness-results.active{display:block}
+    .np-readiness-result-grid{display:grid;grid-template-columns:1fr;gap:0;margin-top:18px}.np-readiness-result-card{padding:18px 0;border-bottom:1px solid var(--line)}.np-readiness-result-card h2{margin:.2rem 0 10px;color:var(--ink);font-family:"Segoe UI",Aptos,Arial,sans-serif;font-size:1.1rem;line-height:1.25;font-weight:900;letter-spacing:.02em}.np-readiness-result-card p{margin:6px 0}.np-readiness-status{font-weight:900}.priority{color:#9d213f}.clarify{color:#8a5b00}.developing{color:#6c2d83}.established{color:#2f6a4f}
+    .np-readiness-answer-counts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.np-readiness-answer-counts span{padding:5px 8px;border:1px solid var(--line);border-radius:999px;background:#faf7f9;color:var(--ink);font-size:.78rem;font-weight:850}    .np-readiness-clarify-title{color:var(--ink);font-weight:900}.np-readiness-clarify-list{margin:6px 0 10px;padding-left:20px}.np-readiness-clarify-list li{margin:4px 0}
+    .np-readiness-scale{position:relative;height:16px;margin:10px 0 4px}.np-readiness-scale-line{position:absolute;left:0;right:0;top:7px;height:3px;border-radius:999px;background:linear-gradient(90deg,#9d213f 0%,#8a5b00 38%,#6c2d83 62%,#2f6a4f 100%)}.np-readiness-scale-marker{position:absolute;top:1px;width:15px;height:15px;border:3px solid var(--white);border-radius:50%;transform:translateX(-50%);box-shadow:0 2px 8px rgba(41,14,48,.18)}.np-readiness-scale-marker.priority{background:#9d213f}.np-readiness-scale-marker.clarify{background:#8a5b00}.np-readiness-scale-marker.developing{background:#6c2d83}.np-readiness-scale-marker.established{background:#2f6a4f}.np-readiness-scale-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem;font-weight:800}
+    .np-readiness-result-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.np-readiness-result-actions button{min-height:44px;padding:.65rem .9rem;border:1px solid var(--plum);border-radius:8px;background:var(--white);color:var(--ink);font-weight:850;cursor:pointer}.np-readiness-result-actions .primary{background:var(--plum);color:white}.np-readiness-disclaimer{max-width:620px;margin:18px auto 0;color:var(--muted);font-size:.82rem}
+    @media(max-width:680px){.np-readiness-layout{width:min(100% - 28px,820px);padding:44px 0 56px}.np-readiness-answer-grid{grid-template-columns:1fr}.np-readiness-answer{min-height:76px}.np-readiness-question-card{padding:24px 18px}.np-readiness-result-grid{grid-template-columns:1fr}}
+    @media print{.np-topbar,.np-readiness-progress-head,.np-readiness-actions,.np-readiness-result-actions{display:none!important}.np-readiness-results{display:block!important}.np-readiness-result-grid{grid-template-columns:1fr 1fr}.np-readiness-result-card{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <main class="np-personality-shell np-readiness-shell ai-readiness-page" data-release-day="28">
+    <header class="np-topbar">
+      <div class="np-container np-topbar-inner">
+        <a class="np-brand" href="index.html">The North Pole <span style="color:#b5137e">Data Crisis</span></a>
+        <a class="np-back" href="index.html">← Back to the North Pole</a>
+      </div>
+    </header>
+
+    <section class="np-readiness-layout" id="readiness-intro">
+      <div class="np-readiness-question-card">
+        <div class="kicker">The Data Therapy AI Readiness Check</div>
+        <h1 style="margin:.35rem 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.8rem,7vw,5rem);line-height:.95">Is your organization really ready for AI?</h1>
+        <p>Review 18 statements across six organizational foundations. Choose the answer that best reflects your current situation.</p>
+        <p class="np-readiness-disclaimer" style="margin:12px 0 18px">This is a reflection exercise, not a scientifically validated AI maturity assessment.</p>
+        <button type="button" class="np-button np-button-primary" id="start-readiness">Start the readiness check</button>
+      </div>
+    </section>
+
+    <section class="np-readiness-layout" id="readiness-quiz" style="display:none">
+      <div class="np-readiness-progress-head">
+        <div>
+          <div class="np-readiness-progress-count" id="readiness-count">Statement 1 of 18</div>
+          <div class="np-readiness-dimension" id="readiness-dimension">Purpose</div>
+        </div>
+        <button type="button" class="np-readiness-actions" id="readiness-restart-top" style="border:1px solid var(--line);border-radius:8px;background:var(--white);padding:.55rem .8rem;font-weight:850">Restart</button>
+      </div>
+      <div class="np-readiness-progress-bar" role="progressbar" aria-label="Readiness progress" aria-valuemin="1" aria-valuemax="18" aria-valuenow="1"><span id="readiness-progress-fill"></span></div>
+      <div class="np-readiness-question-card">
+        <div class="kicker" id="readiness-foundation">Purpose</div>
+        <h1 id="readiness-question"></h1>
+        <div class="np-readiness-answer-grid" id="readiness-answer-grid"></div>
+        <div class="np-readiness-actions">
+          <button type="button" id="readiness-back" disabled>← Previous</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-readiness-results" id="readiness-results">
+      <div class="np-container">
+        <div class="kicker">Your AI readiness review</div>
+        <h1 style="margin:.35rem 0 8px;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2.8rem,6vw,5rem);line-height:.95">Your readiness foundations</h1>
+        <div class="np-readiness-result-grid" id="readiness-result-grid"></div>
+        <p class="np-readiness-disclaimer">This is a reflection exercise, not a scientifically validated AI maturity assessment.</p>
+        <div class="np-readiness-result-actions">
+          <button type="button" class="primary" id="readiness-copy">Copy summary</button>
+          <button type="button" id="readiness-restart">Restart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="availability.js"></script>
+  <script src="analytics.js"></script>
+  <script src="ai-readiness-check.js"></script>
+</body>
+</html>

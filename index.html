@@ -1128,7 +1128,7 @@
       <div class="np-container">
         <div class="np-section-heading np-heading-stacked"><div class="np-kicker">North Pole Wrapped</div><h2>Two perspectives on the same crisis.</h2></div>
         <div class="np-wrapped-grid">
-          <article class="np-wrapped" data-wrapped-release-day="28"><img src="assets/wrapped/ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>ELF-GPT Had All the Answers. Almost.</h3><p>Lessons in enterprise AI from a robot that never doubted itself.</p><strong class="np-wrapped-status">Coming soon</strong></div></article>
+          <a class="np-wrapped" id="elf-wrapped-card" data-wrapped-release-day="28" aria-label="ELF-GPT Wrapped 2026"><img src="assets/wrapped/ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>ELF-GPT Had All the Answers. Almost.</h3><p>Lessons in enterprise AI from a robot that never doubted itself.</p><strong class="np-wrapped-status">Coming soon</strong></div></a>
           <article class="np-wrapped"><img src="assets/wrapped/Pixel%E2%80%99s%20North%20Pole%20Analytics%20Wrapped.webp" alt="Pixel's North Pole Analytics Wrapped 2026 infographic" width="1672" height="941" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>Pixel Had 47 Dashboards. And a Problem.</h3><p>Practical lessons in Power BI, DAX and semantic modeling from an elf who had to make it all work.</p><strong>Coming soon</strong></div></article>
         </div>
       </div>
@@ -1463,7 +1463,8 @@
       const status=card.querySelector(".np-wrapped-status");
       if(!status) return;
       if(window.NorthPoleAvailability.isReleased(releaseDay)){
-        status.textContent="Available now";
+        status.textContent="Explore ELF-GPT Wrapped";
+        card.setAttribute("href","elf-gpt-wrapped.html");
       }else{
         status.textContent="Available December "+releaseDay;
       }

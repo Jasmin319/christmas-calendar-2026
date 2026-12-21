@@ -4,6 +4,11 @@
   const releaseYear = 2026;
 
   function isReleased(day) {
+    if (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost") {
+      const previewParams = new URLSearchParams(window.location.search);
+      const previewDay = Number(previewParams.get("preview"));
+      if (previewDay && previewDay >= day) return true;
+    }
     const now = new Date();
     if (now.getFullYear() > releaseYear) return true;
     if (now.getFullYear() < releaseYear) return false;
@@ -43,13 +48,15 @@
     if (!day || isReleased(day)) return;
     injectStyles();
     const isLesson = main.classList.contains("lesson");
+    const isElfWrapped = main.classList.contains("elf-wrapped-page");
+    const isReadinessCheck = main.classList.contains("ai-readiness-page");
     main.className = "np-direct-lock";
     main.innerHTML =
       '<div class="np-direct-lock-card">' +
-      '<div class="kicker">North Pole ' + (isLesson ? "lesson" : "chapter") + ' ' + String(day).padStart(2, "0") + '</div>' +
-      '<h1>This ' + (isLesson ? "lesson" : "chapter") + ' opens on December ' + day + '.</h1>' +
+      '<div class="kicker">' + (isElfWrapped ? "ELF-GPT · Wrapped 2026" : isReadinessCheck ? "Data Therapy AI Readiness Check" : "North Pole " + (isLesson ? "lesson" : "chapter") + " " + String(day).padStart(2, "0")) + '</div>' +
+      '<h1>This ' + (isElfWrapped ? "ELF-GPT Wrapped page" : isReadinessCheck ? "AI readiness check" : (isLesson ? "lesson" : "chapter")) + ' opens on December ' + day + '.</h1>' +
       '<p>Come back on December ' + day + ' to continue the North Pole journey.</p>' +
-      '<a href="../index.html#' + (isLesson ? "lessons" : "chapters") + '">Back to all ' + (isLesson ? "lessons" : "chapters") + '</a>' +
+      '<a href="' + (isElfWrapped || isReadinessCheck ? "index.html#wrapped" : "../index.html#" + (isLesson ? "lessons" : "chapters")) + '">' + (isElfWrapped ? "Back to North Pole Wrapped" : isReadinessCheck ? "Back to North Pole Wrapped" : "Back to all " + (isLesson ? "lessons" : "chapters")) + '</a>' +
       '</div>';
   }
 

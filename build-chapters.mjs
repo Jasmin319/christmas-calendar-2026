@@ -63,12 +63,14 @@ for (let day = 1; day <= 24; day += 1) {
 
   const previousDay = day > 1 ? day - 1 : null;
   const nextDay = day < 24 ? day + 1 : null;
+  const elfWrappedDays = new Set([5, 8, 12, 13, 14, 15, 18, 19, 20, 21, 22, 23]);
   const navigation = `
     <nav class="chapter-navigation" aria-label="Chapter navigation">
       ${previousDay ? `<a class="chapter-navigation-link" href="Day_${String(previousDay).padStart(2, "0")}.html"><span>Previous chapter</span><strong>Day ${String(previousDay).padStart(2, "0")}</strong></a>` : `<a class="chapter-navigation-link" href="../index.html#chapters"><span>Start the journey</span><strong>All chapters</strong></a>`}
       ${nextDay ? `<a class="chapter-navigation-link chapter-navigation-next" href="Day_${String(nextDay).padStart(2, "0")}.html"><span>Next chapter</span><strong>Day ${String(nextDay).padStart(2, "0")} →</strong></a>` : `<a class="chapter-navigation-link chapter-navigation-next" href="../index.html#chapters"><span>Journey complete</span><strong>Back to all chapters →</strong></a>`}
     </nav>
     <a class="lesson-link" href="../lessons/lesson-${number}.html">Explore this chapter's business lesson →</a>
+    ${elfWrappedDays.has(day) ? `<a class="lesson-link elf-wrapped-link" href="../elf-gpt-wrapped.html#lesson-${day === 5 ? "1" : day === 8 ? "2" : day === 12 ? "3" : day === 13 ? "4" : day === 14 ? "5" : day === 15 ? "6" : day === 18 ? "7" : "8"}">Go to ELF-GPT Wrapped lesson →</a>` : ""}
     <p style="text-align:right;margin:18px 0 0"><a href="../privacy.html" style="font-size:.78rem;font-weight:800;text-decoration:none">Privacy &amp; analytics</a></p>`;
 
   const html = `<!doctype html>
@@ -88,7 +90,7 @@ for (let day = 1; day <= 24; day += 1) {
     *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--plum);font-family:"Segoe UI",Aptos,Arial,sans-serif;line-height:1.65}
     a{color:var(--pink)} .chapter{width:min(1120px,calc(100% - 40px));margin:auto;padding:44px 0 80px}
     .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
-    .top a{font-weight:800;text-decoration:none}.kicker{color:var(--pink);text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:900}
+    .top a{font-weight:800;text-decoration:none}.top-links{display:flex;align-items:center;gap:16px}.top-wrapped-link{color:var(--pink)!important}.kicker{color:var(--pink);text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:900}
     .layout{display:grid;grid-template-columns:300px 1fr;gap:48px;align-items:start}
     .visual{position:sticky;top:24px;border-radius:6px 6px 60px 6px;overflow:hidden;box-shadow:14px 14px 0 var(--soft);background:var(--plum)}
     .visual img{width:100%;display:block} article{min-width:0} h1{margin:.35rem 0 26px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,6vw,5rem);line-height:.98;letter-spacing:-.04em}
@@ -98,13 +100,13 @@ for (let day = 1; day <= 24; day += 1) {
     .chapter-navigation-link span{color:#756c7a;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
     .chapter-navigation-link strong{font-family:Georgia,"Times New Roman",serif;font-size:1.12rem}
     .chapter-navigation-next{text-align:right}
-    .lesson-link{display:block;margin-top:14px;font-size:.9rem;font-weight:900;text-decoration:none;text-align:right}
-    @media(max-width:760px){.chapter{width:min(100% - 28px,1120px);padding-top:24px}.layout{grid-template-columns:1fr;gap:24px}.visual{position:static;width:min(280px,85%);margin:0 auto 18px}.top{align-items:flex-start}.top span{max-width:200px;text-align:right}}
+    .lesson-link{display:block;margin-top:14px;font-size:.9rem;font-weight:900;text-decoration:none;text-align:right}.elf-wrapped-link{margin-top:8px}
+    @media(max-width:760px){.chapter{width:min(100% - 28px,1120px);padding-top:24px}.layout{grid-template-columns:1fr;gap:24px}.visual{position:static;width:min(280px,85%);margin:0 auto 18px}.top{align-items:flex-start}.top-links{align-items:flex-end;flex-direction:column;gap:6px}.top span{max-width:200px;text-align:right}}
   </style>
 </head>
 <body>
   <main class="chapter" data-release-day="${day}">
-    <nav class="top"><a href="../index.html">← Back to the North Pole</a><span class="kicker">Chapter ${number} / 24</span></nav>
+    <nav class="top"><a href="../index.html">← Back to the North Pole</a><div class="top-links"><span class="kicker">Chapter ${number} / 24</span></div></nav>
     <div class="layout">
       <aside class="visual"><img src="../assets/chapters/Day_${number}.webp" alt="Mission image for ${escapeHtml(title)}"></aside>
       <article><div class="kicker">The North Pole Data Crisis</div><h1>${escapeHtml(title)}</h1>${body}${navigation}</article>
