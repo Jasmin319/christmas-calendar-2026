@@ -293,7 +293,7 @@
     if (result.hybrid) {
       const second = result.secondary[0] || result.ranked[1];
       hybridChoice =
-        '<div class="np-hybrid-choice"><div class="np-kicker">Choose your card</div><p>Both characters tied. Which one feels more like you?</p><div class="np-hybrid-options">' +
+        '<div class="np-hybrid-choice"><div class="np-kicker">Choose your card</div><p>Both characters tied. Which one feels more like you? You can switch up to 3 times.</p><div class="np-hybrid-options">' +
         '<button class="np-hybrid-option selected" type="button" data-character-id="' + escapeHtml(primary.id) + '">' + escapeHtml(primary.name) + '</button>' +
         '<button class="np-hybrid-option" type="button" data-character-id="' + escapeHtml(second.id) + '">' + escapeHtml(second.name) + '</button>' +
         '</div></div>';
@@ -325,13 +325,18 @@
     document.getElementById("linkedin-post-preview").value = sharePost;
     downloadCard(result, true);
     if (result.hybrid) {
+      let hybridSwitchCount = 0;
+      const maximumHybridSwitches = 3;
       document.querySelectorAll(".np-hybrid-option").forEach(function (button) {
         button.addEventListener("click", function () {
           const selectedId = button.getAttribute("data-character-id");
+          if (button.classList.contains("selected")) return;
+          if (hybridSwitchCount >= maximumHybridSwitches) return;
           const selected = getCharacter(selectedId);
           const hybridCharacters = [primary, result.secondary[0] || result.ranked[1]];
           const other = hybridCharacters.find(function (character) { return character.id !== selectedId; });
           if (!selected || !other) return;
+          hybridSwitchCount += 1;
           result.primary = selected;
           result.secondary = [other];
           document.querySelectorAll(".np-hybrid-option").forEach(function (option) {
@@ -340,7 +345,13 @@
           sharePost = buildLinkedInPost(result);
           document.getElementById("linkedin-post-preview").value = sharePost;
           downloadCard(result, true);
-          document.getElementById("share-status").textContent = selected.name + " selected for your card and post.";
+          const remaining = maximumHybridSwitches - hybridSwitchCount;
+          document.getElementById("share-status").textContent = selected.name + " selected for your card and post." + (remaining > 0 ? " " + remaining + " switches remaining." : " No switches remaining.");
+          if (hybridSwitchCount >= maximumHybridSwitches) {
+            document.querySelectorAll(".np-hybrid-option").forEach(function (option) {
+              option.disabled = true;
+            });
+          }
         });
       });
     }
