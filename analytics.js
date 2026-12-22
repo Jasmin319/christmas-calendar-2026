@@ -103,11 +103,11 @@
       .np-consent-button{min-height:44px;border:1px solid #fecd6c;border-radius:8px;padding:10px 14px;background:transparent;color:#f3f5f9;font-weight:800;cursor:pointer}
       .np-consent-button-primary{background:#290e30;color:#fff}
       .np-consent-button:hover,.np-consent-button:focus-visible{box-shadow:0 0 0 3px rgba(254,205,108,.28);outline:none}
-      .np-consent-settings{position:fixed;right:16px;bottom:16px;z-index:999999;min-height:40px;border:1px solid #290e30;border-radius:8px;background:#fffdf9;color:#290e30;padding:8px 11px;font-weight:800;cursor:pointer}
+      .np-consent-settings{position:fixed;left:16px;bottom:16px;z-index:999999;min-height:40px;border:1px solid #290e30;border-radius:8px;background:#fffdf9;color:#290e30;padding:8px 11px;font-weight:800;cursor:pointer}
       @media(max-width:680px){
         .np-consent-banner{left:10px;right:10px;bottom:10px;grid-template-columns:1fr}
         .np-consent-actions{display:grid;grid-template-columns:1fr 1fr}
-        .np-consent-settings{right:10px;bottom:10px}
+        .np-consent-settings{left:10px;bottom:10px}
       }
     `;
     document.head.appendChild(style);

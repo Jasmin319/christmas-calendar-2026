@@ -41,9 +41,10 @@
     .elf-review-competencies{margin-top:18px;border-top:1px solid var(--line)}.elf-review-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}.elf-review-row>span{min-width:0}.elf-review-row strong{color:var(--pink);white-space:nowrap;text-align:right}    .elf-review-achievement{margin-top:18px;padding:24px;border:1px solid #c9a8cf;border-radius:12px;background:#f1e7f3;text-align:center;color:var(--ink)}.elf-review-achievement .kicker{color:#6e3d73}.elf-review-achievement strong{display:block;margin-top:8px;font-family:Georgia,"Times New Roman",serif;font-size:1.55rem}
     .elf-review-verdict{margin-top:18px;padding:28px;border-radius:12px;background:var(--plum);color:white}.elf-review-verdict strong{display:block;max-width:760px;margin-top:8px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.5rem,3vw,2.4rem);line-height:1.1}.elf-review-verdict p{margin:12px 0 0;color:var(--soft)}.elf-review-footnote{margin:14px 0 0;text-align:center;color:var(--muted);font-size:.82rem}
     .disciplines{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.discipline{min-height:210px;padding:22px;border:1px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink)}.discipline h3{margin:.2rem 0 8px;font-family:Georgia,"Times New Roman",serif}.final-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+    .np-newsletter-strip{padding:34px 0;border-top:1px solid var(--line);background:var(--white)}.np-newsletter-strip-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}.np-newsletter-strip h2{margin:.25rem 0 0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.8rem,3vw,2.8rem);line-height:1.05}.np-newsletter-strip .button{white-space:nowrap}
     .footer{text-align:center;padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
     @media(max-width:900px){.disciplines{grid-template-columns:1fr 1fr}.hero-inner{grid-template-columns:1fr}.mission{grid-template-columns:1fr}.elf-review-stats{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:680px){.container{width:min(100% - 28px,1120px)}.hero-inner{padding:42px 0}.section{padding:52px 0}.lesson summary{grid-template-columns:44px 1fr 24px;padding:14px 12px}.lesson-body{padding:4px 12px 20px}.disciplines{grid-template-columns:1fr}.elf-review-profile{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:14px}.elf-review-profile img{width:112px;height:130px}.elf-review-profile h3{font-size:1.55rem}.elf-review-profile .kicker{font-size:.58rem;line-height:1.25}.elf-review-profile p{margin:4px 0;font-size:.82rem}.elf-review-stats{grid-template-columns:1fr 1fr}.elf-review-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.elf-review-row strong{font-size:.9rem}}
+    @media(max-width:680px){.container{width:min(100% - 28px,1120px)}.hero-inner{padding:42px 0}.section{padding:52px 0}.lesson summary{grid-template-columns:44px 1fr 24px;padding:14px 12px}.lesson-body{padding:4px 12px 20px}.disciplines{grid-template-columns:1fr}.elf-review-profile{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:14px}.elf-review-profile img{width:112px;height:130px}.elf-review-profile h3{font-size:1.55rem}.elf-review-profile .kicker{font-size:.58rem;line-height:1.25}.elf-review-profile p{margin:4px 0;font-size:.82rem}.elf-review-stats{grid-template-columns:1fr 1fr}.elf-review-row{grid-template-columns:minmax(0,1fr) auto;gap:8px}.elf-review-row strong{font-size:.9rem}.np-newsletter-strip-inner{align-items:flex-start;flex-direction:column}.np-newsletter-strip .button{width:100%}}
   </style>
 </head>
 <body data-release-day="28">
@@ -227,6 +228,12 @@
       </div>
     </section>
   </main>
+  <section class="np-newsletter-strip" aria-labelledby="elf-newsletter-title">
+    <div class="container np-newsletter-strip-inner">
+      <div><div class="kicker">Data Therapy Newsletter</div><h2 id="elf-newsletter-title">More practical lessons for better data decisions.</h2></div>
+      <a class="button button-primary" href="https://datatherapywithjasmin.substack.com/?utm_source=substack&utm_medium=referral&utm_campaign=north_pole_wrapped&utm_content=elf_gpt_newsletter" target="_blank" rel="noopener">Subscribe on Substack ↗</a>
+    </div>
+  </section>
   <footer class="footer"><div class="container">© 2026 Jasmin Simader | Data Therapy. All rights reserved.</div></footer>
   <script src="availability.js"></script>
   <script src="analytics.js"></script>

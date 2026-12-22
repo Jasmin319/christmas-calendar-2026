@@ -203,6 +203,13 @@
       line-height:.98;
       letter-spacing:-.045em;
     }
+    .np-lessons-heading {
+      grid-template-columns:1fr;
+      gap:8px;
+    }
+    .np-lessons-heading .np-kicker {
+      margin-top:0;
+    }
     .np-section-heading .np-kicker { margin-top:10px; }
     .np-section-dark .np-kicker,
     .np-section-violet .np-kicker { color:var(--soft-gold); }
@@ -255,6 +262,141 @@
     .np-journey h3 { margin:40px 0 8px; font-size:1.35rem; }
     .np-journey p { max-width:300px; margin:0; color:var(--muted); }
     .np-journey span:last-child { margin-top:auto; color:var(--pink); font-weight:900; }
+    .np-role-guidance {
+      background:var(--white);
+      border-bottom:1px solid var(--line);
+    }
+    .np-role-guidance .np-container {
+      padding:58px 0 72px;
+    }
+    .np-role-guidance-heading {
+      margin-bottom:26px;
+    }
+    .np-role-guidance-heading h2 {
+      max-width:820px;
+      margin:.35rem 0 0;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2.4rem,5vw,4.4rem);
+      line-height:.98;
+      letter-spacing:-.04em;
+    }
+    .np-role-guidance-heading > p {
+      max-width:720px;
+      margin:14px 0 0;
+      color:var(--muted);
+      font-size:1.05rem;
+    }
+    .np-role-grid {
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+    }
+    .np-role-card {
+      min-height:520px;
+      display:flex;
+      flex-direction:column;
+      padding:24px 22px 22px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      transition:.18s ease;
+    }
+    .np-role-card:nth-child(1) { background:#f2edf7; border-color:#dacfe4; }
+    .np-role-card:nth-child(2) { background:#fff8e8; border-color:#efdfad; }
+    .np-role-card:nth-child(3) { background:#edf7f7; border-color:#bddfe0; }
+    .np-role-card:nth-child(4) { background:#f8edf3; border-color:#dfbdcf; }
+    .np-role-card:hover {
+      box-shadow:0 16px 40px rgba(41,14,48,.08);
+      transform:translateY(-3px);
+    }
+    .np-role-discipline {
+      min-height:38px;
+      margin-bottom:14px;
+      color:var(--pink);
+      font-size:.72rem;
+      line-height:1.25;
+      text-transform:uppercase;
+      letter-spacing:.08em;
+      font-weight:900;
+    }
+    .np-role-card h3 {
+      min-height:58px;
+      margin:0 0 8px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(1.25rem,1.8vw,1.55rem);
+      line-height:1.08;
+    }
+    .np-role-card p {
+      min-height:64px;
+      margin:0 0 14px;
+      color:var(--muted);
+      line-height:1.45;
+    }
+    .np-role-picks {
+      display:grid;
+      gap:8px;
+      margin:0 0 18px;
+      padding:0;
+      list-style:none;
+      counter-reset:role-step;
+    }
+    .np-role-picks li {
+      display:grid;
+      grid-template-columns:28px 1fr;
+      gap:8px;
+      align-items:start;
+      counter-increment:role-step;
+    }
+    .np-role-picks li::before {
+      content:attr(data-step);
+      width:30px;
+      height:30px;
+      display:grid;
+      place-items:center;
+      border:1px solid rgba(41,14,48,.18);
+      border-radius:50%;
+      background:rgba(255,255,255,.72);
+      color:var(--pink);
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:.82rem;
+      font-weight:900;
+    }
+    .np-role-picks a {
+      min-height:34px;
+      display:flex;
+      align-items:center;
+      color:var(--ink);
+      font-size:.92rem;
+      font-weight:850;
+      line-height:1.35;
+      text-decoration:none;
+    }
+    .np-role-picks a:hover {
+      color:var(--pink);
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+    .np-role-link-copy {
+      min-width:0;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      min-height:28px;
+    }
+    .np-role-link-title {
+      display:block;
+      color:var(--ink);
+      font-size:.92rem;
+      font-weight:850;
+      line-height:1.35;
+    }
+    .np-role-link-subtitle {
+      display:block;
+      margin-top:3px;
+      color:#5e5664;
+      font-size:.88rem;
+      line-height:1.42;
+      font-weight:600;
+    }
     .np-detail { padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:.78rem;font-weight:800 }
 
     .np-team {
@@ -739,6 +881,11 @@
       letter-spacing:.1em;
       text-transform:uppercase;
     }
+    .np-wrapped-subscribe {
+      margin:18px 0 0;
+      display:flex;
+      justify-content:flex-end;
+    }
 
     .np-fieldbook {
       display:grid;
@@ -904,6 +1051,11 @@
       .np-journeys { grid-template-columns:1fr; }
       .np-journey { border-right:0; border-bottom:1px solid var(--line); }
       .np-journey:last-child { border-bottom:0; }
+      .np-role-guidance .np-container { padding:48px 0 82px; }
+      .np-role-grid { grid-template-columns:1fr; }
+      .np-role-card { min-height:0; }
+      .np-role-link-title { font-size:.95rem; }
+      .np-role-link-subtitle { font-size:.86rem; line-height:1.42; }
       .np-team { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .np-person:nth-child(n) { grid-column:auto; width:100%; }
       .np-team-section .np-section-heading { grid-template-columns:1fr; gap:8px; }
@@ -930,6 +1082,7 @@
       .np-lesson-grid { grid-template-columns:1fr; }
       .np-wrapped-grid { grid-template-columns:1fr; }
       .np-wrapped { min-height:380px; }
+      .np-wrapped-subscribe { justify-content:flex-start; }
       .np-fieldbook { grid-template-columns:1fr; }
       .np-personality-feature { grid-template-columns:1fr; }
       .np-fieldbook-copy { padding:32px 22px; }
@@ -1091,9 +1244,61 @@
       </div>
     </section>
 
+    <section class="np-role-guidance" aria-labelledby="role-guidance-title">
+      <div class="np-container">
+        <div class="np-role-guidance-heading">
+          <div class="np-kicker">YOUR PERSONAL LEARNING JOURNEY</div>
+          <h2 id="role-guidance-title">Different roles. Different challenges. One North Pole.</h2>
+          <p>Not sure where to begin? Find the stories and resources that matter most to your work.</p>
+        </div>
+        <div class="np-role-grid">
+          <article class="np-role-card">
+            <div class="np-role-discipline">Semantic Architecture</div>
+            <h3>Data Professional</h3>
+            <p>Build reliable data foundations and make reporting easier to maintain.</p>
+            <ul class="np-role-picks">
+              <li data-step="13"><a href="lessons/lesson-13.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Christmas Spaghetti Model</span><span class="np-role-link-subtitle">Is your semantic model reflecting business reality?</span></span></a></li>
+              <li data-step="14"><a href="lessons/lesson-14.html"><span class="np-role-link-copy"><span class="np-role-link-title">Curse of Final_Total_v7</span><span class="np-role-link-subtitle">Can you explain the measures you rely on?</span></span></a></li>
+              <li data-step="18"><a href="lessons/lesson-18.html"><span class="np-role-link-copy"><span class="np-role-link-title">Ghosts of Measures Past</span><span class="np-role-link-subtitle">How much technical debt is hiding in the model?</span></span></a></li>
+            </ul>
+          </article>
+          <article class="np-role-card">
+            <div class="np-role-discipline">Decision Architecture</div>
+            <h3>Business Leader</h3>
+            <p>Turn KPIs and reports into clearer decisions and accountable action.</p>
+            <ul class="np-role-picks">
+              <li data-step="01"><a href="lessons/lesson-01.html"><span class="np-role-link-copy"><span class="np-role-link-title">Your Dashboard Is Green</span><span class="np-role-link-subtitle">What if the numbers look good but the business is not?</span></span></a></li>
+              <li data-step="06"><a href="lessons/lesson-06.html"><span class="np-role-link-copy"><span class="np-role-link-title">Rudolph and the Terrible KPI</span><span class="np-role-link-subtitle">Can a KPI punish people for doing a good job?</span></span></a></li>
+              <li data-step="21"><a href="lessons/lesson-21.html"><span class="np-role-link-copy"><span class="np-role-link-title">All I Want Is One Good Dashboard</span><span class="np-role-link-subtitle">What makes a dashboard genuinely useful?</span></span></a></li>
+            </ul>
+          </article>
+          <article class="np-role-card">
+            <div class="np-role-discipline">Change &amp; Communication</div>
+            <h3>AI Adoption Leader</h3>
+            <p>Prepare your organization for governed, useful and trustworthy AI.</p>
+            <ul class="np-role-picks">
+              <li data-step="🤖"><a href="elf-gpt-wrapped.html"><span class="np-role-link-copy"><span class="np-role-link-title">ELF-GPT Wrapped</span><span class="np-role-link-subtitle">Lessons from a robot that never doubted itself</span></span></a></li>
+              <li data-step="✓"><a href="ai-readiness-check.html"><span class="np-role-link-copy"><span class="np-role-link-title">AI Readiness Check</span><span class="np-role-link-subtitle">Assess purpose, context, governance and value</span></span></a></li>
+              <li data-step="15"><a href="lessons/lesson-15.html"><span class="np-role-link-copy"><span class="np-role-link-title">AI Confidence and Context</span><span class="np-role-link-subtitle">What if AI is confident but the evidence is weak?</span></span></a></li>
+            </ul>
+          </article>
+          <article class="np-role-card">
+            <div class="np-role-discipline">Microsoft Data Platform &amp; AI</div>
+            <h3>Data Team Member</h3>
+            <p>Strengthen trust, communication and collaboration across the team.</p>
+            <ul class="np-role-picks">
+              <li data-step="22"><a href="lessons/lesson-22.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Elves Who Didn't Believe</span><span class="np-role-link-subtitle">Why do people trust spreadsheets more than BI?</span></span></a></li>
+              <li data-step="17"><a href="lessons/lesson-17.html"><span class="np-role-link-copy"><span class="np-role-link-title">No Elf Left Behind</span><span class="np-role-link-subtitle">Whose knowledge gets lost in inaccessible reporting?</span></span></a></li>
+              <li data-step="10"><a href="lessons/lesson-10.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Elf of the Month Scandal</span><span class="np-role-link-subtitle">Are your KPIs rewarding the wrong behavior?</span></span></a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="np-section np-section-dark" id="lessons">
       <div class="np-container">
-        <div class="np-section-heading"><div class="np-kicker">Explore the lessons</div><h2>Four pillars for better decisions.</h2></div>
+        <div class="np-section-heading np-lessons-heading"><div class="np-kicker">Explore the lessons</div><h2>Four pillars for better decisions.</h2></div>
         <div class="np-lesson-library">
           <nav class="np-lesson-nav" aria-label="Lesson categories">
             <button class="np-lesson-category active" type="button" data-category="decision"><span>01 · Decisions</span><strong>Decision Architecture</strong></button>
@@ -1131,6 +1336,9 @@
           <a class="np-wrapped" id="elf-wrapped-card" data-wrapped-release-day="28" aria-label="ELF-GPT Wrapped 2026"><img src="assets/wrapped/ELF-GPT%20Wrapped%20am%20Nordpol.webp" alt="ELF-GPT Wrapped 2026 illustration" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">ELF-GPT · WRAPPED 2026</div><h3>ELF-GPT Had All the Answers. Almost.</h3><p>Lessons in enterprise AI from a robot that never doubted itself.</p><strong class="np-wrapped-status">Coming soon</strong></div></a>
           <article class="np-wrapped"><img src="assets/wrapped/Pixel%E2%80%99s%20North%20Pole%20Analytics%20Wrapped.webp" alt="Pixel's North Pole Analytics Wrapped 2026 infographic" width="1672" height="941" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>Pixel Had 47 Dashboards. And a Problem.</h3><p>Practical lessons in Power BI, DAX and semantic modeling from an elf who had to make it all work.</p><strong>Coming soon</strong></div></article>
         </div>
+        <div class="np-wrapped-subscribe">
+          <a class="np-button np-button-primary" href="https://datatherapywithjasmin.substack.com/?utm_source=substack&utm_medium=referral&utm_campaign=north_pole_homepage&utm_content=wrapped_newsletter" target="_blank" rel="noopener">Subscribe to the Data Therapy Newsletter ↗</a>
+        </div>
       </div>
     </section>
 
@@ -1145,6 +1353,7 @@
             <p>I help organizations make complex data landscapes understandable, reliable and usable for better decisions. Through Data Therapy, I combine Power BI architecture, semantic modeling, data governance and change enablement with practical training and knowledge transfer.</p>
             <p>Through consulting, workshops, talks, newsletters and videos, I help teams build stronger BI solutions and become less dependent on individual experts.</p>
             <div class="np-author-links">
+              <a class="np-author-link np-author-link-primary" href="https://datatherapywithjasmin.substack.com/?utm_source=substack&utm_medium=referral&utm_campaign=north_pole_homepage&utm_content=get_news_first" target="_blank" rel="noopener">Get the news first ↗</a>
               <a class="np-author-link" href="mailto:jasmin@jasminsimader.com">Email Jasmin</a>
               <a class="np-author-link" href="https://www.jasminsimader.com/" target="_blank" rel="noopener">Visit Data Therapy</a>
               <a class="np-author-link" href="https://www.linkedin.com/in/jasmin-simader/" target="_blank" rel="noopener">LinkedIn</a>
