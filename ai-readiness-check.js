@@ -2,35 +2,41 @@
   "use strict";
 
   const dimensions=[
-    {title:"Purpose",recommendation:"Clarify the business problem, success measure and acceptance criteria before implementation.",statements:[
-      "We have defined the business problem AI should solve.",
-      "We understand what a successful outcome looks like.",
-      "We have established measurable acceptance criteria."
+    {title:"Purpose",why:"AI creates the most risk when teams automate activity instead of supporting a clearly defined decision.",action:"Write one prioritized decision statement, one success measure and one acceptance criterion for the next AI use case.",recommendation:"Clarify the business problem, decision logic and measurable success criteria before choosing or implementing AI.",statements:[
+      "We have defined the specific business problem that AI should address.",
+      "We know which decision or decisions the AI-supported process should improve.",
+      "We have defined measurable criteria for a successful AI outcome.",
+      "We begin with the business problem rather than the selection of a tool."
     ]},
-    {title:"Semantic foundations",recommendation:"Improve KPI definitions, semantic model documentation and calculation testing.",statements:[
-      "Our business definitions and KPIs are consistent and documented.",
-      "Our semantic models provide reliable analytical foundations.",
-      "Important calculations can be independently validated."
+    {title:"Semantic foundations",why:"Inconsistent definitions turn plausible AI answers into wrong business conclusions.",action:"Select one critical KPI and document its source, calculation, exceptions and approved test scenarios.",recommendation:"Create shared KPI definitions, document semantic boundaries and test measures against approved business scenarios.",statements:[
+      "Our most important KPIs and business terms have clear, shared definitions.",
+      "We understand the source, granularity and calculation of our key measures.",
+      "Valid but different perspectives or definitions of a measure are explicitly documented.",
+      "Scope boundaries, exceptions and use limitations are documented for our key measures."
     ]},
-    {title:"Knowledge management",recommendation:"Identify authoritative sources and assign responsibility for keeping organizational knowledge current.",statements:[
-      "Relevant organizational knowledge is accessible to authorized users and AI systems.",
-      "Authoritative sources of information are clearly identified.",
-      "Responsibilities for maintaining and updating knowledge are defined."
+    {title:"Knowledge management",why:"If expertise remains implicit, AI cannot consistently retrieve or apply the context behind it.",action:"Identify the five business terms and exceptions employees most frequently need explained, then assign an owner to document them.",recommendation:"Make authoritative organizational knowledge accessible and assign ownership for keeping it current.",statements:[
+      "Relevant organizational knowledge is accessible to authorized employees.",
+      "Authoritative sources for data and business knowledge are clearly identified.",
+      "Critical knowledge is not stored exclusively in the minds of individual employees.",
+      "Named responsibilities exist for maintaining and updating business knowledge."
     ]},
-    {title:"Governance",recommendation:"Define ownership, access boundaries and lifecycle standards for AI capabilities.",statements:[
-      "Our AI capabilities have clear ownership.",
-      "Documentation, testing and lifecycle management standards exist.",
-      "We understand which information and actions each AI system is permitted to access."
+    {title:"Governance",why:"Without ownership and boundaries, AI access, quality issues and lifecycle decisions become nobody's responsibility.",action:"Create a one-page owner and access map for one AI use case, including data sources, permitted actions and lifecycle contacts.",recommendation:"Define ownership, data lineage, access boundaries and lifecycle standards for AI capabilities.",statements:[
+      "Every important data source or AI capability has a clearly assigned owner.",
+      "We understand where data originates, where it is corrected and where it is used.",
+      "Access to data and permitted AI actions are clearly controlled.",
+      "AI capabilities follow documented standards for testing, documentation and lifecycle management."
     ]},
-    {title:"Human judgment",recommendation:"Define verification responsibilities and create a safe process for challenging AI results.",statements:[
+    {title:"Human judgment",why:"Human judgment remains essential for challenging evidence, accepting consequences and making accountable decisions.",action:"Name the verifier and decision owner for one AI-supported process, and document when a result must be challenged or rejected.",recommendation:"Create accountable verification responsibilities and a psychologically safe process for challenging AI results.",statements:[
       "Employees know when and how to verify AI-generated results.",
-      "People are encouraged to challenge unexpected or questionable answers.",
-      "Responsibility for consequential decisions remains clearly assigned."
+      "Unexpected or questionable AI results can be challenged openly.",
+      "Our culture provides psychological safety for employees to ask questions and experiment with AI.",
+      "Responsibility for consequential decisions remains clearly assigned to accountable people."
     ]},
-    {title:"Business value",recommendation:"Measure AI through meaningful outcomes, maintenance effort and organizational value.",statements:[
-      "We evaluate AI based on meaningful business outcomes.",
-      "We consider quality, maintenance effort and cognitive workload alongside productivity.",
-      "We review whether existing AI capabilities continue to provide sufficient value."
+    {title:"Business value",why:"A faster answer is not automatically a better decision or a durable business result.",action:"Connect one AI pilot to a baseline, a target outcome, a quality measure and a named operational owner.",recommendation:"Measure AI through meaningful outcomes, maintenance effort, quality and organizational impact.",statements:[
+      "We evaluate AI through meaningful business outcomes, not only productivity gains.",
+      "We consider output quality, maintenance effort and cognitive workload alongside efficiency.",
+      "We regularly review whether existing AI capabilities still deliver sufficient value.",
+      "AI initiatives are connected to clear goals, controllable actions and measurable impact."
     ]}
   ];
 
@@ -112,12 +118,18 @@
   }
 
   function classify(dimensionIndex){
-    const start=dimensionIndex*3;
-    const values=answers.slice(start,start+3);
-    if(values.includes("Not yet established")) return {label:"Priority for improvement",className:"priority"};
-    if(values.includes("Not sure")) return {label:"Needs clarification",className:"clarify"};
-    if(values.includes("Partially established")) return {label:"Developing foundation",className:"developing"};
+    const start=dimensionIndex*4;
+    const values=answers.slice(start,start+4);
+    const score=dimensionScore(dimensionIndex);
+    if(values.filter(value=>value==="Not yet established").length>=2 || score<50) return {label:"Priority for improvement",className:"priority"};
+    if(values.filter(value=>value==="Not sure").length>=2 || (values.includes("Not sure") && score<70)) return {label:"Needs clarification",className:"clarify"};
+    if(score<75 || values.includes("Partially established")) return {label:"Developing foundation",className:"developing"};
     return {label:"Established foundation",className:"established"};
+  }
+  function dimensionScore(dimensionIndex){
+    const values=answers.slice(dimensionIndex*4,dimensionIndex*4+4);
+    const points={Established:100,"Partially established":70,"Not yet established":25,"Not sure":45,"":0};
+    return Math.round(values.reduce((total,value)=>total+points[value],0)/4);
   }
   function dimensionScalePosition(dimensionIndex){
     const classification=classify(dimensionIndex);
@@ -127,8 +139,8 @@
     return 88;
   }
   function statementCounts(dimensionIndex){
-    const start=dimensionIndex*3;
-    const values=answers.slice(start,start+3);
+    const start=dimensionIndex*4;
+    const values=answers.slice(start,start+4);
     return [
       ["Established",values.filter(value=>value==="Established").length],
       ["Partially established",values.filter(value=>value==="Partially established").length],
@@ -137,7 +149,7 @@
     ];
   }
   function uncertainStatementList(dimensionIndex){
-    const start=dimensionIndex*3;
+    const start=dimensionIndex*4;
     const uncertainStatements=dimensions[dimensionIndex].statements.filter((statement,offset)=>{
       return answers[start+offset]==="Not sure";
     });
@@ -150,9 +162,38 @@
     results.classList.add("active");
     const grid=document.getElementById("readiness-result-grid");
     grid.innerHTML="";
+    const scored=dimensions.map((dimension,index)=>({
+      dimension,index,score:dimensionScore(index),classification:classify(index)
+    })).sort((a,b)=>a.score-b.score);
+    const totalScore=Math.round(scored.reduce((sum,item)=>sum+item.score,0)/scored.length);
+    const overall=totalScore>=75
+      ? {label:"Strong foundations with targeted improvements",text:"Your organization has multiple usable foundations. Focus on the weakest areas before scaling further."}
+      : totalScore>=55
+        ? {label:"AI potential with important foundations to strengthen",text:"AI initiatives can be tested safely, but the weakest areas should be resolved before broader adoption."}
+        : {label:"Foundations should be clarified before scaling AI",text:"AI may create output quickly, but inconsistent purpose, context or ownership can turn it into organizational risk."};
+
+    document.getElementById("readiness-overall-score").textContent=totalScore+"%";
+    document.getElementById("readiness-overall-label").textContent=overall.label;
+    document.getElementById("readiness-overall-text").textContent=overall.text;
+    document.getElementById("readiness-priorities").innerHTML=scored.slice(0,3).map((item,rank)=>`
+      <article class="np-readiness-priority-card">
+        <div class="np-readiness-priority-number">0${rank+1}</div>
+        <div>
+          <span class="np-readiness-status ${item.classification.className}">${item.classification.label}</span>
+          <h3>${item.dimension.title}</h3>
+          <p>${item.dimension.why}</p>
+          <p><strong>First action:</strong> ${item.dimension.action}</p>
+        </div>
+      </article>`).join("");
+
+    const top=scored[0];
+    document.getElementById("readiness-plan-title").textContent="Start with "+top.dimension.title;
+    document.getElementById("readiness-plan-intro").textContent=top.dimension.action;
+
     dimensions.forEach((dimension,index)=>{
       const classification=classify(index);
-      const uncertain=answers.slice(index*3,index*3+3).includes("Not sure");
+      const score=dimensionScore(index);
+      const uncertain=answers.slice(index*4,index*4+4).includes("Not sure");
       const card=document.createElement("article");
       card.className="np-readiness-result-card";
       const scalePosition=dimensionScalePosition(index);
@@ -160,20 +201,32 @@
       card.innerHTML="<h2>"+dimension.title+"</h2>"+
         "<div class='np-readiness-scale'><span class='np-readiness-scale-line'></span><span class='np-readiness-scale-marker "+classification.className+"' style='left:"+scalePosition+"%'></span></div>"+
         "<div class='np-readiness-scale-labels'><span>Priority</span><span>Developing</span><span>Established</span></div>"+
-        "<div class='np-readiness-answer-counts'>"+counts.filter(count=>count[1]>0).map(count=>"<span>"+count[0]+": "+count[1]+" of 3</span>").join("")+"</div>"+
-        "<p class='"+classification.className+" np-readiness-status'>"+classification.label+"</p>"+
+        "<div class='np-readiness-answer-counts'>"+counts.filter(count=>count[1]>0).map(count=>"<span>"+count[0]+": "+count[1]+" of 4</span>").join("")+"</div>"+
+        "<p class='"+classification.className+" np-readiness-status'>"+classification.label+" · "+score+"%</p>"+
         (uncertain?uncertainStatementList(index):"")+
-        "<p>"+dimension.recommendation+"</p>";
+        "<p><strong>Why it matters:</strong> "+dimension.why+"</p>"+
+        "<p><strong>Next action:</strong> "+dimension.action+"</p>";
       grid.appendChild(card);
     });
   }
 
   document.getElementById("readiness-copy").addEventListener("click",async()=>{
     const lines=["Data Therapy AI Readiness Review"];
+    const scored=dimensions.map((dimension,index)=>({dimension,index,score:dimensionScore(index),classification:classify(index)})).sort((a,b)=>a.score-b.score);
+    const totalScore=Math.round(scored.reduce((sum,item)=>sum+item.score,0)/scored.length);
+    lines.push("Overall readiness: "+totalScore+"%");
+    lines.push("Top priorities:");
+    scored.slice(0,3).forEach((item,index)=>{
+      lines.push((index+1)+". "+item.dimension.title+" — "+item.dimension.action);
+    });
+    lines.push("30-day plan:");
+    lines.push("Days 1-7: Name the owner and clarify the business decision.");
+    lines.push("Days 8-21: Document authoritative definitions, sources and exceptions.");
+    lines.push("Days 22-30: Test one priority use case and measure its business value.");
     dimensions.forEach((dimension,index)=>{
-      const counts=statementCounts(index).map(count=>count[0]+" "+count[1]+"/3").join(", ");
+      const counts=statementCounts(index).map(count=>count[0]+" "+count[1]+"/4").join(", ");
       lines.push(dimension.title+": "+classify(index).label+" ("+counts+")");
-      const start=index*3;
+      const start=index*4;
       const uncertain=dimension.statements.filter((statement,offset)=>answers[start+offset]==="Not sure");
       if(uncertain.length) lines.push("Statements to clarify: "+uncertain.join(" | "));
     });
