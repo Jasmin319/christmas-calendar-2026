@@ -886,7 +886,14 @@
       justify-content:flex-end;
     }
     #wrapped {
+      padding-top:38px;
+      padding-bottom:24px;
+    }
+    .np-fieldbook-section {
       padding-bottom:38px;
+    }
+    .np-author-section {
+      padding-top:28px;
     }
     .np-newsletter-closing {
       width:100%;
@@ -1103,7 +1110,9 @@
       .np-role-card { min-height:0; }
       .np-role-link-title { font-size:.95rem; }
       .np-role-link-subtitle { font-size:.86rem; line-height:1.42; }
-      #wrapped { padding-bottom:32px; }
+      #wrapped { padding-top:32px; padding-bottom:24px; }
+      .np-fieldbook-section { padding-bottom:32px; }
+      .np-author-section { padding-top:24px; }
       .np-newsletter-closing { padding:20px 18px; }
       .np-team { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .np-person:nth-child(n) { grid-column:auto; width:100%; }
@@ -1363,7 +1372,7 @@
       </div>
     </section>
 
-    <section class="np-section">
+    <section class="np-section np-fieldbook-section">
       <div class="np-container" id="fieldbook">
         <div class="np-fieldbook">
           <div class="np-fieldbook-copy">
@@ -1397,7 +1406,7 @@
       </div>
     </section>
 
-    <section class="np-section">
+    <section class="np-section np-author-section">
       <div class="np-container">
         <div class="np-author">
           <div class="np-author-image"><img src="assets/author/Jasmin%20Simader%20portrait.jpg?v=4000x6000" alt="Jasmin Simader, Microsoft MVP, trainer and speaker" loading="lazy" decoding="async"></div>
