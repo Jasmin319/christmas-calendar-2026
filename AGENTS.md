@@ -61,6 +61,10 @@ Do not move edits to the Data Therapy Brain repository when the task concerns th
 ## Publishing
 
 - Validate HTML/JavaScript, local images, internal links and external links.
+- Before every deployment, audit all 54 app HTML pages for image alt text and SEO metadata.
+- Every `<img>` must have a meaningful, page-relevant `alt` attribute.
+- Every app page must have a unique title, meta description, canonical URL and Open Graph/Twitter metadata.
+- Update the relevant generator before generated chapter or lesson pages are rebuilt, then run both build scripts and repeat the audit.
 - Commit and push to `origin main`.
 - Wait for GitHub Pages to complete.
 - Verify the live homepage, lesson pages and chapter pages return HTTP 200.

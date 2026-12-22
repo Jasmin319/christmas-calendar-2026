@@ -80,11 +80,21 @@ for (let day = 1; day <= 24; day += 1) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)} | The North Pole Data Crisis</title>
   <meta name="description" content="${escapeHtml(title)} - a chapter from The North Pole Data Crisis.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="DI Jasmin Simader, MBA">
   <link rel="canonical" href="https://jasmin319.github.io/christmas-calendar-2026/chapters/Day_${number}.html">
   <link rel="icon" type="image/png" sizes="150x150" href="../assets/branding/auri-logo.png">
   <meta property="og:type" content="article">
   <meta property="og:title" content="${escapeHtml(title)} | The North Pole Data Crisis">
   <meta property="og:description" content="${escapeHtml(title)} - a chapter from The North Pole Data Crisis.">
+  <meta property="og:url" content="https://jasmin319.github.io/christmas-calendar-2026/chapters/Day_${number}.html">
+  <meta property="og:image" content="https://jasmin319.github.io/christmas-calendar-2026/assets/chapters/Day_${number}.webp">
+  <meta property="og:image:alt" content="North Pole Mission Mail illustration for chapter ${day}: ${escapeHtml(title)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)} | The North Pole Data Crisis">
+  <meta name="twitter:description" content="${escapeHtml(title)} - a chapter from The North Pole Data Crisis.">
+  <meta name="twitter:image" content="https://jasmin319.github.io/christmas-calendar-2026/assets/chapters/Day_${number}.webp">
+  <meta name="twitter:image:alt" content="North Pole Mission Mail illustration for chapter ${day}: ${escapeHtml(title)}">
   <style>
     :root{--plum:#290e30;--paper:#f7f4ef;--pink:#b5137e;--gold:#fcab0e;--soft:#fecd6c;--muted:#756c7a}
     *{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--plum);font-family:"Segoe UI",Aptos,Arial,sans-serif;line-height:1.65}
