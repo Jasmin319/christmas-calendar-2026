@@ -881,9 +881,57 @@
       text-transform:uppercase;
     }
     .np-wrapped-subscribe {
-      margin:18px 0 0;
+      margin:10px 0 0;
       display:flex;
       justify-content:flex-end;
+    }
+    #wrapped {
+      padding-bottom:38px;
+    }
+    .np-newsletter-closing {
+      width:100%;
+      padding:22px 26px;
+      border:1px solid rgba(254,205,108,.25);
+      border-radius:10px;
+      background:var(--plum);
+      color:white;
+    }
+    .np-newsletter-closing .np-kicker {
+      color:var(--soft-gold);
+    }
+    .np-newsletter-closing h2 {
+      margin:.28rem 0 8px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(1.8rem,3.2vw,2.6rem);
+      line-height:1;
+    }
+    .np-newsletter-closing p {
+      max-width:760px;
+      margin:0;
+      color:#e2dde6;
+      font-size:.96rem;
+      line-height:1.5;
+    }
+    .np-newsletter-closing a {
+      margin-top:14px;
+      min-height:44px;
+      width:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border:1px solid var(--soft-gold);
+      border-radius:8px;
+      background:var(--white);
+      color:var(--plum);
+      text-decoration:none;
+      font-weight:900;
+    }
+    .np-newsletter-closing small {
+      display:block;
+      margin-top:7px;
+      text-align:center;
+      color:#ddd4df;
+      font-size:.82rem;
     }
 
     .np-fieldbook {
@@ -1055,6 +1103,8 @@
       .np-role-card { min-height:0; }
       .np-role-link-title { font-size:.95rem; }
       .np-role-link-subtitle { font-size:.86rem; line-height:1.42; }
+      #wrapped { padding-bottom:32px; }
+      .np-newsletter-closing { padding:20px 18px; }
       .np-team { grid-template-columns:repeat(2,minmax(0,1fr)); }
       .np-person:nth-child(n) { grid-column:auto; width:100%; }
       .np-team-section .np-section-heading { grid-template-columns:1fr; gap:8px; }
@@ -1168,6 +1218,58 @@
       </div>
     </section>
 
+    <section class="np-role-guidance" aria-labelledby="role-guidance-title">
+      <div class="np-container">
+        <div class="np-role-guidance-heading">
+          <div class="np-kicker">YOUR PERSONAL LEARNING JOURNEY</div>
+          <h2 id="role-guidance-title">Different roles. Different challenges. One North Pole.</h2>
+          <p>Not sure where to begin? Find the stories and resources that matter most to your work.</p>
+        </div>
+        <div class="np-role-grid">
+          <article class="np-role-card">
+            <div class="np-role-discipline">Semantic Architecture</div>
+            <h3>Data Professional</h3>
+            <p>Build reliable data foundations and make reporting easier to maintain.</p>
+            <ul class="np-role-picks">
+              <li data-step="13"><a href="lessons/lesson-13.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Christmas Spaghetti Model</span><span class="np-role-link-subtitle">Is your semantic model reflecting business reality?</span></span></a></li>
+              <li data-step="14"><a href="lessons/lesson-14.html"><span class="np-role-link-copy"><span class="np-role-link-title">Curse of Final_Total_v7</span><span class="np-role-link-subtitle">Can you explain the measures you rely on?</span></span></a></li>
+              <li data-step="18"><a href="lessons/lesson-18.html"><span class="np-role-link-copy"><span class="np-role-link-title">Ghosts of Measures Past</span><span class="np-role-link-subtitle">How much technical debt is hiding in the model?</span></span></a></li>
+            </ul>
+          </article>
+          <article class="np-role-card">
+            <div class="np-role-discipline">Decision Architecture</div>
+            <h3>Business Leader</h3>
+            <p>Turn KPIs and reports into clearer decisions and accountable action.</p>
+            <ul class="np-role-picks">
+              <li data-step="01"><a href="lessons/lesson-01.html"><span class="np-role-link-copy"><span class="np-role-link-title">Your Dashboard Is Green</span><span class="np-role-link-subtitle">What if the numbers look good but the business is not?</span></span></a></li>
+              <li data-step="06"><a href="lessons/lesson-06.html"><span class="np-role-link-copy"><span class="np-role-link-title">Rudolph and the Terrible KPI</span><span class="np-role-link-subtitle">Can a KPI punish people for doing a good job?</span></span></a></li>
+              <li data-step="21"><a href="lessons/lesson-21.html"><span class="np-role-link-copy"><span class="np-role-link-title">All I Want Is One Good Dashboard</span><span class="np-role-link-subtitle">What makes a dashboard genuinely useful?</span></span></a></li>
+            </ul>
+          </article>
+          <article class="np-role-card">
+            <div class="np-role-discipline">Change &amp; Communication</div>
+            <h3>AI Adoption Leader</h3>
+            <p>Prepare your organization for governed, useful and trustworthy AI.</p>
+            <ul class="np-role-picks">
+              <li data-step="🤖"><a href="elf-gpt-wrapped.html"><span class="np-role-link-copy"><span class="np-role-link-title">ELF-GPT Wrapped</span><span class="np-role-link-subtitle">Lessons from a robot that never doubted itself</span></span></a></li>
+              <li data-step="✓"><a href="ai-readiness-check.html"><span class="np-role-link-copy"><span class="np-role-link-title">AI Readiness Check</span><span class="np-role-link-subtitle">Assess purpose, context, governance and value</span></span></a></li>
+              <li data-step="15"><a href="lessons/lesson-15.html"><span class="np-role-link-copy"><span class="np-role-link-title">AI Confidence and Context</span><span class="np-role-link-subtitle">What if AI is confident but the evidence is weak?</span></span></a></li>
+            </ul>
+          </article>
+          <article class="np-role-card">
+            <div class="np-role-discipline">Microsoft Data Platform &amp; AI</div>
+            <h3>Data Team Member</h3>
+            <p>Strengthen trust, communication and collaboration across the team.</p>
+            <ul class="np-role-picks">
+              <li data-step="22"><a href="lessons/lesson-22.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Elves Who Didn't Believe</span><span class="np-role-link-subtitle">Why do people trust spreadsheets more than BI?</span></span></a></li>
+              <li data-step="17"><a href="lessons/lesson-17.html"><span class="np-role-link-copy"><span class="np-role-link-title">No Elf Left Behind</span><span class="np-role-link-subtitle">Whose knowledge gets lost in inaccessible reporting?</span></span></a></li>
+              <li data-step="10"><a href="lessons/lesson-10.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Elf of the Month Scandal</span><span class="np-role-link-subtitle">Are your KPIs rewarding the wrong behavior?</span></span></a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="np-section np-section-dark np-team-section">
       <div class="np-container">
         <div class="np-section-heading np-heading-stacked"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
@@ -1243,58 +1345,6 @@
       </div>
     </section>
 
-    <section class="np-role-guidance" aria-labelledby="role-guidance-title">
-      <div class="np-container">
-        <div class="np-role-guidance-heading">
-          <div class="np-kicker">YOUR PERSONAL LEARNING JOURNEY</div>
-          <h2 id="role-guidance-title">Different roles. Different challenges. One North Pole.</h2>
-          <p>Not sure where to begin? Find the stories and resources that matter most to your work.</p>
-        </div>
-        <div class="np-role-grid">
-          <article class="np-role-card">
-            <div class="np-role-discipline">Semantic Architecture</div>
-            <h3>Data Professional</h3>
-            <p>Build reliable data foundations and make reporting easier to maintain.</p>
-            <ul class="np-role-picks">
-              <li data-step="13"><a href="lessons/lesson-13.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Christmas Spaghetti Model</span><span class="np-role-link-subtitle">Is your semantic model reflecting business reality?</span></span></a></li>
-              <li data-step="14"><a href="lessons/lesson-14.html"><span class="np-role-link-copy"><span class="np-role-link-title">Curse of Final_Total_v7</span><span class="np-role-link-subtitle">Can you explain the measures you rely on?</span></span></a></li>
-              <li data-step="18"><a href="lessons/lesson-18.html"><span class="np-role-link-copy"><span class="np-role-link-title">Ghosts of Measures Past</span><span class="np-role-link-subtitle">How much technical debt is hiding in the model?</span></span></a></li>
-            </ul>
-          </article>
-          <article class="np-role-card">
-            <div class="np-role-discipline">Decision Architecture</div>
-            <h3>Business Leader</h3>
-            <p>Turn KPIs and reports into clearer decisions and accountable action.</p>
-            <ul class="np-role-picks">
-              <li data-step="01"><a href="lessons/lesson-01.html"><span class="np-role-link-copy"><span class="np-role-link-title">Your Dashboard Is Green</span><span class="np-role-link-subtitle">What if the numbers look good but the business is not?</span></span></a></li>
-              <li data-step="06"><a href="lessons/lesson-06.html"><span class="np-role-link-copy"><span class="np-role-link-title">Rudolph and the Terrible KPI</span><span class="np-role-link-subtitle">Can a KPI punish people for doing a good job?</span></span></a></li>
-              <li data-step="21"><a href="lessons/lesson-21.html"><span class="np-role-link-copy"><span class="np-role-link-title">All I Want Is One Good Dashboard</span><span class="np-role-link-subtitle">What makes a dashboard genuinely useful?</span></span></a></li>
-            </ul>
-          </article>
-          <article class="np-role-card">
-            <div class="np-role-discipline">Change &amp; Communication</div>
-            <h3>AI Adoption Leader</h3>
-            <p>Prepare your organization for governed, useful and trustworthy AI.</p>
-            <ul class="np-role-picks">
-              <li data-step="🤖"><a href="elf-gpt-wrapped.html"><span class="np-role-link-copy"><span class="np-role-link-title">ELF-GPT Wrapped</span><span class="np-role-link-subtitle">Lessons from a robot that never doubted itself</span></span></a></li>
-              <li data-step="✓"><a href="ai-readiness-check.html"><span class="np-role-link-copy"><span class="np-role-link-title">AI Readiness Check</span><span class="np-role-link-subtitle">Assess purpose, context, governance and value</span></span></a></li>
-              <li data-step="15"><a href="lessons/lesson-15.html"><span class="np-role-link-copy"><span class="np-role-link-title">AI Confidence and Context</span><span class="np-role-link-subtitle">What if AI is confident but the evidence is weak?</span></span></a></li>
-            </ul>
-          </article>
-          <article class="np-role-card">
-            <div class="np-role-discipline">Microsoft Data Platform &amp; AI</div>
-            <h3>Data Team Member</h3>
-            <p>Strengthen trust, communication and collaboration across the team.</p>
-            <ul class="np-role-picks">
-              <li data-step="22"><a href="lessons/lesson-22.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Elves Who Didn't Believe</span><span class="np-role-link-subtitle">Why do people trust spreadsheets more than BI?</span></span></a></li>
-              <li data-step="17"><a href="lessons/lesson-17.html"><span class="np-role-link-copy"><span class="np-role-link-title">No Elf Left Behind</span><span class="np-role-link-subtitle">Whose knowledge gets lost in inaccessible reporting?</span></span></a></li>
-              <li data-step="10"><a href="lessons/lesson-10.html"><span class="np-role-link-copy"><span class="np-role-link-title">The Elf of the Month Scandal</span><span class="np-role-link-subtitle">Are your KPIs rewarding the wrong behavior?</span></span></a></li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="np-section np-section-dark" id="lessons">
       <div class="np-container">
         <div class="np-section-heading np-lessons-heading"><div class="np-kicker">Explore the lessons</div><h2>Four pillars for better decisions.</h2></div>
@@ -1336,7 +1386,13 @@
           <article class="np-wrapped"><img src="assets/wrapped/Pixel%E2%80%99s%20North%20Pole%20Analytics%20Wrapped.webp" alt="Pixel's North Pole Analytics Wrapped 2026 infographic" width="1672" height="941" loading="lazy" decoding="async"><div class="np-wrapped-copy"><div class="np-kicker">PIXEL'S · WRAPPED 2026</div><h3>Pixel Had 47 Dashboards. And a Problem.</h3><p>Practical lessons in Power BI, DAX and semantic modeling from an elf who had to make it all work.</p><strong>Coming soon</strong></div></article>
         </div>
         <div class="np-wrapped-subscribe">
-          <a class="np-button np-button-primary" href="https://datatherapywithjasmin.substack.com/?utm_source=substack&utm_medium=referral&utm_campaign=north_pole_homepage&utm_content=wrapped_newsletter" target="_blank" rel="noopener">Subscribe to the Data Therapy Newsletter ↗</a>
+          <article class="np-newsletter-closing">
+            <div class="np-kicker">Beyond Christmas</div>
+            <h2>Christmas ends. Curiosity doesn't.</h2>
+            <p>The North Pole may have solved its data crisis, but there are plenty of stories left to tell. Join me on Substack for more perspectives on data, decisions, AI and the wonderfully complicated humans behind them.</p>
+            <a href="https://datatherapywithjasmin.substack.com/?utm_source=substack&utm_medium=referral&utm_campaign=north_pole_homepage&utm_content=wrapped_newsletter" target="_blank" rel="noopener">Continue the journey on Substack →</a>
+            <small>Free subscription. Unsubscribe any time.</small>
+          </article>
         </div>
       </div>
     </section>
@@ -1352,7 +1408,7 @@
             <p>I help organizations make complex data landscapes understandable, reliable and usable for better decisions. Through Data Therapy, I combine Power BI architecture, semantic modeling, data governance and change enablement with practical training and knowledge transfer.</p>
             <p>Through consulting, workshops, talks, newsletters and videos, I help teams build stronger BI solutions and become less dependent on individual experts.</p>
             <div class="np-author-links">
-              <a class="np-author-link np-author-link-primary" href="https://datatherapywithjasmin.substack.com/?utm_source=substack&utm_medium=referral&utm_campaign=north_pole_homepage&utm_content=get_news_first" target="_blank" rel="noopener">Get the news first ↗</a>
+              <a class="np-author-link np-author-link-primary" href="https://datatherapywithjasmin.substack.com/?utm_source=substack&utm_medium=referral&utm_campaign=north_pole_homepage&utm_content=get_news_first" target="_blank" rel="noopener">Continue on Substack ↗</a>
               <a class="np-author-link" href="mailto:jasmin@jasminsimader.com">Email Jasmin</a>
               <a class="np-author-link" href="https://www.jasminsimader.com/" target="_blank" rel="noopener">Visit Data Therapy</a>
               <a class="np-author-link" href="https://www.linkedin.com/in/jasmin-simader/" target="_blank" rel="noopener">LinkedIn</a>
