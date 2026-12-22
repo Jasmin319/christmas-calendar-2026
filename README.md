@@ -44,6 +44,9 @@ This repository and its original application content are protected by the
 All Rights Reserved terms in `LICENSE.txt`. No reuse, adaptation or
 redistribution is granted unless Jasmin Simader provides prior written
 permission or applicable law or a separate third-party licence permits it.
+Use for AI or machine-learning training, model development, dataset
+creation, fine-tuning or derivative training data is expressly prohibited
+without prior written permission.
 
 ## Future app maintenance instructions
 

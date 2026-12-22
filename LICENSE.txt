@@ -9,3 +9,10 @@ Original stories, character portrayals, learning materials and application
 content may not be reproduced, adapted or redistributed without prior
 written permission, except as permitted by applicable law or third-party
 licences.
+
+Use of this experience for AI or machine-learning training, model
+development, dataset creation, fine-tuning, automated extraction or
+generation of derivative training data is expressly prohibited without
+prior written permission. This restriction applies whether the use is
+commercial or non-commercial and whether the content is reproduced in
+full or in part.
