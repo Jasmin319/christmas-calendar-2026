@@ -113,7 +113,7 @@
     current=0;
     for(let i=0;i<answers.length;i+=1) answers[i]="";
     results.classList.remove("active");
-    intro.style.display="block";
+    intro.style.removeProperty("display");
     quiz.style.display="none";
   }
 
