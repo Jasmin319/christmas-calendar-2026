@@ -114,6 +114,15 @@
       font-size:.98rem;
     }
     .np-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .np-hero-copy .np-actions {
+      width:min(520px,100%);
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:10px;
+    }
+    .np-hero-copy .np-actions .np-button-primary {
+      grid-column:1/-1;
+    }
     .np-button {
       min-height:50px;
       display:inline-flex;
@@ -397,6 +406,7 @@
       font-weight:600;
     }
     .np-detail { padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--white);font-size:.78rem;font-weight:800 }
+
 
     .np-team {
       display:grid;
@@ -1095,6 +1105,7 @@
       .np-hero-grid { min-height:auto; grid-template-columns:1fr; }
       .np-hero-copy { padding:52px 0 34px; }
       .np-hero h1 { font-size:clamp(3.7rem,18vw,5.4rem); }
+      .np-hero-copy .np-actions { width:100%; }
       .np-hero-visual { height:380px; margin-bottom:40px; box-shadow:10px 10px 0 var(--soft-gold); }
       .np-intro-grid { grid-template-columns:1fr 1fr; }
       .np-intro-copy { grid-column:1/-1; padding:0 0 22px; }
@@ -1197,9 +1208,11 @@
           <p class="np-lead">A Christmas story about data, decisions and the wonderfully complicated humans behind them.</p>
           <p class="np-proof">47 dashboards. Conflicting KPIs. Historically grown semantic models. An overly enthusiastic AI assistant.</p>
           <div class="np-actions">
-            <a class="np-button np-button-primary" href="#chapters">Read the story ↓</a>
-            <a class="np-button" href="#lessons">Explore the lessons</a>
-            <a class="np-button" href="#personality">Discover your North Pole character</a>
+            <a class="np-button np-button-primary" href="#chapters">24 Chapters</a>
+            <a class="np-button" href="#lessons">Business Lessons</a>
+            <a class="np-button" href="#personality">Personality Quiz</a>
+            <a class="np-button" href="#fieldbook">Fieldbook</a>
+            <a class="np-button" href="#wrapped">Wrapped</a>
           </div>
         </div>
         <div class="np-hero-visual">
@@ -1208,7 +1221,7 @@
       </div>
     </header>
 
-    <section class="np-intro" aria-label="North Pole learning package">
+    <section class="np-intro" id="journeys" aria-label="North Pole learning package">
       <div class="np-container np-intro-grid">
         <div class="np-intro-copy"><div class="np-kicker">Choose your journey</div><h2>Stories for curiosity. Lessons for practice.</h2></div>
         <div class="np-metric"><strong>24</strong><span>Chapters</span></div>
@@ -1279,7 +1292,7 @@
       </div>
     </section>
 
-    <section class="np-section np-section-dark np-team-section">
+    <section class="np-section np-section-dark np-team-section" id="team">
       <div class="np-container">
         <div class="np-section-heading np-heading-stacked"><div class="np-kicker">Meet the team</div><h2>Different perspectives.<br>One shared data crisis.</h2></div>
         <div class="np-team" id="character-grid" aria-label="Meet the North Pole characters"></div>
