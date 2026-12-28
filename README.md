@@ -17,7 +17,7 @@ Static website for the permanent North Pole Data Crisis learning experience.
 - `assets/homepage/Cozy North Pole Office Scene.webp` - optimized homepage visual
 - `assets/social/Cozy North Pole Office Scene.png` - social sharing preview
 - `assets/relationships/EN_Beziehungsdiagramm der Figuren.webp` - English North Pole relationship map
-- `build-chapters.mjs` - regenerates static chapter pages from the source Knowledge folder
+- `build-chapters.mjs` - regenerates static chapter pages from `Knowledge/Christmas 2026/All_Days.md` in the Data Therapy Brain repository
 
 ## Preview locally
 

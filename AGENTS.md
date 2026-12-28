@@ -19,7 +19,7 @@ Do not move edits to the Data Therapy Brain repository when the task concerns th
 - Edit `index.html` for homepage sections and interactions.
 - Edit `build-lessons.mjs` for lesson templates and lesson content.
 - Edit `build-chapters.mjs` for chapter templates and story-to-page generation.
-- Use the source Markdown in `C:\Users\JasminSimader\Documents\Data Therapy Brain\Knowledge\Christmas 2026` when rebuilding stories.
+- Use `C:\Users\JasminSimader\Documents\Data Therapy Brain\Knowledge\Christmas 2026\All_Days.md` when rebuilding stories.
 - Run `node build-lessons.mjs` and `node build-chapters.mjs` after source/template changes.
 - Keep `chapters/Day_01.html` through `chapters/Day_24.html` and `lessons/lesson-01.html` through `lessons/lesson-24.html` synchronized with their generators.
 

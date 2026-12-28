@@ -3,8 +3,33 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const repo = path.dirname(fileURLToPath(import.meta.url));
-const source = "C:\\Users\\JasminSimader\\Documents\\Data Therapy Brain\\Knowledge\\Christmas 2026";
+const source = "C:\\Users\\JasminSimader\\Documents\\Data Therapy Brain\\Knowledge\\Christmas 2026\\All_Days.md";
 const outDir = path.join(repo, "chapters");
+
+const collection = readFileSync(source, "utf8").replace(/\r\n/g, "\n");
+const anchors = [...collection.matchAll(/^<a id="day-(\d{2})"><\/a>\s*$/gm)];
+if (anchors.length !== 24) {
+  throw new Error(`Expected 24 day anchors in ${source}, found ${anchors.length}.`);
+}
+
+const chapters = anchors.map((anchor, index) => {
+  const day = index + 1;
+  const number = String(day).padStart(2, "0");
+  if (anchor[1] !== number) {
+    throw new Error(`Expected day-${number}, found day-${anchor[1]} in ${source}.`);
+  }
+  const section = collection.slice(anchor.index + anchor[0].length, anchors[index + 1]?.index);
+  const headings = [...section.matchAll(/^##\s*\*{0,2}(Day\s*(\d+)\s*\|\s*.+?)\*{0,2}\s*$/gm)];
+  if (headings.length !== 1 || Number(headings[0][2]) !== day) {
+    throw new Error(`Expected one story heading for day ${number} in ${source}.`);
+  }
+  const markdown = section.slice(headings[0].index).replace(/\n---\s*$/, "\n").trim();
+  if (!markdown.slice(headings[0][0].length).trim()) {
+    throw new Error(`Story for day ${number} is empty in ${source}.`);
+  }
+  return markdown;
+});
+
 mkdirSync(outDir, { recursive: true });
 
 function escapeHtml(value) {
@@ -23,9 +48,7 @@ function inlineHtml(value) {
 
 for (let day = 1; day <= 24; day += 1) {
   const number = String(day).padStart(2, "0");
-  const file = path.join(source, `Day_${number}.md`);
-  let markdown = readFileSync(file, "utf8").replace(/\r\n/g, "\n");
-  markdown = markdown.replace(/^---\n[\s\S]*?\n---\n/, "");
+  const markdown = chapters[day - 1];
 
   let title = `Day ${day}`;
   const paragraphs = [];
