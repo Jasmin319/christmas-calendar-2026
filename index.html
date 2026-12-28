@@ -123,6 +123,9 @@
     .np-hero-copy .np-actions .np-button-primary {
       grid-column:1/-1;
     }
+    .np-hero-quiz-button {
+      grid-column:1/-1;
+    }
     .np-button {
       min-height:50px;
       display:inline-flex;
@@ -271,6 +274,80 @@
     .np-journey h3 { margin:40px 0 8px; font-size:1.35rem; }
     .np-journey p { max-width:300px; margin:0; color:var(--muted); }
     .np-journey span:last-child { margin-top:auto; color:var(--pink); font-weight:900; }
+    .np-readiness-feature {
+      padding:82px 0;
+      background:var(--white);
+      border-bottom:1px solid var(--line);
+    }
+    .np-readiness-feature-card {
+      display:grid;
+      grid-template-columns:minmax(0,1fr) 420px;
+      min-height:470px;
+      overflow:hidden;
+      border:1px solid #4b2854;
+      border-radius:10px;
+      background:var(--plum);
+      color:white;
+    }
+    .np-readiness-feature-copy {
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      padding:48px;
+    }
+    .np-readiness-feature-copy .np-kicker {
+      color:var(--soft-gold);
+    }
+    .np-readiness-feature-copy h2 {
+      max-width:690px;
+      margin:.38rem 0 14px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(2.8rem,5vw,5rem);
+      line-height:.94;
+      letter-spacing:-.045em;
+    }
+    .np-readiness-feature-copy > p {
+      max-width:620px;
+      margin:0;
+      color:#e2dde6;
+      font-size:1.08rem;
+      line-height:1.55;
+    }
+    .np-readiness-details {
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin:22px 0;
+    }
+    .np-readiness-detail {
+      padding:7px 10px;
+      border:1px solid rgba(254,205,108,.38);
+      border-radius:999px;
+      color:var(--soft-gold);
+      font-size:.78rem;
+      font-weight:850;
+    }
+    .np-readiness-feature-copy .np-actions {
+      margin-top:2px;
+    }
+    .np-readiness-feature-copy .np-button {
+      border-color:var(--soft-gold);
+      background:var(--white);
+      color:var(--plum);
+    }
+    .np-readiness-feature-art {
+      min-width:0;
+      overflow:hidden;
+      background:#f5edf4;
+    }
+    .np-readiness-feature-art img {
+      width:100%;
+      height:100%;
+      min-height:470px;
+      display:block;
+      object-fit:cover;
+      object-position:center 28%;
+    }
     .np-role-guidance {
       background:var(--white);
       border-bottom:1px solid var(--line);
@@ -1095,6 +1172,7 @@
     @media (max-width:980px) {
       .np-hero-grid { grid-template-columns:1fr 340px; }
       .np-hero-visual { height:500px; }
+      .np-readiness-feature-card { grid-template-columns:minmax(0,1fr) 340px; }
       .np-team { grid-template-columns:repeat(8,minmax(0,1fr)); max-width:780px; column-gap:10px; }
       .np-chapters { grid-template-columns:repeat(3,1fr); }
       .np-fieldbook { grid-template-columns:minmax(0,1fr) 320px; }
@@ -1116,6 +1194,11 @@
       .np-journeys { grid-template-columns:1fr; }
       .np-journey { border-right:0; border-bottom:1px solid var(--line); }
       .np-journey:last-child { border-bottom:0; }
+      .np-readiness-feature { padding:58px 0; }
+      .np-readiness-feature-card { grid-template-columns:1fr; }
+      .np-readiness-feature-copy { padding:32px 22px; }
+      .np-readiness-feature-art { min-height:320px; }
+      .np-readiness-feature-art img { min-height:320px; height:auto; object-position:center 25%; }
       .np-role-guidance .np-container { padding:48px 0 82px; }
       .np-role-grid { grid-template-columns:1fr; }
       .np-role-card { min-height:0; }
@@ -1208,11 +1291,12 @@
           <p class="np-lead">A Christmas story about data, decisions and the wonderfully complicated humans behind them.</p>
           <p class="np-proof">47 dashboards. Conflicting KPIs. Historically grown semantic models. An overly enthusiastic AI assistant.</p>
           <div class="np-actions">
-            <a class="np-button np-button-primary" href="#chapters">24 Chapters</a>
+            <a class="np-button np-button-primary" href="ai-readiness-check.html">Take the AI Readiness Check</a>
+            <a class="np-button np-hero-quiz-button" href="#personality">Personality Quiz</a>
+            <a class="np-button" href="#chapters">24 Chapters</a>
+            <a class="np-button" href="#fieldbook">Download the Free Fieldbook</a>
             <a class="np-button" href="#lessons">Business Lessons</a>
-            <a class="np-button" href="#personality">Personality Quiz</a>
-            <a class="np-button" href="#fieldbook">Fieldbook</a>
-            <a class="np-button" href="#wrapped">Wrapped</a>
+            <a class="np-button" href="#wrapped">Explore the 2026 Highlights</a>
           </div>
         </div>
         <div class="np-hero-visual">
@@ -1236,7 +1320,31 @@
           <a class="np-journey" href="#chapters"><span class="np-journey-index">01</span><h3>The complete story</h3><p>Follow Clara and the North Pole team from Day 1 to Day 24.</p><span>Explore all chapters →</span></a>
           <a class="np-journey" href="#lessons"><span class="np-journey-index">02</span><h3>The lessons</h3><p>Explore decisions, semantic models, change and Microsoft technology.</p><span>Explore by topic →</span></a>
           <a class="np-journey" href="#team"><span class="np-journey-index">03</span><h3>Meet the team</h3><p>Explore the characters and take the personality quiz to discover your own North Pole role.</p><span>Meet the team &amp; take the quiz →</span></a>
-          <a class="np-journey" href="#wrapped"><span class="np-journey-index">04</span><h3>North Pole Wrapped</h3><p>Explore two perspectives: enterprise AI and the Power BI environment behind the story.</p><span>Explore Wrapped →</span></a>
+          <a class="np-journey" href="ai-readiness-check.html"><span class="np-journey-index">04</span><h3>AI Readiness Check</h3><p>Find the strongest foundations and biggest gaps in your organization.</p><span>Take the 24-statement check →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="np-readiness-feature" id="ai-readiness" aria-labelledby="readiness-feature-title">
+      <div class="np-container">
+        <div class="np-readiness-feature-card">
+          <div class="np-readiness-feature-copy">
+            <div class="np-kicker">The Data Therapy AI Readiness Check</div>
+            <h2 id="readiness-feature-title">Is your organization really ready for AI?</h2>
+            <p>Move beyond AI enthusiasm. Reflect on the foundations behind successful adoption and discover where to focus next.</p>
+            <div class="np-readiness-details" aria-label="Quiz details">
+              <span class="np-readiness-detail">24 statements</span>
+              <span class="np-readiness-detail">6 foundations</span>
+              <span class="np-readiness-detail">About 4 minutes</span>
+              <span class="np-readiness-detail">Free</span>
+            </div>
+            <div class="np-actions">
+              <a class="np-button" href="ai-readiness-check.html">Start the AI Readiness Check →</a>
+            </div>
+          </div>
+          <div class="np-readiness-feature-art" aria-label="ELF-GPT presenting the AI Readiness Check">
+            <img src="assets/Elf%20GPT%20Quiz.png" alt="ELF-GPT presenting the Data Therapy AI Readiness Check at a North Pole laptop" loading="eager" decoding="async">
+          </div>
         </div>
       </div>
     </section>
